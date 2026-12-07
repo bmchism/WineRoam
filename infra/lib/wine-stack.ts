@@ -349,7 +349,7 @@ export class WineStack extends Stack {
 
     // Grants
     table.grantReadWriteData(apiFn);
-    apiFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["ses:SendEmail"], resources: [`arn:aws:ses:${this.region}:${this.account}:identity/roamthrough.com`, `arn:aws:ses:${this.region}:${this.account}:identity/hello@roamthrough.com`] })); // email codes (verified identities only)
+    apiFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["ssm:GetParameter"], resources: [`arn:aws:ssm:${this.region}:${this.account}:parameter/roam/resend/api-key`] })); // email codes reuse the Roam Resend key
     table.grantReadWriteData(enrichFn);
     table.grantReadWriteData(quizFn);
     table.grantReadWriteData(prewarmOneFn);

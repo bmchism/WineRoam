@@ -1,12 +1,21 @@
-import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
+import { SSMClient, GetParameterCommand } from "@aws-sdk/client-ssm";
 import { doc, getItem, putItem, deleteItem, UpdateCommand } from "./ddb.js";
 import { TABLE } from "./keys.js";
 import { codeEmail, type CodeStore } from "./emailCode.js";
 
-// DynamoDB + SES implementation of CodeStore. Items carry a `ttl` (epoch secs)
+// DynamoDB + Resend implementation of CodeStore. Items carry a `ttl` (epoch secs)
 // so the table's TTL setting clears them; expiry is also checked in code.
-const ses = new SESv2Client({});
-const FROM = process.env.CODE_FROM_EMAIL || "hello@roamthrough.com";
+// Reuses the Resend API key the main Roam app already keeps in SSM.
+const ssm = new SSMClient({});
+const KEY_PARAM = process.env.RESEND_KEY_PARAM || "/roam/resend/api-key";
+let cachedKey: string | null = null;
+async function resendKey(): Promise<string> {
+  if (!cachedKey) {
+    const out = await ssm.send(new GetParameterCommand({ Name: KEY_PARAM, WithDecryption: true }));
+    cachedKey = out.Parameter?.Value ?? "";
+  }
+  return cachedKey;
+}
 
 function appName(): string {
   try {
@@ -47,20 +56,15 @@ export const awsCodeStore: CodeStore = {
     }
   },
   async send(to, code) {
-    const m = codeEmail(code, appName());
+    const name = appName();
+    const m = codeEmail(code, name);
     try {
-      await ses.send(
-        new SendEmailCommand({
-          FromEmailAddress: FROM,
-          Destination: { ToAddresses: [to] },
-          Content: {
-            Simple: {
-              Subject: { Data: m.subject },
-              Body: { Text: { Data: m.text }, Html: { Data: m.html } },
-            },
-          },
-        })
-      );
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${await resendKey()}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: `${name} <hello@roamthrough.com>`, to: [to], subject: m.subject, html: m.html, text: m.text }),
+      });
+      if (!res.ok) { console.error("code email failed: Resend", res.status); return false; }
       return true;
     } catch (e) {
       console.error("code email failed", (e as Error).name);
