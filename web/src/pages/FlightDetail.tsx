@@ -102,7 +102,7 @@ export default function FlightDetail() {
 
         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
           <span className="badge cached dot">{bs.length} pours</span>
-          {edited && <span className="badge" style={{ background: "#fdeede", color: "var(--amber)" }}>edited</span>}
+          {edited && <span className="badge" style={{ background: "var(--warning-bg)", color: "var(--amber)" }}>edited</span>}
         </div>
 
         <div className="section-head">

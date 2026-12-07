@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppBar from "../components/AppBar";
+import Confetti from "../design/ui/Confetti";
 import RatingControl from "../components/RatingControl";
 import {
   joinSession,
@@ -109,7 +110,7 @@ export default function JoinLive() {
             <div className="muted" style={{ fontSize: 12.5 }}>
               Your email only brings up your past tastings when you come back. No password, nothing else stored.
             </div>
-            {err && <div style={{ color: "#b23b2c", fontSize: 13.5 }}>{err}</div>}
+            {err && <div className="field-error" role="alert">{err}</div>}
             <button className="btn block" onClick={join}>Join →</button>
           </div>
         </main>
@@ -341,10 +342,11 @@ export function FinalBoard({ sessionId, meId }: { sessionId: string; meId?: stri
     <>
       <AppBar title="Final results" />
       <main className="screen">
-        <div className="page-title">
-          <span className="kicker">Tasting complete</span>
-          <h1>🏆 {win ? win.displayName : "No winner yet"}</h1>
-          <p>
+        {win && <Confetti />}
+        <div className="winner-card">
+          <span className="crown" aria-hidden>Winner</span>
+          <h1>{win ? win.displayName : "No winner yet"}</h1>
+          <p style={{ fontWeight: 700 }}>
             {win
               ? `Crowned winner with ${win.correct} of ${win.total} on the quiz.${meId && win.participantId === meId ? " That's you!" : ""}`
               : "No quiz answers were recorded this time."}

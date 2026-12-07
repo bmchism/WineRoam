@@ -8,14 +8,13 @@ import { useBottlesReady } from "../lib/bottleStore";
 import { BookIcon, GlassIcon, UsersIcon, WineMark, GrapeIcon } from "../icons";
 
 const ACTIONS = [
-  { to: "/catalog", title: "Explore Wines", sub: "Browse the collection", Icon: GlassIcon, c: "#722F37", c2: "#4a1c22", big: true },
-  { to: "/tastings", title: "Host a Tasting", sub: "Build a flight, invite friends", Icon: UsersIcon, c: "#5c7a5a", c2: "#3a5438", big: true },
-  { to: "/learn/process", title: "How It's Made", sub: "The winemaking journey", Icon: WineMark, c: "#A66A33", c2: "#79491f" },
-  { to: "/learn/wineries", title: "Wineries", sub: "Meet the producers", Icon: GrapeIcon, c: "#8A6D3B", c2: "#5f4a24" },
-  { to: "/learn", title: "Learn the Basics", sub: "Wine 101", Icon: BookIcon, c: "#9AA7B2", c2: "#6b7a85" },
+  { to: "/catalog", title: "Explore Wines", sub: "Browse the collection", Icon: GlassIcon, tone: "t-primary", big: true },
+  { to: "/tastings", title: "Host a Tasting", sub: "Build a flight, invite friends", Icon: UsersIcon, tone: "t-ink", big: true },
+  { to: "/learn/process", title: "How It's Made", sub: "The winemaking journey", Icon: WineMark, tone: "t-accent1" },
+  { to: "/learn/wineries", title: "Wineries", sub: "Meet the producers", Icon: GrapeIcon, tone: "t-accent2" },
+  { to: "/learn", title: "Learn the Basics", sub: "Wine 101", Icon: BookIcon, tone: "t-primary" },
 ];
 
-const HERO = "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=1000&q=80&auto=format";
 
 export default function Home() {
   const { user } = useAuth();
@@ -30,12 +29,7 @@ export default function Home() {
       <main className="screen home">
         {/* Photo hero with greeting */}
         <motion.div className="home-hero" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-          <div className="home-hero-photo">
-            <img src={HERO} alt="Vineyard rows at golden hour" loading="eager"
-              onError={(e) => { (e.currentTarget.closest(".home-hero-photo") as HTMLElement)?.classList.add("noimg"); }} />
-          </div>
           <div className="home-hero-text">
-            <img src="/logo.svg" alt="Wine Roam" className="home-hero-logo" />
             <span className="kicker">{user ? "Welcome back" : "Welcome"}</span>
             <h1>{name ? `Cheers, ${name}` : "What are we tasting?"}</h1>
             <p>Learn it, explore it, host it — start anywhere.</p>
@@ -54,7 +48,7 @@ export default function Home() {
               whileHover={{ y: -4 }}
               whileTap={{ scale: 0.98 }}
             >
-              <Link to={a.to} className="htile" style={{ background: `linear-gradient(145deg, ${a.c}, ${a.c2})` }}>
+              <Link to={a.to} className={`htile ${a.tone}`}>
                 <span className="htile-icn"><a.Icon size={a.big ? 26 : 22} /></span>
                 <div className="htile-body">
                   <div className="htile-t">{a.title}</div>

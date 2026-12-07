@@ -120,7 +120,7 @@ export default function AuthForm({ onDone }: { onDone?: () => void }) {
           autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
       )}
 
-      {err && <div style={{ color: "#b23b2c", fontSize: 13.5 }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
       {msg && <div className="muted" style={{ fontSize: 13 }}>{msg}</div>}
 
       <button className="btn block" disabled={busy} onClick={submit}>{busy ? "…" : cta}</button>

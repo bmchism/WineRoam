@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Wordmark from "../design/ui/Wordmark";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { WineMark } from "../icons";
 import { appBack, crumbTrail } from "../lib/nav";
@@ -38,9 +39,7 @@ export default function AppBar({
           </button>
         )}
         {brand ? (
-          <Link to="/home" aria-label="Home">
-            <img src="/logo.svg" alt="Wine Roam" style={{ height: 30, display: "block" }} />
-          </Link>
+          <Wordmark to="/home" />
         ) : (
           <>
             {!back && (
@@ -48,7 +47,7 @@ export default function AppBar({
                 <WineMark className="mark" />
               </Link>
             )}
-            <h1>{title}</h1>
+            <span className="appbar-title">{title}</span>
           </>
         )}
         {user && (

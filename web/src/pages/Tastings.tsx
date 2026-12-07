@@ -57,7 +57,7 @@ export default function Tastings() {
         </div>
 
         <Link to="/tastings/build" className="card tap" style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 16 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, flex: "none", background: "var(--amber)", color: "#fff", display: "grid", placeItems: "center", fontSize: 24, fontWeight: 700 }}>+</div>
+          <div style={{ width: 44, height: 44, borderRadius: 12, flex: "none", background: "var(--amber)", color: "var(--white)", display: "grid", placeItems: "center", fontSize: 24, fontWeight: 700 }}>+</div>
           <div style={{ flex: 1 }}>
             <h3 style={{ fontFamily: "var(--serif)", margin: 0, fontSize: 18 }}>Build your own flight</h3>
             <p className="muted" style={{ margin: "3px 0 0", fontSize: 14 }}>Pick any bottles, in any order.</p>

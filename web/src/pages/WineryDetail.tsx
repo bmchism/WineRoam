@@ -29,7 +29,7 @@ export default function WineryDetail() {
     <>
       <AppBar title={winery.name} back />
       <main className="screen">
-        <div className="hero" style={{ background: `linear-gradient(145deg, #722F37, #4a1c22)` }}>
+        <div className="hero" style={{ background: `linear-gradient(145deg, var(--primary), var(--ink))` }}>
           <span style={{ display: "inline-flex", background: "rgba(255,255,255,.15)", borderRadius: 10, padding: 8 }}>
             <GrapeIcon size={28} />
           </span>

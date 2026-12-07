@@ -2,11 +2,11 @@ import { useState } from "react";
 import { fetchAuthSession } from "aws-amplify/auth";
 
 const SPIRITS = [
-  { id: "wine", label: "Wine", href: "https://wine.roamthrough.com", color: "#722F37" },
-  { id: "gin", label: "Gin", href: "https://gin.roamthrough.com", color: "#4A7C59" },
-  { id: "bourbon", label: "Bourbon", href: "https://bourbon.roamthrough.com", color: "#B5651D" },
-  { id: "tequila", label: "Tequila", href: "https://tequila.roamthrough.com", color: "#2E86AB" },
-  { id: "scotch", label: "Scotch", href: "https://scotch.roamthrough.com", color: "#C28A3D" },
+  { id: "wine", label: "Wine", href: "https://wine.roamthrough.com", color: "var(--primary)" },
+  { id: "gin", label: "Gin", href: "https://gin.roamthrough.com", color: "var(--ink)" },
+  { id: "bourbon", label: "Bourbon", href: "https://bourbon.roamthrough.com", color: "var(--primary)" },
+  { id: "tequila", label: "Tequila", href: "https://tequila.roamthrough.com", color: "var(--ink)" },
+  { id: "scotch", label: "Scotch", href: "https://scotch.roamthrough.com", color: "var(--primary)" },
 ] as const;
 
 interface SpiritsNavProps {
@@ -57,8 +57,8 @@ export function SpiritsNav({ currentApp }: SpiritsNavProps) {
             position: "absolute",
             top: "100%",
             left: 0,
-            background: "#fff",
-            border: "1px solid #ddd",
+            background: "var(--white)",
+            border: "1px solid var(--line)",
             borderRadius: 6,
             minWidth: 180,
             boxShadow: "0 4px 12px rgba(0,0,0,0.15)",

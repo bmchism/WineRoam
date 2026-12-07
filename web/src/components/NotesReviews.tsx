@@ -111,7 +111,7 @@ export default function NotesReviews({ bottleId, accent }: { bottleId: string; a
               {review.published ? "Visible on this bottle" : "Private until you turn this on"}
             </div>
           </div>
-          <button className={`toggle${review.published ? " on" : ""}`} onClick={togglePublish} aria-pressed={review.published}>
+          <button className={`toggle${review.published ? " on" : ""}`} onClick={togglePublish} aria-pressed={review.published} aria-label="Publish review">
             <span className="knob" />
           </button>
         </div>

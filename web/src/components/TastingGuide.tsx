@@ -8,7 +8,7 @@ import { articleBySlug, wineTypeGuides } from "../data/learn";
 // from learn.ts (single source); this adds visuals + interactivity on top.
 
 const STEP_ICONS = ["🥃", "🍸", "👁️", "👃", "👅"]; // pour, glass, look, smell, taste
-const STEP_TINTS = ["#7FA15A", "#C9A24B", "#9AA7B2", "#C28A3D", "#B5654D"];
+const STEP_TINTS = ["var(--accent-1)", "var(--accent-2)", "var(--ink-soft)", "var(--primary)", "var(--primary)"];
 
 import { FLAVOR_GROUPS as FLAVORS } from "./FlavorWheel";
 
@@ -17,8 +17,8 @@ const GLASSES = [
   { emoji: "🍷", name: "Tulip wine glass", verdict: "ok", note: "Works in a pinch — concentrates aroma reasonably well." },
   { emoji: "🧪", name: "Caballito (shot)", verdict: "avoid", note: "Built for shots, not tasting. Skip it." },
 ];
-const V_COLOR: Record<string, string> = { best: "var(--agave-deep)", ok: "var(--amber)", avoid: "#a3392f" };
-const V_BG: Record<string, string> = { best: "#e9f0e4", ok: "#fdeede", avoid: "#fcefec" };
+const V_COLOR: Record<string, string> = { best: "var(--agave-deep)", ok: "var(--amber)", avoid: "var(--error)" };
+const V_BG: Record<string, string> = { best: "var(--success-bg)", ok: "var(--warning-bg)", avoid: "var(--error-bg)" };
 const V_LABEL: Record<string, string> = { best: "Best", ok: "OK", avoid: "Avoid" };
 
 function Photo({ file, alt }: { file: string; alt: string }) {
@@ -128,7 +128,7 @@ export default function TastingGuide() {
                     <button
                       key={n}
                       className={`tg-chip${on ? " on" : ""}`}
-                      style={on ? { background: grp.color, borderColor: grp.color, color: "#fff" } : { ["--c" as string]: grp.color }}
+                      style={on ? { background: grp.color, borderColor: grp.color, color: "var(--white)" } : { ["--c" as string]: grp.color }}
                       onClick={() => toggle(n)}
                     >
                       {n}

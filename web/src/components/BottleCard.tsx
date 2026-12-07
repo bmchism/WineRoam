@@ -6,7 +6,7 @@ import { ChevronRight } from "../icons";
 
 export default function BottleCard({ bottle, index = 0 }: { bottle: Bottle; index?: number }) {
   const imageUrl = bottle.imageKeys?.[0];
-  const accent = bottle.accent || "#722F37";
+  const accent = bottle.accent || "var(--primary)";
   const wineType = bottle.wineType || bottle.expression || "Red";
   const producer = bottle.producer || bottle.brand || "";
   const region = bottle.region || bottle.grapeRegion || bottle.agaveRegion || "";

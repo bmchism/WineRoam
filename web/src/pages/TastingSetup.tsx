@@ -89,6 +89,7 @@ export default function TastingSetup() {
           </div>
           <button
             className={`toggle${opts.quiz ? " on" : ""}`}
+            aria-label="End with a quiz"
             onClick={() => setOpts((o) => ({ ...o, quiz: !o.quiz }))}
             aria-pressed={opts.quiz}
           >

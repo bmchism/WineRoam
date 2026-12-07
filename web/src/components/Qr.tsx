@@ -5,7 +5,7 @@ import QRCode from "qrcode";
 export default function Qr({ value, size = 200 }: { value: string; size?: number }) {
   const [src, setSrc] = useState("");
   useEffect(() => {
-    QRCode.toDataURL(value, { width: size, margin: 1, color: { dark: "#2A2118", light: "#FFFFFF" } })
+    QRCode.toDataURL(value, { width: size, margin: 1, color: { dark: getComputedStyle(document.documentElement).getPropertyValue("--ink-fixed").trim() || "#000000", light: "#ffffff" } })
       .then(setSrc)
       .catch(() => setSrc(""));
   }, [value, size]);

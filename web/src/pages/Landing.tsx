@@ -1,153 +1,108 @@
-import { useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { motion } from "framer-motion";
-import { AgaveMark, BookIcon, UsersIcon, GlassIcon } from "../icons";
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import LegalFooter from "../components/LegalFooter";
-import { useAuth } from "../lib/auth";
+import Wordmark from "../design/ui/Wordmark";
+import PourGlass from "../design/ui/PourGlass";
+import JoinBox from "../design/ui/JoinBox";
+import Button from "../design/ui/Button";
+import { SPIRIT, SPIRIT_SITES } from "../lib/spirit";
+import { curatedFlights, bottlesForFlight } from "../data/flights";
+import { useBottlesReady } from "../lib/bottleStore";
 
-// Colorful, photo-rich agave shot for the hero (Wikimedia Commons, CC). Falls
-// back to a gradient if it fails to load (see .land-hero-photo.noimg).
-const HERO_IMG =
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Paisaje_agavero_(Tequila,_Jalisco)_1.jpg?width=1100";
-
-// Positioned as a group activity first — the app is the excuse to gather.
-const OCCASIONS = [
-  { emoji: "🍽️", title: "Dinner parties", body: "A built-in icebreaker between courses — pour, score, and debate.", c: "#c2742a", c2: "#8a4d14" },
-  { emoji: "🤝", title: "Team building", body: "A relaxed, hands-on activity that actually gets people talking.", c: "#5E8C7D", c2: "#3c6457" },
-  { emoji: "🥂", title: "Friends night", body: "Skip the same old bar — host a guided flight right on the couch.", c: "#9c5bb0", c2: "#6d3a80" },
+const STEPS = [
+  { t: "Learn it", d: `A quick, snob-free crash course on ${SPIRIT.name.toLowerCase()}.` },
+  { t: "Build a flight", d: "Grab a ready-made lineup or pick your own bottles." },
+  { t: "Invite", d: "Share a QR code or link. Guests join with just a name." },
+  { t: "Taste and score", d: "Everyone rates each pour and jots notes on their phone." },
+  { t: "Quiz the table", d: "See who actually remembers what they drank." },
+  { t: "Crown a winner", d: "Leaderboard, confetti, bragging rights." },
 ];
-
-const FEATURES = [
-  { Icon: BookIcon, title: "Learn about Tequila", body: "What it is, how it's made, and what makes each pour different — no snobbery required.", c: "#6f9450", c2: "#41602f" },
-  { Icon: UsersIcon, title: "Host live tastings", body: "Everyone joins by QR on their phones, rates each pour together, and scores reveal at once.", c: "#c2742a", c2: "#8a4d14" },
-  { Icon: GlassIcon, title: "Score & quiz", body: "Rate color, aroma, palate, and finish — then a quick quiz crowns the night's tequila expert.", c: "#5E8C7D", c2: "#3c6457" },
-];
+const DOTS = ["var(--primary)", "var(--accent-1)", "var(--accent-2)", "var(--ink)", "var(--primary)", "var(--accent-1)"];
 
 export default function Landing() {
-  const { user, loading } = useAuth();
-  const nav = useNavigate();
-  const [params] = useSearchParams();
-  // Where to land after auth: the gated page the visitor was sent here from, else home.
-  const next = params.get("next") || "/home";
-  const authToken = params.get("auth_token");
-
-  // Signed-in users skip the nav-less marketing page and land in the app.
-  // Also skip if auth_token present (SSO handoff from another app in progress).
-  useEffect(() => {
-    if ((user || authToken) && !loading) nav(next, { replace: true });
-  }, [user, loading, nav, next, authToken]);
-
-  if (loading || user || authToken) return <div className="screen"></div>;
+  useBottlesReady();
+  const reduce = useReducedMotion();
+  const flights = curatedFlights.slice(0, 4);
+  const others = SPIRIT_SITES.filter((s) => s.id !== SPIRIT.id);
 
   return (
-    <div className="landing">
-      <motion.header
-        className="land-hero"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="land-hero-photo">
-          <img
-            src={HERO_IMG}
-            alt="Blue agave fields at golden hour in Tequila, Jalisco"
-            loading="eager"
-            referrerPolicy="no-referrer"
-            onError={(e) => (e.currentTarget.closest(".land-hero-photo") as HTMLElement)?.classList.add("noimg")}
-          />
-        </div>
-        <div className="land-hero-overlay">
-          <div className="land-mark"><AgaveMark size={30} /> <span>Tequila Roam</span></div>
-          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.45 }}>
-            Learn it.<br />Taste it.<br />Host it.
-          </motion.h1>
-          <p className="land-hero-sub">
-            Turn any get-together into a guided tequila tasting — pour, score each
-            sip together, and crown a winner. No expertise needed.
-          </p>
-          <Link to="/home" className="btn land-hero-cta">Start your free tasting →</Link>
-        </div>
-      </motion.header>
-
-      <section className="land-occasions">
-        <div className="section-head land-center">
-          <span className="kicker">Bring the table together</span>
-          <h2>Made for a group</h2>
-        </div>
-        <div className="occ-grid">
-          {OCCASIONS.map((o, i) => (
-            <motion.div
-              key={o.title}
-              className="occ-tile"
-              style={{ background: `linear-gradient(150deg, ${o.c}, ${o.c2})` }}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-              whileHover={{ y: -5 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <span className="occ-emoji" aria-hidden>{o.emoji}</span>
-              <div className="occ-title">{o.title}</div>
-              <div className="occ-body">{o.body}</div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section className="land-features">
-        <div className="section-head land-center">
-          <span className="kicker">How a night runs</span>
-          <h2>Everything you need</h2>
-        </div>
-        {FEATURES.map((f, i) => (
-          <motion.div
-            key={f.title}
-            className="land-feature"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.04 }}
-            whileHover={{ y: -3 }}
-          >
-            <span className="land-ficon" style={{ background: `linear-gradient(150deg, ${f.c}, ${f.c2})` }}>
-              <f.Icon size={22} />
-            </span>
+    <div className="pop-land">
+      <header className="pop-hero">
+        <div className="pop-in">
+          <div className="pop-bar">
+            <Wordmark />
+            <Button variant="secondary" to="/profile">My tastings</Button>
+          </div>
+          <div className="pop-grid">
             <div>
-              <div className="land-ftitle">{f.title}</div>
-              <div className="land-fbody">{f.body}</div>
+              <h1 className="pop-h1" aria-label={SPIRIT.headline.join(" ")}>
+                {SPIRIT.headline.map((w, i) => (
+                  <motion.span key={w} className={`l${i + 1}`} aria-hidden
+                    initial={reduce ? false : { opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 + i * 0.12, type: "spring", stiffness: 170, damping: 15 }}>{w}</motion.span>
+                ))}
+              </h1>
+              <p className="pop-sub">{SPIRIT.sub}</p>
+              <div className="pop-cta">
+                <Button to="/tastings">Start a tasting</Button>
+                <JoinBox />
+              </div>
             </div>
-          </motion.div>
-        ))}
-      </section>
-
-      <section className="land-about">
-        <div className="section-head land-center">
-          <span className="kicker">What it is</span>
-          <h2>Your tequila companion</h2>
+            <div className="pop-glass">
+              <PourGlass />
+              <span className="pop-sticker s1">Free. No account.</span>
+              <span className="pop-sticker s2">Score every pour</span>
+              <span className="pop-sticker s3">Crown a winner</span>
+            </div>
+          </div>
         </div>
-        <p className="land-sub land-center-text">
-          Tequila Roam is a guided home for additive-free tequila. Build a flight,
-          pour with friends, and let the app walk the table through color, aroma,
-          palate, and finish — then test what everyone learned with a quiz. Keep
-          private notes on every bottle and publish reviews to the community when
-          you're ready.
-        </p>
-      </section>
+      </header>
 
-      <section id="join" className="land-auth">
-        <div className="section-head" style={{ textAlign: "center" }}>
-          <span className="kicker">Ready?</span>
-          <h2>Start tasting</h2>
+      <main id="main-content">
+        <section className="pop-sec" aria-labelledby="how">
+          <h2 id="how">How a night runs</h2>
+          <p>Six steps from first pour to final bow. Works with any size group.</p>
+          <ol className="pop-steps" style={{ listStyle: "none", padding: 0 }}>
+            {STEPS.map((s, i) => (
+              <li key={s.t} className="pop-step"><span className="n" aria-hidden>{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="pop-sec" aria-labelledby="flights">
+          <h2 id="flights">Flights ready to pour</h2>
+          <p>Pick a lineup and go. Or build your own from the full catalog.</p>
+          <div className="pop-flights">
+            {flights.map((f) => (
+              <Link key={f.id} to={`/taste/${f.id}/setup`} className="card tap pop-flight">
+                <h3>{f.title}</h3>
+                <p>{f.subtitle}</p>
+                <div className="pop-dots">
+                  {f.bottleIds.slice(0, 6).map((b, i) => <i key={b} style={{ background: DOTS[i % DOTS.length] }} />)}
+                  <em>{bottlesForFlight(f).length || f.bottleIds.length} pours</em>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="pop-sec" aria-labelledby="others">
+          <h2 id="others">Rather drink something else?</h2>
+          <p>Same game, different glass.</p>
+          <div className="pop-others">
+            {others.map((s) => <a key={s.id} href={s.href} className="pop-other">{s.name}</a>)}
+          </div>
+        </section>
+      </main>
+
+      <section className="pop-final">
+        <div className="pop-in">
+          <h2>Who's got the best palate?</h2>
+          <Button to="/tastings">Start a tasting</Button>
+          <p className="legal">Free and open. Your email only brings up your past tastings. We store nothing else about you.</p>
         </div>
-        <Link to="/home" className="btn block">Start your free tasting →</Link>
-        <p className="muted" style={{ textAlign: "center", fontSize: 13, marginTop: 12 }}>
-          Free and open — no account needed. Been here before?{" "}
-          <Link to="/profile" style={{ color: "inherit", textDecoration: "underline" }}>Find your past tastings</Link>.
-        </p>
+        <LegalFooter />
       </section>
-
-      <LegalFooter />
     </div>
   );
 }

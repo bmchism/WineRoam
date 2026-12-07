@@ -244,7 +244,7 @@ export default function BottleDetail() {
         <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap", alignItems: "center" }}>
           {bottle.organic && <AfBadge size="md" asLink />}
           {bottle.verified === false && (
-            <span className="badge" style={{ background: "#fdeede", color: "var(--amber)" }}>
+            <span className="badge" style={{ background: "var(--warning-bg)", color: "var(--amber)" }}>
               Pending review
             </span>
           )}

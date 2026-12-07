@@ -59,7 +59,7 @@ export default function App() {
   const showNav = !NO_NAV.some((re) => re.test(pathname));
   // Desktop top nav shows on every page except the guest-join flow (CSS hides it
   // under 721px, where the bottom tab bar takes over).
-  const showTop = !/^\/join\//.test(pathname);
+  const showTop = !/^\/join\//.test(pathname) && pathname !== "/";
   useEdgeSwipeBack();
   useEffect(() => {
     ensureBottles();
@@ -71,7 +71,7 @@ export default function App() {
   }, [pathname]);
 
   return (
-    <div className="app">
+    <div className={pathname === "/" ? "app wide" : "app"}>
       <a href="#main" className="skip-link">Skip to content</a>
       {showTop && <TopNav />}
       <SyncBanner />

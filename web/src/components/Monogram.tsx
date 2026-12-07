@@ -23,7 +23,7 @@ export default function Monogram({
         height: size,
         borderRadius: 12,
         background: `linear-gradient(150deg, ${accent}, ${shade(accent)})`,
-        color: "#fff",
+        color: "var(--white)",
         display: "grid",
         placeItems: "center",
         fontFamily: "var(--serif)",

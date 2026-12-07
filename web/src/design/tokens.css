@@ -1,0 +1,96 @@
+/* Print Shop design tokens. Single source of truth: see DESIGN.md. */
+:root {
+  /* neutrals */
+  --white: #ffffff;
+  --black: #000000;
+  --paper: #fff3dc;
+  --paper-2: #ffe9bf;
+  --surface: #ffffff;
+  --ink: #0f1b5c;
+  --ink-fixed: #0f1b5c; /* never flips in dark mode (QR codes, print) */
+  --ink-soft: #2b3880;
+  --muted: #4f5a8f;
+  --line: #d9d0bc;
+  --field: #ffffff;
+
+  /* spirit colours (overridden per [data-spirit]) */
+  --primary: #ff5a1f;
+  --on-primary: #0f1b5c;
+  --accent-1: #2b4eff;
+  --accent-2: #ffd84a;
+  --on-accent-1: #ffffff;
+  --on-accent-2: #0f1b5c;
+  --tint-1: color-mix(in srgb, var(--accent-1) 14%, var(--surface));
+  --tint-2: color-mix(in srgb, var(--accent-2) 40%, var(--surface));
+  --tint-primary: color-mix(in srgb, var(--primary) 16%, var(--surface));
+
+  /* status */
+  --success: #0e7a45;
+  --success-bg: #d9f3e4;
+  --warning: #ffc62e;
+  --warning-text: #8a5300;
+  --warning-bg: #fff0c2;
+  --error: #c62828;
+  --error-bg: #fde3e1;
+  --info-bg: #dfe6ff;
+
+  /* type */
+  --display: "Archivo Black", "Arial Black", Impact, system-ui, sans-serif;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-display: clamp(2.5rem, 9vw + 0.5rem, 4.5rem);
+  --t-h1: clamp(2.1rem, 6vw + 0.5rem, 3rem);
+  --t-h2: clamp(1.6rem, 3vw + 0.9rem, 2.1rem);
+  --t-h3: 1.25rem;
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-tiny: 0.75rem;
+
+  /* space */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px;
+
+  /* shape */
+  --r-sm: 8px; --r: 12px; --r-lg: 14px; --r-pill: 999px;
+  --bw: 2.5px;
+  --edge: var(--ink);
+  --sh: 4px 4px 0 var(--edge);
+  --sh-lg: 6px 6px 0 var(--edge);
+  --sh-0: 0 0 0 var(--edge);
+  --scrim: color-mix(in srgb, var(--ink) 55%, transparent);
+  --glass: color-mix(in srgb, var(--white) 35%, transparent);
+
+  /* motion */
+  --dur-1: 100ms; --dur-2: 180ms; --dur-3: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* layout */
+  --nav-h: 68px;
+  --maxw: 720px;
+  --focus: var(--accent-1);
+
+  /* legacy aliases so un-migrated rules keep working while pages move over */
+  --cream: var(--paper); --cream-2: var(--paper-2);
+  --ink-2: var(--ink-soft);
+  --amber: var(--primary); --amber-soft: var(--primary);
+  --agave: var(--accent-1); --agave-deep: var(--accent-1);
+  --gold: var(--accent-2);
+  --shadow: var(--sh); --shadow-lg: var(--sh-lg);
+  --radius: var(--r); --radius-sm: var(--r-sm);
+  --serif: var(--display);
+}
+
+html[data-spirit="tequila"] { --primary: #ff5a1f; --on-primary: #0f1b5c; --accent-1: #2b4eff; --accent-2: #ffd84a; }
+html[data-spirit="bourbon"] { --primary: #ffb000; --on-primary: #0f1b5c; --accent-1: #d7263d; --accent-2: #0b7a75; --on-accent-2: #ffffff; }
+html[data-spirit="wine"]    { --primary: #d81b5b; --on-primary: #ffffff; --accent-1: #ff8fb8; --accent-2: #ffd84a; --on-accent-1: #0f1b5c; --focus: #2b4eff; }
+html[data-spirit="gin"]     { --primary: #2b4eff; --on-primary: #ffffff; --accent-1: #b8f23a; --accent-2: #ff8fb8; --on-accent-1: #0f1b5c; --focus: #0f1b5c; }
+html[data-spirit="scotch"]  { --primary: #0b7a75; --on-primary: #ffffff; --accent-1: #ff6a3d; --accent-2: #ffd84a; --on-accent-1: #0f1b5c; }
+
+/* dark mode (Profile toggle): night-blue paper, cream ink */
+[data-theme="dark"] {
+  --paper: #0a1036; --paper-2: #101a4d; --surface: #131d57; --field: #0e1646;
+  --ink: #fff3dc; --ink-soft: #e3d8c0; --muted: #b6bde0; --line: #2d3a7d;
+  --edge: #fff3dc;
+  --success-bg: #0f3b2a; --error-bg: #4a1618; --warning-bg: #4a3608; --info-bg: #1a2a6b;
+  --warning-text: #ffd36b;
+  --focus: #ffd84a;
+}
+html[data-spirit="gin"][data-theme="dark"] { --on-accent-1: #0f1b5c; }

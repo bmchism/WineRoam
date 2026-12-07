@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Field from "../design/ui/Field";
 import { getIdentity, setIdentity, isEmail, type Identity } from "../lib/identity";
 
 // Name + email capture. No account, no password: the email just lets us bring
@@ -29,29 +30,14 @@ export default function IdentityForm({
   return (
     <div className="card stack">
       {askName && (
-        <input
-          className="field"
-          placeholder="Your name (shown to the table)"
-          maxLength={40}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <Field label="Your name" hint="Shown to the table" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
       )}
-      <input
-        className="field"
-        type="email"
-        inputMode="email"
-        autoComplete="email"
-        placeholder="Your email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        onKeyDown={(e) => e.key === "Enter" && submit()}
-      />
-      <div className="muted" style={{ fontSize: 12.5 }}>
+      <Field label="Your email" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && submit()} />
+      <div className="field-hint">
         No account or password. Your email is only used to bring up your past tastings when you
         come back. We store nothing else about you.
       </div>
-      {err && <div style={{ color: "#b23b2c", fontSize: 13.5 }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
       <button className="btn block" onClick={submit}>{cta}</button>
     </div>
   );

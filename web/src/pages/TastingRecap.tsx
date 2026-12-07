@@ -98,10 +98,10 @@ export default function TastingRecap() {
 
         <div className="section-head"><span className="kicker">Export</span><h2>Share or Save</h2></div>
         <div className="home-grid">
-          <button className="home-tile tap" onClick={download}><span className="home-icn" style={{ background: "#5E8C7D" }}>⬇</span><div className="home-t">Download HTML</div></button>
-          <button className="home-tile tap" onClick={printPdf}><span className="home-icn" style={{ background: "#A66A33" }}>🖨</span><div className="home-t">Print / PDF</div></button>
-          <button className="home-tile tap" onClick={email}><span className="home-icn" style={{ background: "#B5651D" }}>✉</span><div className="home-t">Email it</div></button>
-          <button className="home-tile tap" onClick={text}><span className="home-icn" style={{ background: "#7FA15A" }}>💬</span><div className="home-t">Text it</div></button>
+          <button className="home-tile tap" onClick={download}><span className="home-icn" style={{ background: "var(--accent-1)" }}>⬇</span><div className="home-t">Download HTML</div></button>
+          <button className="home-tile tap" onClick={printPdf}><span className="home-icn" style={{ background: "var(--accent-2)" }}>🖨</span><div className="home-t">Print / PDF</div></button>
+          <button className="home-tile tap" onClick={email}><span className="home-icn" style={{ background: "var(--primary)" }}>✉</span><div className="home-t">Email it</div></button>
+          <button className="home-tile tap" onClick={text}><span className="home-icn" style={{ background: "var(--accent-1)" }}>💬</span><div className="home-t">Text it</div></button>
         </div>
       </main>
     </>

@@ -109,7 +109,7 @@ export default function Scan() {
             <div className="viewfinder">
               {phase === "result" && match ? (
                 <motion.div className="vf-result scan-reveal" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
-                  <span className={`badge pop-in ${fast ? "cached" : ""} dot`} style={!fast ? { background: "#fdeede", color: "var(--amber)" } : undefined}>
+                  <span className={`badge pop-in ${fast ? "cached" : ""} dot`} style={!fast ? { background: "var(--warning-bg)", color: "var(--amber)" } : undefined}>
                     {fast ? "Served from cache" : "Identified by Claude"}
                   </span>
                   {match.imageKeys?.[0] ? (

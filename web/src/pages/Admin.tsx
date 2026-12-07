@@ -138,10 +138,10 @@ function CostsPanel() {
           </button>
         </div>
       </div>
-      {err && <div style={{ color: "#b23b2c", fontSize: 13, margin: "0 2px 6px" }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
 
       {spikes.length > 0 && (
-        <div className="card" style={{ marginTop: 4, background: "#fdeede", border: "1px solid var(--amber)" }}>
+        <div className="card" style={{ marginTop: 4, background: "var(--warning-bg)", border: "1px solid var(--amber)" }}>
           <div style={{ fontWeight: 600, color: "var(--amber)", fontSize: 14 }}>⚠ AWS cost spike</div>
           <div className="muted" style={{ fontSize: 12.5, marginTop: 4 }}>
             {spikes.slice(0, 3).map((s) => `${s.name.slice(5)}: ${usd(s.amount)} (${s.mult.toFixed(1)}× avg)`).join(" · ")}
@@ -434,7 +434,7 @@ function UsersPanel() {
         <input className="field" placeholder="Search by email…" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1 }} />
         <button className="btn ghost" type="submit" style={{ marginLeft: 0, padding: "0 16px" }}>Search</button>
       </form>
-      {err && <div style={{ color: "#b23b2c", fontSize: 13.5, margin: "8px 2px 0" }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
 
       <div className="list" style={{ marginTop: 10 }}>
         {users.length === 0 && <div className="card muted" style={{ fontSize: 14 }}>No users found.</div>}
@@ -452,7 +452,7 @@ function UsersPanel() {
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
-                  {u.isAdmin && <span className="badge" style={{ background: "#e9f0e4", color: "var(--agave-deep)" }}>admin</span>}
+                  {u.isAdmin && <span className="badge" style={{ background: "var(--success-bg)", color: "var(--agave-deep)" }}>admin</span>}
                   <span className="muted" style={{ fontSize: 13 }}>{isOpen ? "▴" : "▾"}</span>
                 </div>
               </div>
@@ -479,7 +479,7 @@ function UsersPanel() {
                     {u.isAdmin
                       ? <button className="btn ghost" style={btn} disabled={dis} onClick={() => confirmAct(u, "removeAdmin", `Remove ${u.email || u.username} from admins?`)}>Remove admin</button>
                       : <button className="btn ghost" style={btn} disabled={dis} onClick={() => confirmAct(u, "addAdmin", `Make ${u.email || u.username} an admin?`)}>Make admin</button>}
-                    <button className="btn ghost" style={{ ...btn, color: "#a3392f" }} disabled={dis} onClick={() => confirmAct(u, "deleteUser", `Delete ${u.email || u.username}? This can't be undone.`)}>Delete</button>
+                    <button className="btn ghost" style={{ ...btn, color: "var(--error)" }} disabled={dis} onClick={() => confirmAct(u, "deleteUser", `Delete ${u.email || u.username}? This can't be undone.`)}>Delete</button>
                   </div>
                 </>
               )}
@@ -502,7 +502,7 @@ function UsersPanel() {
 
 const btn: React.CSSProperties = { marginLeft: 0, padding: "8px 12px", fontSize: 13 };
 
-const ALARM_COLOR = (s: string) => (s === "ALARM" ? "#b23b2c" : s === "OK" ? "var(--agave)" : "var(--amber)");
+const ALARM_COLOR = (s: string) => (s === "ALARM" ? "var(--error)" : s === "OK" ? "var(--agave)" : "var(--amber)");
 const ALARM_LABEL = (s: string) => (s === "ALARM" ? "In alarm" : s === "OK" ? "OK" : "No data");
 
 function AlarmsPanel() {
@@ -542,7 +542,7 @@ function AlarmsPanel() {
           <button className="btn ghost" style={{ marginLeft: 0, padding: "6px 12px", fontSize: 13 }} onClick={load}>↻ Refresh</button>
         </div>
       </div>
-      {err && <div style={{ color: "#b23b2c", fontSize: 13, margin: "0 2px 6px" }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
       <div className="card stack">
         {rows.length === 0 ? (
           <div className="muted" style={{ fontSize: 14 }}>{err || "No CloudWatch alarms configured."}</div>
@@ -601,7 +601,7 @@ function AuditPanel() {
         <span className="muted" style={{ fontSize: 12.5 }}>Admin actions, newest first ({rows.length})</span>
         <button className="btn ghost" style={{ marginLeft: 0, padding: "6px 12px", fontSize: 13 }} onClick={load}>↻ Refresh</button>
       </div>
-      {err && <div style={{ color: "#b23b2c", fontSize: 13, margin: "0 2px 6px" }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
       <div className="list" style={{ marginTop: 8 }}>
         {rows.length === 0 ? (
           <div className="card muted" style={{ fontSize: 14 }}>{err || "No admin actions recorded yet."}</div>
@@ -611,7 +611,7 @@ function AuditPanel() {
             return (
               <div key={`${r.at}-${i}`} className="card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-                  <span className="badge" style={{ background: danger ? "#fcefec" : "#e9f0e4", color: danger ? "#b23b2c" : "var(--agave-deep)" }}>
+                  <span className="badge" style={{ background: danger ? "var(--error-bg)" : "var(--success-bg)", color: danger ? "var(--error)" : "var(--agave-deep)" }}>
                     {ACTION_LABEL[r.action] ?? r.action}
                   </span>
                   <span className="muted" style={{ fontSize: 12 }}>{new Date(r.at).toLocaleString()}</span>
@@ -631,10 +631,10 @@ function AuditPanel() {
 }
 
 const FB_COLOR: Record<string, { bg: string; fg: string }> = {
-  Bug: { bg: "#fcefec", fg: "#b23b2c" },
-  Idea: { bg: "#e9f0e4", fg: "var(--agave-deep)" },
-  Praise: { bg: "#fdf2e3", fg: "var(--amber)" },
-  Other: { bg: "#eee", fg: "var(--ink-soft)" },
+  Bug: { bg: "var(--error-bg)", fg: "var(--error)" },
+  Idea: { bg: "var(--success-bg)", fg: "var(--agave-deep)" },
+  Praise: { bg: "var(--warning-bg)", fg: "var(--amber)" },
+  Other: { bg: "var(--line)", fg: "var(--ink-soft)" },
 };
 
 function FeedbackPanel() {
@@ -662,7 +662,7 @@ function FeedbackPanel() {
         <span className="muted" style={{ fontSize: 12.5 }}>User feedback, newest first ({rows.length})</span>
         <button className="btn ghost" style={{ marginLeft: 0, padding: "6px 12px", fontSize: 13 }} onClick={load}>↻ Refresh</button>
       </div>
-      {err && <div style={{ color: "#b23b2c", fontSize: 13, margin: "0 2px 6px" }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
       <div className="list" style={{ marginTop: 8 }}>
         {rows.length === 0 ? (
           <div className="card muted" style={{ fontSize: 14 }}>{err || "No feedback yet."}</div>
@@ -727,7 +727,7 @@ function PagesPanel() {
         <span className="muted" style={{ fontSize: 12.5 }}>Views per page, all-time ({total.toLocaleString()} total)</span>
         <button className="btn ghost" style={{ marginLeft: 0, padding: "6px 12px", fontSize: 13 }} onClick={load}>↻ Refresh</button>
       </div>
-      {err && <div style={{ color: "#b23b2c", fontSize: 13, margin: "0 2px 6px" }}>{err}</div>}
+      {err && <div className="field-error" role="alert">{err}</div>}
       {rows.length === 0 ? (
         <div className="card muted" style={{ fontSize: 14, marginTop: 8 }}>{err || "No page views recorded yet."}</div>
       ) : (
@@ -749,15 +749,15 @@ function PagesPanel() {
 }
 
 const ARCH: { layer: string; color: string; nodes: string[] }[] = [
-  { layer: "Client", color: "#6f9450", nodes: ["React + Vite PWA", "Service worker (offline + web push)", "Framer Motion UI"] },
-  { layer: "Edge / Delivery", color: "#5E8C7D", nodes: ["CloudFront CDN", "WAF", "S3 site bucket", "Route 53 + ACM cert"] },
-  { layer: "API", color: "#c2742a", nodes: ["AppSync GraphQL", "API key — public + guest tastings", "Cognito userPool — account + admin"] },
-  { layer: "Auth", color: "#a66a33", nodes: ["Cognito user pool", "Google IdP + Hosted UI", "admins group"] },
-  { layer: "Compute · Lambda", color: "#8A6D3B", nodes: ["api", "adminApi", "costApi", "chat", "enrich", "recognize", "quizGenerate", "moderate", "reminderSweep", "invite", "authEvents", "prewarm"] },
-  { layer: "Orchestration", color: "#c2603f", nodes: ["Step Functions — scan pipeline", "EventBridge — reminder cron"] },
-  { layer: "Data", color: "#9c5bb0", nodes: ["DynamoDB single-table (+ GSI1)", "S3 uploads bucket"] },
-  { layer: "AI", color: "#6C5BB9", nodes: ["Anthropic — Haiku → Sonnet → Opus", "workspace-scoped key + cost attribution"] },
-  { layer: "Integrations & Ops", color: "#5f7d8a", nodes: ["Resend (email)", "Twilio (SMS)", "Web Push (VAPID)", "Secrets Manager", "CloudWatch alarms + Budgets"] },
+  { layer: "Client", color: "var(--accent-1)", nodes: ["React + Vite PWA", "Service worker (offline + web push)", "Framer Motion UI"] },
+  { layer: "Edge / Delivery", color: "var(--accent-1)", nodes: ["CloudFront CDN", "WAF", "S3 site bucket", "Route 53 + ACM cert"] },
+  { layer: "API", color: "var(--primary)", nodes: ["AppSync GraphQL", "API key — public + guest tastings", "Cognito userPool — account + admin"] },
+  { layer: "Auth", color: "var(--accent-2)", nodes: ["Cognito user pool", "Google IdP + Hosted UI", "admins group"] },
+  { layer: "Compute · Lambda", color: "var(--ink-soft)", nodes: ["api", "adminApi", "costApi", "chat", "enrich", "recognize", "quizGenerate", "moderate", "reminderSweep", "invite", "authEvents", "prewarm"] },
+  { layer: "Orchestration", color: "var(--primary)", nodes: ["Step Functions — scan pipeline", "EventBridge — reminder cron"] },
+  { layer: "Data", color: "var(--accent-1)", nodes: ["DynamoDB single-table (+ GSI1)", "S3 uploads bucket"] },
+  { layer: "AI", color: "var(--ink)", nodes: ["Anthropic — Haiku → Sonnet → Opus", "workspace-scoped key + cost attribution"] },
+  { layer: "Integrations & Ops", color: "var(--ink-soft)", nodes: ["Resend (email)", "Twilio (SMS)", "Web Push (VAPID)", "Secrets Manager", "CloudWatch alarms + Budgets"] },
 ];
 
 const FLOWS: string[] = [
@@ -846,7 +846,7 @@ function BottlesPanel() {
           <div className="card" key={b.id}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
               <span style={{ fontWeight: 600 }}>{b.name}</span>
-              <span className="badge" style={b.verified ? { background: "#e9f0e4", color: "var(--agave-deep)" } : { background: "#fdeede", color: "var(--amber)" }}>{b.verified ? "verified" : "pending"}</span>
+              <span className="badge" style={b.verified ? { background: "var(--success-bg)", color: "var(--agave-deep)" } : { background: "var(--warning-bg)", color: "var(--amber)" }}>{b.verified ? "verified" : "pending"}</span>
             </div>
             <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>{b.wineType} · {b.producer} · {b.abv}%{b.organic ? " · 🍇" : ""}</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
@@ -854,7 +854,7 @@ function BottlesPanel() {
               <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => { const v = window.prompt("Winery ID:", b.wineryId); if (v) patch(b, { nom: v }); }}>Winery</button>
               <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => { const v = window.prompt("ABV %:", String(b.abv)); if (v && !isNaN(+v)) patch(b, { abv: +v }); }}>ABV</button>
               <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => patch(b, { additiveFree: !b.organic })}>🍇 {b.organic ? "off" : "on"}</button>
-              <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13, color: "#a3392f" }} disabled={busy === b.id} onClick={() => del(b)}>Delete</button>
+              <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13, color: "var(--error)" }} disabled={busy === b.id} onClick={() => del(b)}>Delete</button>
             </div>
           </div>
         ))}
@@ -914,14 +914,14 @@ function ModerationPanel() {
               </div>
               <p className="lead" style={{ margin: "6px 0 0", fontSize: 14.5 }}>{r.body}</p>
               {a && (
-                <div className="badge" style={{ marginTop: 10, background: flagged ? "#fcefec" : "#e9f0e4", color: flagged ? "#b23b2c" : "var(--agave-deep)" }}>
+                <div className="badge" style={{ marginTop: 10, background: flagged ? "var(--error-bg)" : "var(--success-bg)", color: flagged ? "var(--error)" : "var(--agave-deep)" }}>
                   AI: {flagged ? "⚠ flag" : "✓ ok"} — {a.reason}
                 </div>
               )}
               <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
                 <button className="btn ghost" style={{ marginLeft: 0, flex: 1, padding: 10 }} disabled={busy === key(r)} onClick={() => check(r)}>AI check</button>
                 <button className="btn ghost" style={{ marginLeft: 0, flex: 1, padding: 10, color: "var(--agave-deep)" }} disabled={busy === key(r)} onClick={() => decide(r, "approve")}>Approve</button>
-                <button className="btn ghost" style={{ marginLeft: 0, flex: 1, padding: 10, color: "#a3392f" }} disabled={busy === key(r)} onClick={() => decide(r, "block")}>Block</button>
+                <button className="btn ghost" style={{ marginLeft: 0, flex: 1, padding: 10, color: "var(--error)" }} disabled={busy === key(r)} onClick={() => decide(r, "block")}>Block</button>
               </div>
             </div>
           );

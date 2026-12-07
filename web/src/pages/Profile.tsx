@@ -173,7 +173,7 @@ export default function Profile() {
                   <div style={{ fontWeight: 600, fontSize: 14.5 }}>Text me about tastings</div>
                   <div className="muted" style={{ fontSize: 12.5 }}>Invites & reminders via SMS</div>
                 </div>
-                <button className={`toggle${p.notify ? " on" : ""}`} onClick={() => set({ notify: !p.notify })} aria-pressed={p.notify}><span className="knob" /></button>
+                <button className={`toggle${p.notify ? " on" : ""}`} onClick={() => set({ notify: !p.notify })} aria-pressed={p.notify} aria-label="Reminders"><span className="knob" /></button>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ flex: 1 }}>
