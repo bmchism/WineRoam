@@ -4,23 +4,19 @@ import LegalFooter from "../components/LegalFooter";
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Do I need an account?",
-    a: "Yes to use the full app — browsing bottles, hosting tastings, saving your shelf and notes. The one exception: if someone shares a tasting link or QR code with you, you can join that tasting, see the bottles in it, take notes, and do the quiz without an account.",
+    a: "No. Pick a spirit, then set up a tasting or join one. Add your email if you want your past tastings to show up when you come back. There is no password.",
   },
   {
-    q: "How do guest tastings work?",
-    a: "A host shares a link or QR code. You open it on your phone, add a name, and follow along — rating each pour and taking the quiz. You only get the tasting itself; the rest of the app stays behind a free account.",
+    q: "How do I join a tasting?",
+    a: "The host shares a link, QR code or join code. Open it, add your name and email, then rate each pour and take the quiz.",
   },
   {
-    q: "How do I create an account?",
-    a: "Use your email and a password, or continue with your Google account. (Apple sign-in is coming soon.) Your shelf, history, and notes then sync across your devices.",
+    q: "How do I find my past tastings?",
+    a: "Enter the same email you used before. Your tastings are saved under it. We store nothing else about you.",
   },
   {
     q: "What does “organic” mean?",
     a: "Wine can legally contain small amounts of organics (sweeteners, coloring, glycerin, oak extract) without disclosure. “Organic” means the bottle is made from grape, water, yeast, and time — nothing added. We focus on these expressions and label them where verified.",
-  },
-  {
-    q: "How does bottle scanning work?",
-    a: "Snap a label and the app identifies the bottle and pulls up its full profile. Scanning uses AI and requires an account.",
   },
   {
     q: "Are my tasting notes private?",

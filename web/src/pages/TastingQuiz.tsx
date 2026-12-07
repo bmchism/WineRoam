@@ -13,10 +13,13 @@ import { buildQuiz } from "../lib/quiz";
 
 export default function TastingQuiz() {
   const { id } = useParams();
-  const nav = useNavigate();
-  const flight: Flight | null =
-    id === "custom" ? loadCustomFlight() : id ? flightById(id) ?? null : null;
+  const flight: Flight | null = id === "custom" ? loadCustomFlight() : id ? flightById(id) ?? null : null;
   if (!flight) return <Navigate to="/tastings" replace />;
+  return <TastingQuizInner flight={flight} />;
+}
+
+function TastingQuizInner({ flight }: { flight: Flight }) {
+  const nav = useNavigate();
 
   const bottles = bottlesForFlight(flight);
   const quiz = useMemo(() => buildQuiz(bottles), [flight.id]);

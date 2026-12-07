@@ -14,8 +14,13 @@ type Phase = "guide" | "rate" | "reveal";
 
 export default function TastingRunner() {
   const { id } = useParams();
-  const nav = useNavigate();
   const flight: Flight | null = id === "custom" ? loadCustomFlight() : id ? flightById(id) ?? null : null;
+  if (!flight) return <Navigate to="/tastings" replace />;
+  return <TastingRunnerInner flight={flight} />;
+}
+
+function TastingRunnerInner({ flight }: { flight: Flight }) {
+  const nav = useNavigate();
 
   useEffect(() => {
     if (flight) {
@@ -25,7 +30,6 @@ export default function TastingRunner() {
     }
   }, [flight?.id]);
 
-  if (!flight) return <Navigate to="/tastings" replace />;
 
   const bottles = bottlesForFlight(flight);
   const options = loadOptions(flight.id);

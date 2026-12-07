@@ -42,7 +42,7 @@ export default function TastingGuide() {
 
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const toggle = (n: string) =>
-    setPicked((p) => { const x = new Set(p); x.has(n) ? x.delete(n) : x.add(n); return x; });
+    setPicked((p) => { const x = new Set(p); if (x.has(n)) x.delete(n); else x.add(n); return x; });
 
   return (
     <>

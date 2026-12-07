@@ -14,7 +14,7 @@ describe("hostScript", () => {
 
   it("always closes with the pour instruction", () => {
     const lines = hostScript(b, 1, 3);
-    expect(lines[lines.length - 1].toLowerCase()).toContain("pour about an ounce");
+    expect(lines[lines.length - 1].toLowerCase()).toContain("pour about two ounces");
   });
 
   it("never emits empty lines", () => {

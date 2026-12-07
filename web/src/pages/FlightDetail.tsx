@@ -11,10 +11,15 @@ import { useToast } from "../components/Toast";
 
 export default function FlightDetail() {
   const { id } = useParams();
+  const base = id ? flightById(id) : undefined;
+  if (!base) return <Navigate to="/tastings" replace />;
+  return <FlightDetailInner base={base} />;
+}
+
+function FlightDetailInner({ base }: { base: Flight }) {
   const nav = useNavigate();
   const ready = useBottlesReady();
 
-  const base = id ? flightById(id) : undefined;
   const [ids, setIds] = useState<string[]>(base ? base.bottleIds : []);
   const [edited, setEdited] = useState(false);
   const [picker, setPicker] = useState<{ at: number | "add" } | null>(null);
@@ -22,7 +27,6 @@ export default function FlightDetail() {
   const [saved, setSaved] = useState(false);
   const toast = useToast();
 
-  if (!base) return <Navigate to="/tastings" replace />;
 
   const share = async () => {
     const url = `${location.origin}/shared?d=${encodeFlight(base.title, base.subtitle, ids)}`;

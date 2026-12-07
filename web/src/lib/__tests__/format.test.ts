@@ -6,12 +6,8 @@ describe("cleanNom", () => {
     expect(cleanNom("1619")).toBe("1619");
   });
 
-  it("strips a 'NOM-' prefix", () => {
-    expect(cleanNom("NOM-1619")).toBe("1619");
-  });
-
-  it("strips a 'NOM ' prefix case-insensitively", () => {
-    expect(cleanNom("nom 1234")).toBe("1234");
+  it("is a pass-through for wine (NOM numbers are tequila-only)", () => {
+    expect(cleanNom("NOM-1619")).toBe("NOM-1619");
   });
 
   it("trims surrounding whitespace", () => {

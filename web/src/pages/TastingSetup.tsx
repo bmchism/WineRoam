@@ -17,14 +17,17 @@ import { isApiConfigured } from "../lib/config";
 // recommended host-paced + social reveal; the host can switch per session.
 export default function TastingSetup() {
   const { id } = useParams();
+  const flight: Flight | null = id === "custom" ? loadCustomFlight() : id ? flightById(id) ?? null : null;
+  if (!flight) return <Navigate to="/tastings" replace />;
+  return <TastingSetupInner flight={flight} />;
+}
+
+function TastingSetupInner({ flight }: { flight: Flight }) {
   const nav = useNavigate();
-  const flight: Flight | null =
-    id === "custom" ? loadCustomFlight() : id ? flightById(id) ?? null : null;
   // Unlock full bottle pages for this flight's bottles (guest tasting access).
   useEffect(() => {
     if (flight) allowGuestBottles(bottlesForFlight(flight).map((b) => b.id));
   }, [flight?.id]);
-  if (!flight) return <Navigate to="/tastings" replace />;
 
   const [opts, setOpts] = useState<SessionOptions>(loadOptions(flight.id));
   const bottles = bottlesForFlight(flight);
