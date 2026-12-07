@@ -31,8 +31,8 @@ export default defineConfig({
         short_name: "Wine Roam",
         description:
           "Learn wine, scan bottles, host live tastings, and take notes.",
-        theme_color: "#722F37",
-        background_color: "#FBF7F0",
+        theme_color: "#D81B5B",
+        background_color: "#FFF3DC",
         display: "standalone",
         start_url: "/",
         icons: [
