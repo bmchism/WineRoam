@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { AgaveMark, BookIcon, UsersIcon, GlassIcon } from "../icons";
-import AuthForm from "../components/AuthForm";
 import LegalFooter from "../components/LegalFooter";
 import { useAuth } from "../lib/auth";
 
@@ -31,7 +30,6 @@ export default function Landing() {
   // Where to land after auth: the gated page the visitor was sent here from, else home.
   const next = params.get("next") || "/home";
   const authToken = params.get("auth_token");
-  const done = () => nav(next, { replace: true });
 
   // Signed-in users skip the nav-less marketing page and land in the app.
   // Also skip if auth_token present (SSO handoff from another app in progress).
@@ -133,20 +131,18 @@ export default function Landing() {
           pour with friends, and let the app walk the table through color, aroma,
           palate, and finish — then test what everyone learned with a quiz. Keep
           private notes on every bottle and publish reviews to the community when
-          you're ready. An account keeps your shelf, history, and notes in sync
-          across devices.
+          you're ready.
         </p>
       </section>
 
       <section id="join" className="land-auth">
         <div className="section-head" style={{ textAlign: "center" }}>
-          <span className="kicker">Optional</span>
-          <h2>Sign in to sync</h2>
+          <span className="kicker">Ready?</span>
+          <h2>Start tasting</h2>
         </div>
-        <AuthForm onDone={done} />
+        <Link to="/home" className="btn block">Start your free tasting →</Link>
         <p className="muted" style={{ textAlign: "center", fontSize: 13, marginTop: 12 }}>
-          Everything is free and open — no account needed. Sign in only if you want
-          your shelf, history, and notes synced across devices. Been here before?{" "}
+          Free and open — no account needed. Been here before?{" "}
           <Link to="/profile" style={{ color: "inherit", textDecoration: "underline" }}>Find your past tastings</Link>.
         </p>
       </section>

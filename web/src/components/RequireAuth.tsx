@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { SkeletonList } from "./Skeleton";
+import AuthForm from "./AuthForm";
 
 // Route guard: requires a signed-in account to render `children`. An optional
 // `allowGuest` escape hatch lets no-account guests through for specific routes
@@ -31,9 +32,12 @@ export default function RequireAuth({
 
   if (admin) {
     if (!user) {
-      const returnUrl = encodeURIComponent(window.location.href);
-      window.location.href = `https://spirits.roamthrough.com/?return=${returnUrl}`;
-      return null;
+      return (
+        <div className="screen">
+          <div className="page-title"><span className="kicker">Admin</span><h1>Sign in</h1></div>
+          <AuthForm />
+        </div>
+      );
     }
     return isAdmin ? children : <Navigate to="/home" replace />;
   }

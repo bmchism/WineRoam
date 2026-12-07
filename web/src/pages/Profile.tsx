@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AppBar from "../components/AppBar";
-import AuthForm from "../components/AuthForm";
 import LegalFooter from "../components/LegalFooter";
 import { useAuth, doChangePassword, mfaEnabled, startTotpSetup, confirmTotpSetup, disableTotp } from "../lib/auth";
 import Qr from "../components/Qr";
@@ -271,10 +270,6 @@ export default function Profile() {
         ) : (
           <>
             <GuestHistory />
-            <details style={{ marginTop: 22 }}>
-              <summary className="muted" style={{ cursor: "pointer", fontSize: 14 }}>Have an account? Sign in</summary>
-              <div style={{ marginTop: 10 }}><AuthForm /></div>
-            </details>
           </>
         )}
         <LegalFooter />

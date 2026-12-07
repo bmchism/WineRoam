@@ -68,7 +68,7 @@ export default function NotesReviews({ bottleId, accent }: { bottleId: string; a
     onReview({ published: publish });
     if (!isApiConfigured) return;
     if (!user) {
-      setStatus("Create an account to publish to the community. Your note stays saved on this device.");
+      setStatus("Community reviews aren't open to everyone yet. Your note stays saved on this device.");
       return;
     }
     try {
