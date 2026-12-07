@@ -47,7 +47,7 @@ export class SpiritAuthStack extends Stack {
 
     // ---------------------------------------------------------------- User Pool
     this.userPool = new cognito.UserPool(this, "SpiritUserPool", {
-      selfSignUpEnabled: true,
+      selfSignUpEnabled: false, // admins only; visitors need no account
       signInAliases: { email: true },
       autoVerify: { email: true },
       passwordPolicy: {
