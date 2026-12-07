@@ -219,4 +219,7 @@ label.lbl, .label { display: block; font-weight: 700; font-size: var(--t-small);
 .htile-body { min-width: 0; }
 .fb-fab { width: 48px; height: 48px; background: var(--surface); color: var(--ink); border: var(--bw) solid var(--edge); box-shadow: var(--sh); left: auto; right: 14px; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px); }
 .fb-fab.open { background: var(--ink); color: var(--paper); }
+.fb-panel { left: auto; right: 14px; width: min(380px, calc(100vw - 28px)); }
+/* Keep the floating feedback button from covering the last line of any screen. */
+@media (max-width: 720px) { .screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 84px); } }
 .legal-links a, .legal-foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-2); }

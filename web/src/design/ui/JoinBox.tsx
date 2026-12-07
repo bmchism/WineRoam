@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-// Enter the 4-character code from the host's screen or QR.
+// Enter the join code from the host's screen or QR.
 export default function JoinBox() {
   const nav = useNavigate();
   const id = useId();

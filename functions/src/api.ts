@@ -310,7 +310,7 @@ async function submitFeedback(a: any): Promise<boolean> {
 
 async function startSession(a: any, event: AppSyncEvent): Promise<TastingSession> {
   const sessionId = randomUUID();
-  const joinCode = randomUUID().slice(0, 4).toUpperCase();
+  const joinCode = randomUUID().replace(/-/g, "").slice(0, 6).toUpperCase();
   const now = new Date().toISOString();
   const session: TastingSession = {
     sessionId,
