@@ -18,6 +18,7 @@ import {
 } from "aws-amplify/auth";
 import { Hub } from "aws-amplify/utils";
 import { isAuthConfigured } from "./config";
+import { getSharedToken, setSharedToken, clearSharedToken } from "./sharedStorage";
 
 export interface AuthUser {
   username: string;
@@ -79,6 +80,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       setUser({ username: cu.username, email, name });
       setIsAdmin(admin);
+      // Store token in shared cookie for SSO across subdomains
+      try {
+        const session = await fetchAuthSession();
+        const idToken = session.tokens?.idToken?.toString();
+        if (idToken) setSharedToken(idToken);
+      } catch {
+        /* token storage optional */
+      }
     } catch {
       setUser(null);
       setIsAdmin(false);
@@ -88,6 +97,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
+    // Check for auth_token in URL (from spirits SSO redirect)
+    const params = new URLSearchParams(window.location.search);
+    const authToken = params.get("auth_token");
+    if (authToken) {
+      try {
+        const payload = JSON.parse(atob(authToken.split(".")[1]));
+        const clientId = payload.aud;
+        localStorage.setItem(
+          `CognitoIdentityServiceProvider.${clientId}.idToken`,
+          authToken
+        );
+        // Clean URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch (e) {
+        console.error("Failed to restore auth token from URL:", e);
+      }
+    }
+
+    // Check for shared token from cookie (backup)
+    const sharedToken = getSharedToken();
+    if (sharedToken && !authToken) {
+      try {
+        const payload = JSON.parse(atob(sharedToken.split(".")[1]));
+        const clientId = payload.aud;
+        localStorage.setItem(
+          `CognitoIdentityServiceProvider.${clientId}.idToken`,
+          sharedToken
+        );
+      } catch (e) {
+        console.error("Failed to restore shared token:", e);
+      }
+    }
+
     refresh();
     // After a federated (Google/Apple) Hosted-UI redirect returns to the app,
     // Amplify completes the token exchange and fires these events — re-read the
@@ -105,8 +147,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return stop;
   }, []);
 
+  // If user not found locally but token exists in URL (from auth-callback handoff),
+  // store it and reload. This enables SSO across app domains.
+  useEffect(() => {
+    if (!user && !loading) {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("token");
+      if (token) {
+        try {
+          const payload = JSON.parse(atob(token.split(".")[1]));
+          const clientId = payload.aud;
+          localStorage.setItem(
+            `CognitoIdentityServiceProvider.${clientId}.idToken`,
+            token
+          );
+          // Remove token from URL and reload to let Amplify pick it up
+          window.history.replaceState({}, document.title, window.location.pathname);
+          window.location.reload();
+        } catch (e) {
+          console.error("Failed to process token handoff:", e);
+        }
+      }
+    }
+  }, [user, loading]);
+
   const signOut = async () => {
     await amplifySignOut();
+    clearSharedToken();
     setUser(null);
     setIsAdmin(false);
   };
@@ -155,7 +222,7 @@ export async function mfaEnabled(): Promise<boolean> {
 export async function startTotpSetup(): Promise<{ uri: string; secret: string }> {
   const out = await setUpTOTP();
   const secret = out.sharedSecret;
-  const uri = out.getSetupUri("Wine Roam").toString();
+  const uri = out.getSetupUri("Tequila Roam").toString();
   return { uri, secret };
 }
 export async function confirmTotpSetup(code: string) {

@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { Navigate, useLocation, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { SkeletonList } from "./Skeleton";
 
@@ -19,7 +19,6 @@ export default function RequireAuth({
   admin?: boolean;
 }) {
   const { user, isAdmin, loading } = useAuth();
-  const location = useLocation();
   const params = useParams();
 
   if (loading) {
@@ -32,8 +31,9 @@ export default function RequireAuth({
 
   if (admin) {
     if (!user) {
-      const next = encodeURIComponent(location.pathname + location.search);
-      return <Navigate to={`/?next=${next}`} replace />;
+      const returnUrl = encodeURIComponent(window.location.href);
+      window.location.href = `https://spirits.roamthrough.com/?return=${returnUrl}`;
+      return null;
     }
     return isAdmin ? children : <Navigate to="/home" replace />;
   }
@@ -41,6 +41,6 @@ export default function RequireAuth({
   if (user) return children;
   if (allowGuest?.(params)) return children;
 
-  const next = encodeURIComponent(location.pathname + location.search);
-  return <Navigate to={`/?next=${next}`} replace />;
+  const returnUrl = encodeURIComponent(window.location.href);
+  window.location.href = `https://spirits.roamthrough.com/?return=${returnUrl}`;
 }

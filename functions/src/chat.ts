@@ -35,9 +35,21 @@ interface ChatTurn {
 
 interface AppSyncEvent {
   arguments: { message: string; history?: string };
+  identity?: { groups?: string[]; claims?: Record<string, unknown> };
+}
+
+// Token-spend guard: this resolver calls Claude, so only the admins group may
+// invoke it. Public/guest and ordinary signed-in callers are refused.
+function requireAdminCaller(event: { identity?: { groups?: string[]; claims?: Record<string, unknown> } }) {
+  const groups =
+    event.identity?.groups ??
+    (event.identity?.claims?.["cognito:groups"] as string[] | undefined) ??
+    [];
+  if (!Array.isArray(groups) || !groups.includes("admins")) throw new Error("admins only");
 }
 
 export const handler = async (event: AppSyncEvent): Promise<string> => {
+  requireAdminCaller(event);
   const message = (event.arguments.message ?? "").slice(0, 2000).trim();
   if (!message) return "Ask me anything about wine — how it's made, a brand, an expression, a cocktail…";
 

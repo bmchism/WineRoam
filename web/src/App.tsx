@@ -6,15 +6,12 @@ import { useEdgeSwipeBack } from "./lib/nav";
 import { ensureBottles } from "./lib/bottleStore";
 import { flush } from "./lib/offline";
 import { track, pageKey } from "./lib/analytics";
-import { useAuth } from "./lib/auth";
-import { isGuestBottleAllowed } from "./lib/guestAccess";
 import RequireAuth from "./components/RequireAuth";
 import BottomNav from "./components/BottomNav";
 import TopNav from "./components/TopNav";
 import UpdatePrompt from "./components/UpdatePrompt";
 import Onboarding from "./components/Onboarding";
 import SyncBanner from "./components/SyncBanner";
-import ChatWidget from "./components/ChatWidget";
 import FeedbackPill from "./components/FeedbackPill";
 // Landing + Home stay eager (first paint); everything else is route-split so
 // the initial bundle (and the Amplify/Cognito-heavy account + admin code) loads
@@ -29,7 +26,6 @@ const Wineries = lazy(() => import("./pages/Wineries"));
 const WineryDetail = lazy(() => import("./pages/WineryDetail"));
 const Catalog = lazy(() => import("./pages/Catalog"));
 const BottleDetail = lazy(() => import("./pages/BottleDetail"));
-const Scan = lazy(() => import("./pages/Scan"));
 const Tastings = lazy(() => import("./pages/Tastings"));
 const FlightBuilder = lazy(() => import("./pages/FlightBuilder"));
 const FlightDetail = lazy(() => import("./pages/FlightDetail"));
@@ -48,21 +44,22 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Responsible = lazy(() => import("./pages/Responsible"));
 const Contact = lazy(() => import("./pages/Contact"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
+const AuthHandoff = lazy(() => import("./pages/AuthHandoff"));
 
 // Bottom nav is hidden on the marketing landing and the guest-join flow.
 const NO_NAV = [/^\/$/, /^\/join\//];
 
 export default function App() {
   const { pathname } = useLocation();
-  const { user } = useAuth();
   const reduce = useReducedMotion();
   // App chrome (tab bars, chat, onboarding) is for signed-in users only. Guests
   // in a tasting and logged-out visitors on the marketing page get just the
   // page's own AppBar — no links into account-gated routes.
-  const showNav = !!user && !NO_NAV.some((re) => re.test(pathname));
+  const showNav = !NO_NAV.some((re) => re.test(pathname));
   // Desktop top nav shows on every page except the guest-join flow (CSS hides it
   // under 721px, where the bottom tab bar takes over).
-  const showTop = !!user && !/^\/join\//.test(pathname);
+  const showTop = !/^\/join\//.test(pathname);
   useEdgeSwipeBack();
   useEffect(() => {
     ensureBottles();
@@ -89,6 +86,8 @@ export default function App() {
       <Routes>
         {/* Public */}
         <Route path="/" element={<Landing />} />
+        <Route path="/auth-callback" element={<AuthCallback />} />
+        <Route path="/auth-handoff" element={<AuthHandoff />} />
         {/* Guest tasting flow — reachable by link/QR without an account */}
         <Route path="/taste/:id/setup" element={<TastingSetup />} />
         <Route path="/taste/:id" element={<TastingRunner />} />
@@ -107,25 +106,21 @@ export default function App() {
         {/* Bottle detail: signed-in users, or guests for bottles in their tasting */}
         <Route
           path="/bottle/:id"
-          element={
-            <RequireAuth allowGuest={(p) => isGuestBottleAllowed(p.id)}>
-              <BottleDetail />
-            </RequireAuth>
-          }
+          element={<BottleDetail />}
         />
         {/* Account required */}
-        <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
-        <Route path="/learn" element={<RequireAuth><Learn /></RequireAuth>} />
-        <Route path="/learn/process" element={<RequireAuth><Process /></RequireAuth>} />
-        <Route path="/learn/wineries" element={<RequireAuth><Wineries /></RequireAuth>} />
-        <Route path="/winery/:id" element={<RequireAuth><WineryDetail /></RequireAuth>} />
-        <Route path="/learn/:slug" element={<RequireAuth><LearnArticle /></RequireAuth>} />
-        <Route path="/catalog" element={<RequireAuth><Catalog /></RequireAuth>} />
-        <Route path="/scan" element={<RequireAuth><Scan /></RequireAuth>} />
-        <Route path="/tastings" element={<RequireAuth><Tastings /></RequireAuth>} />
-        <Route path="/tastings/build" element={<RequireAuth><FlightBuilder /></RequireAuth>} />
-        <Route path="/flight/:id" element={<RequireAuth><FlightDetail /></RequireAuth>} />
-        <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/learn" element={<Learn />} />
+        <Route path="/learn/process" element={<Process />} />
+        <Route path="/learn/wineries" element={<Wineries />} />
+        <Route path="/winery/:id" element={<WineryDetail />} />
+        <Route path="/learn/:slug" element={<LearnArticle />} />
+        <Route path="/catalog" element={<Catalog />} />
+        <Route path="/scan" element={<Navigate to="/catalog" replace />} />
+        <Route path="/tastings" element={<Tastings />} />
+        <Route path="/tastings/build" element={<FlightBuilder />} />
+        <Route path="/flight/:id" element={<FlightDetail />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/admin" element={<RequireAuth admin><Admin /></RequireAuth>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
@@ -133,8 +128,7 @@ export default function App() {
       </Suspense>
       </div>
       {showNav && <BottomNav />}
-      {showNav && <ChatWidget />}
-      {/* Feedback pill is available to everyone — signed in, guest, or logged out. */}
+          {/* Feedback pill is available to everyone — signed in, guest, or logged out. */}
       <FeedbackPill />
       {showTop && pathname !== "/" && <Onboarding />}
       <UpdatePrompt />

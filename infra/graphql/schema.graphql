@@ -21,18 +21,10 @@ type Bottle @aws_api_key @aws_cognito_user_pools {
   id: ID!
   brand: String!
   name: String!
-  nom: String!
   expression: String!
   abv: Float!
-  proof: Float
-  agaveRegion: String
   grapeRegion: String
-  waterSource: String
   fermentation: String
-  stillType: String
-  crushing: String
-  distillation: String
-  cooking: String
   aging: String
   aromas: [String!]!
   flavors: [String!]!
@@ -158,7 +150,6 @@ input FlightInput {
 }
 input BottlePatch {
   verified: Boolean
-  nom: String
   abv: Float
   expression: String
   additiveFree: Boolean
@@ -369,7 +360,7 @@ type Mutation {
   submitFeedback(category: String!, message: String!, email: String, path: String): Boolean!
   upsertReview(input: ReviewInput!): Review! @aws_cognito_user_pools
   recognizeBottle(imageKey: String!): Bottle @aws_cognito_user_pools
-  askChat(message: String!, history: String): String!
+  askChat(message: String!, history: String): String! @aws_cognito_user_pools
   sendInvite(joinCode: String!, email: String, phone: String): Boolean! @aws_cognito_user_pools
   sendRecap(email: String, phone: String, subject: String, html: String, text: String): Boolean! @aws_cognito_user_pools
   presignUpload(bottleId: ID!, contentType: String!): UploadTarget! @aws_cognito_user_pools

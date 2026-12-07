@@ -97,7 +97,7 @@ function CostsPanel() {
     setErr("");
     adminCosts(refresh)
       .then(setCosts)
-      .catch((e) => setErr(e.message?.includes("admins") ? "You're not in the admins group." : "Couldn't load costs."))
+      .catch((e) => setErr(e.message?.includes("admins") || e.message?.includes("Unauthorized") ? "You're not in the admins group." : "Couldn't load costs."))
       .finally(() => setBusy(false));
   };
   useEffect(() => load(false), []);
@@ -274,7 +274,7 @@ function UsagePanel() {
       .then(setDays)
       .catch((e) => {
         setDays([]);
-        setErr(e.message?.includes("authorized") || e.message?.includes("admins") ? "You're not in the admins group." : "Couldn't load usage.");
+        setErr(e.message?.includes("authorized") || e.message?.includes("admins") || e.message?.includes("Unauthorized") ? "You're not in the admins group." : "Couldn't load usage.");
       });
   }, [range]);
 
@@ -525,7 +525,7 @@ function AlarmsPanel() {
       .then(setRows)
       .catch((e) => {
         setRows([]);
-        setErr(e.message?.includes("admins") ? "You're not in the admins group." : "Couldn't load alarms.");
+        setErr(e.message?.includes("admins") || e.message?.includes("Unauthorized") ? "You're not in the admins group." : "Couldn't load alarms.");
       });
   };
   useEffect(load, []);
@@ -588,7 +588,7 @@ function AuditPanel() {
       .then(setRows)
       .catch((e) => {
         setRows([]);
-        setErr(e.message?.includes("authorized") || e.message?.includes("admins") ? "You're not in the admins group." : "Couldn't load the audit log.");
+        setErr(e.message?.includes("authorized") || e.message?.includes("admins") || e.message?.includes("Unauthorized") ? "You're not in the admins group." : "Couldn't load the audit log.");
       });
   };
   useEffect(load, []);
@@ -649,7 +649,7 @@ function FeedbackPanel() {
       .then(setRows)
       .catch((e) => {
         setRows([]);
-        setErr(e.message?.includes("authorized") || e.message?.includes("admins") ? "You're not in the admins group." : "Couldn't load feedback.");
+        setErr(e.message?.includes("authorized") || e.message?.includes("admins") || e.message?.includes("Unauthorized") ? "You're not in the admins group." : "Couldn't load feedback.");
       });
   };
   useEffect(load, []);
@@ -712,7 +712,7 @@ function PagesPanel() {
       .then(setRows)
       .catch((e) => {
         setRows([]);
-        setErr(e.message?.includes("authorized") || e.message?.includes("admins") ? "You're not in the admins group." : "Couldn't load page views.");
+        setErr(e.message?.includes("authorized") || e.message?.includes("admins") || e.message?.includes("Unauthorized") ? "You're not in the admins group." : "Couldn't load page views.");
       });
   };
   useEffect(load, []);

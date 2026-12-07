@@ -1,39 +1,45 @@
 import { useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { WineMark, BookIcon, CameraIcon, UsersIcon, GlassIcon } from "../icons";
+import { AgaveMark, BookIcon, UsersIcon, GlassIcon } from "../icons";
 import AuthForm from "../components/AuthForm";
 import LegalFooter from "../components/LegalFooter";
 import { useAuth } from "../lib/auth";
 
-// Vineyard hero image (Wikimedia Commons, CC).
+// Colorful, photo-rich agave shot for the hero (Wikimedia Commons, CC). Falls
+// back to a gradient if it fails to load (see .land-hero-photo.noimg).
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1100&q=80&auto=format";
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Paisaje_agavero_(Tequila,_Jalisco)_1.jpg?width=1100";
 
 // Positioned as a group activity first — the app is the excuse to gather.
 const OCCASIONS = [
-  { emoji: "🍽️", title: "Dinner parties", body: "A built-in icebreaker between courses — pour, score, and debate.", c: "#722F37", c2: "#4a1c22" },
+  { emoji: "🍽️", title: "Dinner parties", body: "A built-in icebreaker between courses — pour, score, and debate.", c: "#c2742a", c2: "#8a4d14" },
   { emoji: "🤝", title: "Team building", body: "A relaxed, hands-on activity that actually gets people talking.", c: "#5E8C7D", c2: "#3c6457" },
   { emoji: "🥂", title: "Friends night", body: "Skip the same old bar — host a guided flight right on the couch.", c: "#9c5bb0", c2: "#6d3a80" },
 ];
 
 const FEATURES = [
-  { Icon: BookIcon, title: "Learn about Wine", body: "Grape varieties, regions, tasting technique — no snobbery required.", c: "#5c7a5a", c2: "#3a5438" },
-  { Icon: UsersIcon, title: "Host live tastings", body: "Everyone joins by QR on their phones, rates each pour together, and scores reveal at once.", c: "#722F37", c2: "#4a1c22" },
-  { Icon: GlassIcon, title: "Score & quiz", body: "Rate appearance, nose, palate, and finish — then a quick quiz crowns the night's sommelier.", c: "#5E8C7D", c2: "#3c6457" },
-  { Icon: CameraIcon, title: "Scan any bottle", body: "Snap a label to pull up its full profile and drop it straight into your flight.", c: "#9AA7B2", c2: "#6b7a85" },
+  { Icon: BookIcon, title: "Learn about Tequila", body: "What it is, how it's made, and what makes each pour different — no snobbery required.", c: "#6f9450", c2: "#41602f" },
+  { Icon: UsersIcon, title: "Host live tastings", body: "Everyone joins by QR on their phones, rates each pour together, and scores reveal at once.", c: "#c2742a", c2: "#8a4d14" },
+  { Icon: GlassIcon, title: "Score & quiz", body: "Rate color, aroma, palate, and finish — then a quick quiz crowns the night's tequila expert.", c: "#5E8C7D", c2: "#3c6457" },
 ];
 
 export default function Landing() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const nav = useNavigate();
   const [params] = useSearchParams();
+  // Where to land after auth: the gated page the visitor was sent here from, else home.
   const next = params.get("next") || "/home";
+  const authToken = params.get("auth_token");
   const done = () => nav(next, { replace: true });
 
+  // Signed-in users skip the nav-less marketing page and land in the app.
+  // Also skip if auth_token present (SSO handoff from another app in progress).
   useEffect(() => {
-    if (user) nav(next, { replace: true });
-  }, [user, nav, next]);
+    if ((user || authToken) && !loading) nav(next, { replace: true });
+  }, [user, loading, nav, next, authToken]);
+
+  if (loading || user || authToken) return <div className="screen"></div>;
 
   return (
     <div className="landing">
@@ -46,21 +52,22 @@ export default function Landing() {
         <div className="land-hero-photo">
           <img
             src={HERO_IMG}
-            alt="Vineyard rows stretching to the horizon at golden hour"
+            alt="Blue agave fields at golden hour in Tequila, Jalisco"
             loading="eager"
+            referrerPolicy="no-referrer"
             onError={(e) => (e.currentTarget.closest(".land-hero-photo") as HTMLElement)?.classList.add("noimg")}
           />
         </div>
         <div className="land-hero-overlay">
-          <div className="land-mark"><WineMark size={30} /> <span>Wine Roam</span></div>
+          <div className="land-mark"><AgaveMark size={30} /> <span>Tequila Roam</span></div>
           <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.45 }}>
             Learn it.<br />Taste it.<br />Host it.
           </motion.h1>
           <p className="land-hero-sub">
-            Turn any get-together into a guided wine tasting — pour, score each
+            Turn any get-together into a guided tequila tasting — pour, score each
             sip together, and crown a winner. No expertise needed.
           </p>
-          <a href="#join" className="btn land-hero-cta">Start your free tasting →</a>
+          <Link to="/home" className="btn land-hero-cta">Start your free tasting →</Link>
         </div>
       </motion.header>
 
@@ -119,37 +126,28 @@ export default function Landing() {
       <section className="land-about">
         <div className="section-head land-center">
           <span className="kicker">What it is</span>
-          <h2>Your wine companion</h2>
+          <h2>Your tequila companion</h2>
         </div>
         <p className="land-sub land-center-text">
-          Wine Roam is a guided home for wine exploration. Build a flight,
-          pour with friends, and let the app walk the table through appearance, nose,
+          Tequila Roam is a guided home for additive-free tequila. Build a flight,
+          pour with friends, and let the app walk the table through color, aroma,
           palate, and finish — then test what everyone learned with a quiz. Keep
           private notes on every bottle and publish reviews to the community when
-          you're ready. An account keeps your cellar, history, and notes in sync
+          you're ready. An account keeps your shelf, history, and notes in sync
           across devices.
         </p>
       </section>
 
       <section id="join" className="land-auth">
-        {user ? (
-          <div className="card" style={{ textAlign: "center" }}>
-            <div style={{ fontFamily: "var(--serif)", fontSize: 20 }}>Welcome back{user.name ? `, ${user.name}` : ""}.</div>
-            <button className="btn block" style={{ marginTop: 14 }} onClick={done}>Enter the app →</button>
-          </div>
-        ) : (
-          <>
-            <div className="section-head" style={{ textAlign: "center" }}>
-              <span className="kicker">Log in or sign up</span>
-              <h2>Get started</h2>
-            </div>
-            <AuthForm onDone={done} />
-            <p className="muted" style={{ textAlign: "center", fontSize: 13, marginTop: 12 }}>
-              Invited to a tasting? Just open the link or scan the QR code your host
-              shared — no account needed to taste along.
-            </p>
-          </>
-        )}
+        <div className="section-head" style={{ textAlign: "center" }}>
+          <span className="kicker">Optional</span>
+          <h2>Sign in to sync</h2>
+        </div>
+        <AuthForm onDone={done} />
+        <p className="muted" style={{ textAlign: "center", fontSize: 13, marginTop: 12 }}>
+          Everything is free and open — no account needed. Sign in only if you want
+          your shelf, history, and notes synced across devices.
+        </p>
       </section>
 
       <LegalFooter />

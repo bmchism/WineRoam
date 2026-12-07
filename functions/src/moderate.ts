@@ -14,9 +14,21 @@ Keep reason under 15 words.`;
 
 interface AppSyncEvent {
   arguments: { bottleId: string; userId: string };
+  identity?: { groups?: string[]; claims?: Record<string, unknown> };
+}
+
+// Token-spend guard: this resolver calls Claude, so only the admins group may
+// invoke it. Public/guest and ordinary signed-in callers are refused.
+function requireAdminCaller(event: { identity?: { groups?: string[]; claims?: Record<string, unknown> } }) {
+  const groups =
+    event.identity?.groups ??
+    (event.identity?.claims?.["cognito:groups"] as string[] | undefined) ??
+    [];
+  if (!Array.isArray(groups) || !groups.includes("admins")) throw new Error("admins only");
 }
 
 export const handler = async (event: AppSyncEvent): Promise<{ verdict: string; reason: string }> => {
+  requireAdminCaller(event);
   const { bottleId, userId } = event.arguments;
   const review = await getItem<Review>(keys.review(bottleId, userId));
   if (!review?.body) return { verdict: "ok", reason: "No review text." };

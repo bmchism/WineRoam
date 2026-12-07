@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import AppBar from "../components/AppBar";
 import BottleCard from "../components/BottleCard";
 import { SkeletonList } from "../components/Skeleton";
 import Disclaimer from "../components/Disclaimer";
-import { CameraIcon } from "../icons";
 import { listBottles, bottlePopularity } from "../lib/api";
 import { syncFavorites } from "../lib/favorites";
 import { useAuth } from "../lib/auth";
@@ -127,11 +125,6 @@ export default function Catalog() {
           </p>
         </div>
 
-        <Link to="/scan" className="scan-cta tap">
-          <CameraIcon size={22} />
-          <span>Scan a bottle to identify it</span>
-          <span style={{ marginLeft: "auto" }}>›</span>
-        </Link>
 
         <input
           className="field"
