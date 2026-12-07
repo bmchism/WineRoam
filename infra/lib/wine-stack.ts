@@ -349,6 +349,7 @@ export class WineStack extends Stack {
 
     // Grants
     table.grantReadWriteData(apiFn);
+    apiFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["ses:SendEmail"], resources: [`arn:aws:ses:${this.region}:${this.account}:identity/roamthrough.com`, `arn:aws:ses:${this.region}:${this.account}:identity/hello@roamthrough.com`] })); // email codes (verified identities only)
     table.grantReadWriteData(enrichFn);
     table.grantReadWriteData(quizFn);
     table.grantReadWriteData(prewarmOneFn);
@@ -539,6 +540,8 @@ export class WineStack extends Stack {
       "saveMyTasting",
       "saveEmailTasting",
       "deleteEmailTasting",
+      "requestEmailCode",
+      "verifyEmailCode",
       "deleteMyTasting",
       "setFavorite",
       "setShelf",

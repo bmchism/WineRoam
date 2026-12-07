@@ -33,5 +33,29 @@ export function setIdentity(i: Identity): Identity {
 
 export function clearIdentity(): void {
   localStorage.removeItem(KEY);
+  localStorage.removeItem(TOKEN_KEY);
   window.dispatchEvent(new Event("roam-identity"));
+}
+
+// A 12h token proves the visitor controls the email (they typed a code we
+// emailed). It unlocks viewing/deleting that email's history on this device.
+const TOKEN_KEY = "roam.emailToken";
+const TOKEN_CLIENT_TTL_MS = 11 * 60 * 60 * 1000;
+
+export function getEmailToken(email: string): string | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(TOKEN_KEY) || "null") as { email: string; token: string; at: number } | null;
+    if (!v || v.email !== normEmail(email) || Date.now() - v.at > TOKEN_CLIENT_TTL_MS) return null;
+    return v.token;
+  } catch {
+    return null;
+  }
+}
+
+export function setEmailToken(email: string, token: string): void {
+  localStorage.setItem(TOKEN_KEY, JSON.stringify({ email: normEmail(email), token, at: Date.now() }));
+}
+
+export function clearEmailToken(): void {
+  localStorage.removeItem(TOKEN_KEY);
 }

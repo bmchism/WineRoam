@@ -28,6 +28,8 @@ import {
   UpdateCommand,
 } from "./lib/ddb.js";
 import { keys, TABLE } from "./lib/keys.js";
+import { requestCode, verifyCode, checkToken } from "./lib/emailCode.js";
+import { awsCodeStore } from "./lib/emailCodeAws.js";
 import { aggregateLeaderboard } from "./lib/leaderboard.js";
 
 // Single AppSync Lambda resolver. Switches on the GraphQL field name. Direct
@@ -74,6 +76,7 @@ interface AppSyncEvent {
   info: { fieldName: string };
   arguments: Record<string, any>;
   identity?: { sub?: string; username?: string; groups?: string[]; claims?: Record<string, unknown> };
+  request?: { headers?: Record<string, string | undefined> };
 }
 
 function isAdmin(event: AppSyncEvent): boolean {
@@ -132,7 +135,16 @@ export const handler = async (event: AppSyncEvent): Promise<unknown> => {
       return getMyProfile(requireUser(event));
     case "listMyFlights":
       return stripKeys(await queryPartition(`USER#${requireUser(event)}`, "FLIGHT#"));
+    case "requestEmailCode": {
+      const email = emailUid(a.email).slice("email:".length);
+      const ip = event.request?.headers?.["x-forwarded-for"]?.split(",")[0]?.trim();
+      await requestCode(awsCodeStore, email, ip);
+      return true;
+    }
+    case "verifyEmailCode":
+      return verifyCode(awsCodeStore, emailUid(a.email).slice("email:".length), String(a.code ?? ""));
     case "listEmailHistory": {
+      await checkToken(awsCodeStore, emailUid(a.email).slice("email:".length), a.token);
       const rows = stripKeys(await queryPartition<any>(`USER#${emailUid(a.email)}`, "HIST#"));
       return rows.sort((x, y) => (y.createdAt || "").localeCompare(x.createdAt || ""));
     }
@@ -253,6 +265,7 @@ export const handler = async (event: AppSyncEvent): Promise<unknown> => {
       return saveMyTasting(emailUid(a.email), entry);
     }
     case "deleteEmailTasting":
+      await checkToken(awsCodeStore, emailUid(a.email).slice("email:".length), a.token);
       await deleteItem(keys.userHistory(emailUid(a.email), String(a.id ?? "").slice(0, 100)));
       return true;
     case "saveMyTasting":

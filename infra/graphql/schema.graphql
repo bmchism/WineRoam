@@ -227,7 +227,7 @@ type Query {
   getMyProfile: UserProfile! @aws_cognito_user_pools
   listMyFlights: [Flight!]! @aws_cognito_user_pools
   listMyHistory: [TastingEntry!]! @aws_cognito_user_pools
-  listEmailHistory(email: String!): [TastingEntry!]!
+  listEmailHistory(email: String!, token: String): [TastingEntry!]!
   listMyFavorites: [String!]! @aws_cognito_user_pools
   listMyShelf: [ShelfItem!]! @aws_cognito_user_pools
   listMyReminders: [Reminder!]! @aws_cognito_user_pools
@@ -376,7 +376,9 @@ type Mutation {
   adminDeleteBottle(id: ID!): Boolean! @aws_cognito_user_pools
   saveMyTasting(input: TastingEntryInput!): TastingEntry! @aws_cognito_user_pools
   saveEmailTasting(email: String!, input: TastingEntryInput!): TastingEntry!
-  deleteEmailTasting(email: String!, id: String!): Boolean!
+  deleteEmailTasting(email: String!, id: String!, token: String): Boolean!
+  requestEmailCode(email: String!): Boolean!
+  verifyEmailCode(email: String!, code: String!): String!
   deleteMyTasting(id: String!): Boolean! @aws_cognito_user_pools
   setFavorite(bottleId: String!, favorited: Boolean!): Boolean! @aws_cognito_user_pools
   setShelf(bottleId: ID!, status: String): Boolean! @aws_cognito_user_pools

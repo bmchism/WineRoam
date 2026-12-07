@@ -8,7 +8,8 @@ import { loadProfile, saveProfile, type Profile as P } from "../lib/profile";
 import { getMyProfile, saveMyProfileApi, listMyShelf, type ShelfItem } from "../lib/api";
 import { loadHistory, removeTasting, type TastingEntry } from "../lib/history";
 import IdentityForm from "../components/IdentityForm";
-import { getIdentity, clearIdentity } from "../lib/identity";
+import { getIdentity, clearIdentity, getEmailToken } from "../lib/identity";
+import VerifyEmail from "../components/VerifyEmail";
 import { listMyRemindersApi, saveMyReminderApi, deleteMyReminderApi, type CloudReminder } from "../lib/api";
 import { useBottlesReady, getBottleSync } from "../lib/bottleStore";
 import { getTheme, setTheme, type Theme } from "../lib/theme";
@@ -282,16 +283,27 @@ export default function Profile() {
 function GuestHistory() {
   const [who, setWho] = useState(getIdentity());
   const [rows, setRows] = useState<TastingEntry[] | null>(null);
+  const [verified, setVerified] = useState(() => !!(who && getEmailToken(who.email)));
   useEffect(() => {
     if (!who) return setRows(null);
+    setVerified(!!getEmailToken(who.email));
     setRows(null);
     loadHistory(false).then(setRows).catch(() => setRows([]));
-  }, [who?.email]);
+  }, [who?.email, verified]);
   if (!who) {
     return (
       <>
         <div className="section-head"><span className="kicker">Welcome back</span><h2>Find your tastings</h2></div>
         <IdentityForm askName={false} cta="Show my tastings" onSaved={setWho} />
+      </>
+    );
+  }
+  if (!verified) {
+    return (
+      <>
+        <div className="section-head"><span className="kicker">Welcome back</span><h2>Verify your email</h2></div>
+        <VerifyEmail email={who.email} onVerified={() => setVerified(true)} />
+        <button className="chip" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer" }} onClick={() => { clearIdentity(); setWho(null); }}>Not you?</button>
       </>
     );
   }

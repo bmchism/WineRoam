@@ -2,7 +2,7 @@ import type { Bottle } from "../types";
 import type { Flight } from "../data/flights";
 import { loadRatings } from "./tasting";
 import { listMyHistoryApi, saveMyTastingApi, deleteMyTastingApi, listEmailHistoryApi, saveEmailTastingApi, deleteEmailTastingApi, type CloudTasting } from "./api";
-import { getIdentity } from "./identity";
+import { getIdentity, getEmailToken } from "./identity";
 
 // A finished tasting, summarized. Stored locally for everyone and synced to the
 // account (DynamoDB under USER#sub) when the taster is signed in. Keyed by
@@ -77,8 +77,9 @@ export async function loadHistory(signedIn: boolean): Promise<TastingEntry[]> {
   }
   const local = loadLocal();
   const who = getIdentity();
-  if (!signedIn && who) {
-    const remote = await listEmailHistoryApi(who.email).catch(() => null);
+  const token = who ? getEmailToken(who.email) : null;
+  if (!signedIn && who && token) {
+    const remote = await listEmailHistoryApi(who.email, token).catch(() => null);
     if (remote) {
       const byId = new Map<string, TastingEntry>();
       [...local, ...(remote as TastingEntry[])].forEach((e) => byId.set(e.id, e));
@@ -97,5 +98,6 @@ export async function removeTasting(id: string, signedIn: boolean): Promise<void
     return;
   }
   const who = getIdentity();
-  if (who) await deleteEmailTastingApi(who.email, id).catch(() => {});
+  const token = who ? getEmailToken(who.email) : null;
+  if (who && token) await deleteEmailTastingApi(who.email, id, token).catch(() => {});
 }

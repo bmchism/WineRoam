@@ -274,16 +274,24 @@ export async function deleteMyTastingApi(id: string): Promise<void> {
 }
 
 // ---- Email-keyed history (no account) ----
-export async function listEmailHistoryApi(email: string): Promise<CloudTasting[]> {
+export async function requestEmailCodeApi(email: string): Promise<void> {
+  await run(`mutation($e: String!) { requestEmailCode(email: $e) }`, { e: email });
+}
+export async function verifyEmailCodeApi(email: string, code: string): Promise<string> {
+  const data = await run<{ verifyEmailCode: string }>(
+    `mutation($e: String!, $c: String!) { verifyEmailCode(email: $e, code: $c) }`, { e: email, c: code });
+  return data.verifyEmailCode;
+}
+export async function listEmailHistoryApi(email: string, token: string): Promise<CloudTasting[]> {
   const data = await run<{ listEmailHistory: CloudTasting[] }>(
-    `query($e: String!) { listEmailHistory(email: $e) { ${TASTING_FIELDS} } }`, { e: email });
+    `query($e: String!, $t: String) { listEmailHistory(email: $e, token: $t) { ${TASTING_FIELDS} } }`, { e: email, t: token });
   return data.listEmailHistory ?? [];
 }
 export async function saveEmailTastingApi(email: string, t: CloudTasting): Promise<void> {
   await run(`mutation($e: String!, $i: TastingEntryInput!) { saveEmailTasting(email: $e, input: $i) { id } }`, { e: email, i: t });
 }
-export async function deleteEmailTastingApi(email: string, id: string): Promise<void> {
-  await run(`mutation($e: String!, $id: String!) { deleteEmailTasting(email: $e, id: $id) }`, { e: email, id });
+export async function deleteEmailTastingApi(email: string, id: string, token: string): Promise<void> {
+  await run(`mutation($e: String!, $id: String!, $t: String) { deleteEmailTasting(email: $e, id: $id, token: $t) }`, { e: email, id, t: token });
 }
 
 // ---- Reminders (account-synced, delivered by the sweep Lambda) ----
