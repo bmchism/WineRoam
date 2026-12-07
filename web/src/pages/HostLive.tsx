@@ -5,7 +5,9 @@ import AppBar from "../components/AppBar";
 import CountUp from "../components/CountUp";
 import Qr from "../components/Qr";
 import { getSession, advanceSession, subscribeRating, sendInvite, leaderboardApi, type LeaderboardRow } from "../lib/api";
-import { flightById, loadCustomFlight, bottlesForFlight } from "../data/flights";
+import { flightFromTastingId, bottlesForFlight } from "../data/flights";
+import { useAuth } from "../lib/auth";
+import { FinalBoard, sortBoard } from "./JoinLive";
 import { hostScript, ritualSteps } from "../lib/talkTrack";
 import { track } from "../lib/analytics";
 import type { TastingSession, Rating, Bottle } from "../types";
@@ -23,6 +25,7 @@ export default function HostLive() {
   const [sending, setSending] = useState(false);
   const [board, setBoard] = useState<LeaderboardRow[]>([]);
   const [showScript, setShowScript] = useState(true);
+  const { user } = useAuth();
 
   useEffect(() => {
     if (!sessionId) return;
@@ -31,7 +34,7 @@ export default function HostLive() {
         if (!s) return setErr(true);
         setSession(s);
         track("live_hosted");
-        const flight = flightById(s.tastingId) ?? loadCustomFlight();
+        const flight = flightFromTastingId(s.tastingId);
         setBottles(flight ? bottlesForFlight(flight) : []);
       })
       .catch(() => setErr(true));
@@ -46,7 +49,7 @@ export default function HostLive() {
     let alive = true;
     const tick = () =>
       leaderboardApi(sessionId)
-        .then((rows) => alive && setBoard(rows))
+        .then((rows) => alive && setBoard(sortBoard(rows)))
         .catch(() => {});
     tick();
     const t = setInterval(tick, 4000);
@@ -85,6 +88,11 @@ export default function HostLive() {
     setSession(s);
   };
 
+  const crown = async () => {
+    const s = await advanceSession(session.sessionId, session.currentStep, "complete");
+    setSession(s);
+  };
+  if (session.status === "complete") return <FinalBoard sessionId={session.sessionId} />;
   const quizMode = session.status === "quiz";
 
   const copy = () => navigator.clipboard?.writeText(joinUrl);
@@ -122,7 +130,7 @@ export default function HostLive() {
           <button className="btn ghost block" style={{ marginTop: 12 }} onClick={copy}>Copy join link</button>
         </div>
 
-        <div className="card stack" style={{ marginTop: 12 }}>
+        {user && <div className="card stack" style={{ marginTop: 12 }}>
           <div style={{ fontWeight: 600, fontSize: 14.5 }}>Invite directly</div>
           <input className="field" type="email" placeholder="Email (optional)" value={email} onChange={(e) => setEmail(e.target.value)} />
           <input className="field" type="tel" placeholder="Phone, e.g. +15551234567 (optional)" value={phone} onChange={(e) => setPhone(e.target.value)} />
@@ -130,7 +138,7 @@ export default function HostLive() {
             {sending ? "Sending…" : "Send invite"}
           </button>
           {inviteMsg && <div className="muted" style={{ fontSize: 13 }}>{inviteMsg}</div>}
-        </div>
+        </div>}
 
         {quizMode ? (
           <>
@@ -160,7 +168,10 @@ export default function HostLive() {
                 ))}
               </div>
             )}
-            <button className="btn ghost block" style={{ marginTop: 16 }} onClick={backToTasting}>
+            <button className="btn block" style={{ marginTop: 16 }} onClick={crown} disabled={board.length === 0}>
+              🏆 Crown the winner
+            </button>
+            <button className="btn ghost block" style={{ marginTop: 10 }} onClick={backToTasting}>
               ← Back to tasting
             </button>
           </>

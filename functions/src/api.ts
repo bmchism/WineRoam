@@ -132,6 +132,10 @@ export const handler = async (event: AppSyncEvent): Promise<unknown> => {
       return getMyProfile(requireUser(event));
     case "listMyFlights":
       return stripKeys(await queryPartition(`USER#${requireUser(event)}`, "FLIGHT#"));
+    case "listEmailHistory": {
+      const rows = stripKeys(await queryPartition<any>(`USER#${emailUid(a.email)}`, "HIST#"));
+      return rows.sort((x, y) => (y.createdAt || "").localeCompare(x.createdAt || ""));
+    }
     case "listMyHistory": {
       const rows = stripKeys(await queryPartition<any>(`USER#${requireUser(event)}`, "HIST#"));
       return rows.sort((x, y) => (y.createdAt || "").localeCompare(x.createdAt || ""));
@@ -243,6 +247,14 @@ export const handler = async (event: AppSyncEvent): Promise<unknown> => {
       return saveMyFlight(requireUser(event), a.input);
     case "deleteMyFlight":
       return deleteMyFlight(requireUser(event), a.id);
+    case "saveEmailTasting": {
+      const entry = cleanTasting(a.input);
+      if (!entry.id) throw new Error("id required");
+      return saveMyTasting(emailUid(a.email), entry);
+    }
+    case "deleteEmailTasting":
+      await deleteItem(keys.userHistory(emailUid(a.email), String(a.id ?? "").slice(0, 100)));
+      return true;
     case "saveMyTasting":
       return saveMyTasting(requireUser(event), a.input);
     case "deleteMyTasting":
@@ -548,6 +560,29 @@ async function adminPatchBottle(id: string, patch: any): Promise<Bottle> {
   next.updatedAt = new Date().toISOString();
   await putItem({ ...keys.bottle(id), ...next, type: "Bottle", gsi1pk: "BOTTLE", gsi1sk: next.name });
   return stripOne(next) as Bottle;
+}
+
+// ---- Email-keyed history (no account). The typed email is the lookup key for
+// a person's past tastings. Unverified by owner decision; only tasting
+// summaries are stored under it.
+function emailUid(raw: unknown): string {
+  const e = String(raw ?? "").trim().toLowerCase();
+  if (e.length > 254 || !/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e)) throw new Error("valid email required");
+  return `email:${e}`;
+}
+function cleanTasting(i: any): TastingEntry {
+  const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
+  return {
+    id: String(i?.id ?? "").slice(0, 100),
+    flightId: String(i?.flightId ?? "").slice(0, 200),
+    title: String(i?.title ?? "").slice(0, 120),
+    bottleCount: Math.max(0, Math.min(99, Math.round(num(i?.bottleCount)))),
+    avgScore: Math.max(0, Math.min(10, num(i?.avgScore))),
+    quizCorrect: i?.quizCorrect == null ? null : Math.max(0, Math.min(999, Math.round(num(i.quizCorrect)))),
+    quizTotal: i?.quizTotal == null ? null : Math.max(0, Math.min(999, Math.round(num(i.quizTotal)))),
+    mode: String(i?.mode ?? "solo").slice(0, 20),
+    createdAt: String(i?.createdAt ?? new Date().toISOString()).slice(0, 40),
+  };
 }
 
 function requireUser(event: AppSyncEvent): string {

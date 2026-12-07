@@ -273,6 +273,19 @@ export async function deleteMyTastingApi(id: string): Promise<void> {
   await run(`mutation($id: String!) { deleteMyTasting(id: $id) }`, { id }, "userPool");
 }
 
+// ---- Email-keyed history (no account) ----
+export async function listEmailHistoryApi(email: string): Promise<CloudTasting[]> {
+  const data = await run<{ listEmailHistory: CloudTasting[] }>(
+    `query($e: String!) { listEmailHistory(email: $e) { ${TASTING_FIELDS} } }`, { e: email });
+  return data.listEmailHistory ?? [];
+}
+export async function saveEmailTastingApi(email: string, t: CloudTasting): Promise<void> {
+  await run(`mutation($e: String!, $i: TastingEntryInput!) { saveEmailTasting(email: $e, input: $i) { id } }`, { e: email, i: t });
+}
+export async function deleteEmailTastingApi(email: string, id: string): Promise<void> {
+  await run(`mutation($e: String!, $id: String!) { deleteEmailTasting(email: $e, id: $id) }`, { e: email, id });
+}
+
 // ---- Reminders (account-synced, delivered by the sweep Lambda) ----
 export interface CloudReminder {
   id: string;

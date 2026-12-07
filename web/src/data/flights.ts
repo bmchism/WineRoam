@@ -106,3 +106,22 @@ export const flightById = (id: string): Flight | undefined =>
   curatedFlights.find((f) => f.id === id) ||
   loadLibrary().find((f) => f.id === id) ||
   (id === "custom" ? loadCustomFlight() ?? undefined : undefined);
+
+// ----- Live tasting ids -----
+// Curated flights go over the wire by id. A custom (built-by-the-host) flight
+// can't be looked up by guests, so its title and bottle ids ride in the id.
+export function liveTastingId(f: Flight): string {
+  if (f.curated) return f.id;
+  return `x~${encodeURIComponent(f.title).slice(0, 80)}~${f.bottleIds.join(",")}`;
+}
+export function flightFromTastingId(id: string): Flight | undefined {
+  if (id.startsWith("x~")) {
+    const [, title, ids] = id.split("~");
+    const bottleIds = (ids || "").split(",").filter(Boolean);
+    if (!bottleIds.length) return undefined;
+    let t = "Custom flight";
+    try { t = decodeURIComponent(title) || t; } catch { /* keep default */ }
+    return { id, title: t, subtitle: "Built by your host", bottleIds, curated: false };
+  }
+  return flightById(id) ?? loadCustomFlight() ?? undefined;
+}

@@ -8,6 +8,8 @@ import Qr from "../components/Qr";
 import { loadProfile, saveProfile, type Profile as P } from "../lib/profile";
 import { getMyProfile, saveMyProfileApi, listMyShelf, type ShelfItem } from "../lib/api";
 import { loadHistory, removeTasting, type TastingEntry } from "../lib/history";
+import IdentityForm from "../components/IdentityForm";
+import { getIdentity, clearIdentity } from "../lib/identity";
 import { listMyRemindersApi, saveMyReminderApi, deleteMyReminderApi, type CloudReminder } from "../lib/api";
 import { useBottlesReady, getBottleSync } from "../lib/bottleStore";
 import { getTheme, setTheme, type Theme } from "../lib/theme";
@@ -141,7 +143,7 @@ export default function Profile() {
           <p>
             {user
               ? "Your details, tasting history, notes, and reviews live here."
-              : "Sign in to save tasting history, notes, and publish reviews. Guests can always join a tasting without one."}
+              : "No account needed. Enter your email to bring up your past tastings."}
           </p>
         </div>
 
@@ -267,12 +269,72 @@ export default function Profile() {
             )}
           </>
         ) : (
-          <div style={{ marginTop: 8 }}>
-            <AuthForm />
-          </div>
+          <>
+            <GuestHistory />
+            <details style={{ marginTop: 22 }}>
+              <summary className="muted" style={{ cursor: "pointer", fontSize: 14 }}>Have an account? Sign in</summary>
+              <div style={{ marginTop: 10 }}><AuthForm /></div>
+            </details>
+          </>
         )}
         <LegalFooter />
       </main>
+    </>
+  );
+}
+
+// No-account visitors: their email (typed once) brings up past tastings.
+function GuestHistory() {
+  const [who, setWho] = useState(getIdentity());
+  const [rows, setRows] = useState<TastingEntry[] | null>(null);
+  useEffect(() => {
+    if (!who) return setRows(null);
+    setRows(null);
+    loadHistory(false).then(setRows).catch(() => setRows([]));
+  }, [who?.email]);
+  if (!who) {
+    return (
+      <>
+        <div className="section-head"><span className="kicker">Welcome back</span><h2>Find your tastings</h2></div>
+        <IdentityForm askName={false} cta="Show my tastings" onSaved={setWho} />
+      </>
+    );
+  }
+  const drop = async (e: TastingEntry) => {
+    await removeTasting(e.id, false);
+    setRows((prev) => (prev ? prev.filter((x) => x.id !== e.id) : prev));
+  };
+  return (
+    <>
+      <div className="card" style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontWeight: 600 }}>{who.name || "Taster"}</div>
+          <div className="muted" style={{ fontSize: 13, overflow: "hidden", textOverflow: "ellipsis" }}>{who.email}</div>
+        </div>
+        <button className="chip" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer" }} onClick={() => { clearIdentity(); setWho(null); }}>Not you?</button>
+      </div>
+      <div className="section-head"><span className="kicker">Your tastings</span><h2>Tasting History</h2></div>
+      {rows === null ? (
+        <div className="muted" style={{ padding: "12px 4px" }}>Loading…</div>
+      ) : rows.length === 0 ? (
+        <div className="card"><div className="muted" style={{ fontSize: 14 }}>No tastings yet. Run or join a tasting and it lands here.</div></div>
+      ) : (
+        <div className="card stack">
+          {rows.map((h) => (
+            <div key={h.id} className="pour-row" style={{ alignItems: "center" }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="pnm">{h.title}</div>
+                <div className="psub">
+                  {h.bottleCount} pour{h.bottleCount === 1 ? "" : "s"} · avg {h.avgScore || "—"}/10
+                  {h.quizTotal ? ` · quiz ${h.quizCorrect}/${h.quizTotal}` : ""}
+                  {" · "}{new Date(h.createdAt).toLocaleDateString()}
+                </div>
+              </div>
+              <button className="chip" aria-label="Delete tasting" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", padding: "4px 8px" }} onClick={() => drop(h)}>✕</button>
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }

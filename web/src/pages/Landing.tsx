@@ -146,7 +146,8 @@ export default function Landing() {
         <AuthForm onDone={done} />
         <p className="muted" style={{ textAlign: "center", fontSize: 13, marginTop: 12 }}>
           Everything is free and open — no account needed. Sign in only if you want
-          your shelf, history, and notes synced across devices.
+          your shelf, history, and notes synced across devices. Been here before?{" "}
+          <Link to="/profile" style={{ color: "inherit", textDecoration: "underline" }}>Find your past tastings</Link>.
         </p>
       </section>
 

@@ -5,10 +5,11 @@ import {
   flightById,
   loadCustomFlight,
   bottlesForFlight,
-  type Flight,
-} from "../data/flights";
+  type Flight, liveTastingId } from "../data/flights";
 import { loadOptions, saveOptions, type SessionOptions } from "../lib/tasting";
 import { startSession } from "../lib/api";
+import IdentityForm from "../components/IdentityForm";
+import { getIdentity } from "../lib/identity";
 import { allowGuestBottles } from "../lib/guestAccess";
 import { isApiConfigured } from "../lib/config";
 
@@ -29,6 +30,7 @@ export default function TastingSetup() {
   const bottles = bottlesForFlight(flight);
 
   const [hosting, setHosting] = useState(false);
+  const [who, setWho] = useState(getIdentity());
 
   const begin = () => {
     saveOptions(flight.id, opts);
@@ -39,7 +41,7 @@ export default function TastingSetup() {
     saveOptions(flight.id, opts);
     setHosting(true);
     try {
-      const s = await startSession(flight.id, opts.pacing, opts.visibility);
+      const s = await startSession(liveTastingId(flight), opts.pacing, opts.visibility);
       nav(`/host/${s.sessionId}`);
     } catch {
       setHosting(false);
@@ -94,11 +96,23 @@ export default function TastingSetup() {
           </button>
         </div>
 
-        <button className="btn block" style={{ marginTop: 18 }} onClick={begin}>
-          Begin solo tasting →
-        </button>
-        {isApiConfigured && flight.curated && (
-          <button className="btn ghost block" style={{ marginTop: 10 }} disabled={hosting} onClick={hostLive}>
+        {!who ? (
+          <div style={{ marginTop: 18 }}>
+            <div className="label">Before you start</div>
+            <IdentityForm cta="Save and continue" onSaved={setWho} />
+          </div>
+        ) : (
+          <>
+            <div className="muted" style={{ fontSize: 13, marginTop: 14 }}>
+              Tasting as {who.name || "you"} · {who.email}
+            </div>
+            <button className="btn block" style={{ marginTop: 10 }} onClick={begin}>
+              Begin solo tasting →
+            </button>
+          </>
+        )}
+        {isApiConfigured && (
+          <button className="btn ghost block" style={{ marginTop: 10 }} disabled={hosting || !who} onClick={hostLive}>
             {hosting ? "Starting…" : "Host live (multi-device) →"}
           </button>
         )}
