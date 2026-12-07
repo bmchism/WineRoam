@@ -130,7 +130,6 @@ export default function AuthForm({ onDone }: { onDone?: () => void }) {
       {mode === "signin" && (
         <>
           <button className="linklike" onClick={() => { setErr(""); setMsg(""); setMode("forgot"); }}>Forgot password?</button>
-          <button className="linklike" onClick={() => { setErr(""); setMsg(""); setMode("signup"); }}>New here? Create an account</button>
         </>
       )}
       {mode === "signup" && <button className="linklike" onClick={() => { setErr(""); setMode("signin"); }}>Have an account? Sign in</button>}
