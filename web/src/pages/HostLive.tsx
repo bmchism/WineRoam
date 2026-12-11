@@ -1,10 +1,11 @@
+import { mailtoUrl, smsUrl } from "../lib/share";
 import { useEffect, useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import AppBar from "../components/AppBar";
 import CountUp from "../components/CountUp";
 import Qr from "../components/Qr";
-import { getSession, advanceSession, subscribeRating, sendInvite, leaderboardApi, type LeaderboardRow } from "../lib/api";
+import { getSession, advanceSession, subscribeRating, leaderboardApi, type LeaderboardRow } from "../lib/api";
 import { flightFromTastingId, bottlesForFlight } from "../data/flights";
 import { useAuth } from "../lib/auth";
 import { FinalBoard, sortBoard } from "./JoinLive";
@@ -22,7 +23,6 @@ export default function HostLive() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [inviteMsg, setInviteMsg] = useState("");
-  const [sending, setSending] = useState(false);
   const [board, setBoard] = useState<LeaderboardRow[]>([]);
   const [showScript, setShowScript] = useState(true);
   const { user } = useAuth();
@@ -97,19 +97,11 @@ export default function HostLive() {
 
   const copy = () => navigator.clipboard?.writeText(joinUrl);
 
-  const invite = async () => {
+  const invite = () => {
     if (!email && !phone) return;
-    setSending(true);
-    setInviteMsg("");
-    try {
-      const ok = await sendInvite(session.joinCode, { email, phone });
-      setInviteMsg(ok ? "Invite sent ✓" : "Couldn't send — check the address/number or provider setup.");
-      if (ok) { setEmail(""); setPhone(""); }
-    } catch {
-      setInviteMsg("Couldn't send right now.");
-    } finally {
-      setSending(false);
-    }
+    const message = `Join my wine tasting: ${joinUrl} (code ${session.joinCode})`;
+    window.location.href = email ? mailtoUrl(email, "Join my wine tasting", message) : smsUrl(phone, message);
+    setInviteMsg(email ? "Opened your email app. Press send there." : "Opened your text app. Press send there.");
   };
 
   return (
@@ -134,8 +126,8 @@ export default function HostLive() {
           <div style={{ fontWeight: 600, fontSize: 14.5 }}>Invite directly</div>
           <input className="field" type="email" placeholder="Email (optional)" value={email} onChange={(e) => setEmail(e.target.value)} />
           <input className="field" type="tel" placeholder="Phone, e.g. +15551234567 (optional)" value={phone} onChange={(e) => setPhone(e.target.value)} />
-          <button className="btn block" disabled={sending || (!email && !phone)} onClick={invite}>
-            {sending ? "Sending…" : "Send invite"}
+          <button className="btn block" disabled={!email && !phone} onClick={invite}>
+            Send invite
           </button>
           {inviteMsg && <div className="muted" style={{ fontSize: 13 }}>{inviteMsg}</div>}
         </div>}

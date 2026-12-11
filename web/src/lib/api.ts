@@ -549,33 +549,7 @@ export async function adminCosts(refresh = false): Promise<AdminCosts> {
   return data.adminCosts;
 }
 
-// ---- Invites (email via Resend / SMS via Twilio) ----
-export async function sendInvite(
-  joinCode: string,
-  opts: { email?: string; phone?: string }
-): Promise<boolean> {
-  const data = await run<{ sendInvite: boolean }>(
-    `mutation($c: String!, $e: String, $p: String) { sendInvite(joinCode: $c, email: $e, phone: $p) }`,
-    { c: joinCode, e: opts.email || null, p: opts.phone || null },
-    "userPool"
-  );
-  return data.sendInvite;
-}
 
-export async function sendRecap(opts: {
-  email?: string;
-  phone?: string;
-  subject?: string;
-  html?: string;
-  text?: string;
-}): Promise<boolean> {
-  const data = await run<{ sendRecap: boolean }>(
-    `mutation($e: String, $p: String, $s: String, $h: String, $t: String) { sendRecap(email: $e, phone: $p, subject: $s, html: $h, text: $t) }`,
-    { e: opts.email || null, p: opts.phone || null, s: opts.subject || null, h: opts.html || null, t: opts.text || null },
-    "userPool"
-  );
-  return data.sendRecap;
-}
 
 // ---- Wine assistant ----
 export async function askChat(

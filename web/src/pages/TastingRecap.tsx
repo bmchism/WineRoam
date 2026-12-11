@@ -7,7 +7,7 @@ import { flightById, loadCustomFlight, bottlesForFlight, type Flight } from "../
 import { useBottlesReady } from "../lib/bottleStore";
 import { loadRatings } from "../lib/tasting";
 import { buildRecapHtml, recapText } from "../lib/recap";
-import { sendRecap } from "../lib/api";
+import { mailtoUrl, smsUrl } from "../lib/share";
 import { useAuth } from "../lib/auth";
 import { loadProfile } from "../lib/profile";
 import { summarize, recordTasting } from "../lib/history";
@@ -56,19 +56,11 @@ export default function TastingRecap() {
     w.focus();
     setTimeout(() => w.print(), 300);
   };
-  const email = async () => {
-    const to = window.prompt("Email the recap to:", user?.email || "");
-    if (!to) return;
-    toast.show("Sending…");
-    const ok = await sendRecap({ email: to, subject: `${flight.title} — tasting recap`, html: html() }).catch(() => false);
-    toast.show(ok ? "Emailed ✓" : "Couldn't email (check provider setup).", ok ? "ok" : "err");
+  const email = () => {
+    window.location.href = mailtoUrl(user?.email || "", `${flight.title} tasting recap`, recapText(flight, bottles));
   };
-  const text = async () => {
-    const to = window.prompt("Text the recap to (phone):", prof?.phone || "");
-    if (!to) return;
-    toast.show("Sending…");
-    const ok = await sendRecap({ phone: to, text: recapText(flight, bottles) }).catch(() => false);
-    toast.show(ok ? "Texted ✓" : "Couldn't text (check provider setup).", ok ? "ok" : "err");
+  const text = () => {
+    window.location.href = smsUrl(prof?.phone || "", recapText(flight, bottles));
   };
 
   return (
