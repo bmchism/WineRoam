@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { doSignUp, doConfirm, doSignIn, doConfirmTotp, doForgotPassword, doConfirmReset, useAuth } from "../lib/auth";
 
+// Mirrors the user pool's password policy so the form can say so before Cognito does.
+const PASSWORD_RULES = "At least 10 characters, with an upper case letter, a lower case letter and a number.";
+const passwordOk = (p: string) => p.length >= 10 && /[a-z]/.test(p) && /[A-Z]/.test(p) && /[0-9]/.test(p);
+
 type Mode = "signin" | "signup" | "confirm" | "forgot" | "reset" | "mfa";
 
 // Email/password auth with email-code confirmation + password reset (Cognito).
@@ -48,7 +52,9 @@ export default function AuthForm({ onDone }: { onDone?: () => void }) {
       case "forgot":
         return go(() => doForgotPassword(email), () => { setMsg(`Code sent to ${email}.`); setMode("reset"); });
       case "reset":
-        return go(() => doConfirmReset(email, code, password), () => { setMsg("Password reset — sign in with your new password."); setMode("signin"); setPassword(""); setCode(""); });
+        if (!code.trim()) return setErr("Enter the 6-digit code from your email in the first box.");
+        if (!passwordOk(password)) return setErr(`Choose a stronger password. ${PASSWORD_RULES}`);
+        return go(() => doConfirmReset(email, code.trim(), password), () => { setMsg("Password reset — sign in with your new password."); setMode("signin"); setPassword(""); setCode(""); });
       case "mfa":
         return go(() => doConfirmTotp(code), async () => { await refresh(); onDone?.(); });
       default:
@@ -81,18 +87,32 @@ export default function AuthForm({ onDone }: { onDone?: () => void }) {
   return (
     <div className="card stack">
       {mode === "signup" && <input className="field" placeholder="Display name" value={name} onChange={(e) => setName(e.target.value)} />}
-      {showEmail && <input className="field" type="email" placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />}
+      {showEmail && (
+        <div>
+          <label className="label" htmlFor="auth-email">Email</label>
+          <input id="auth-email" className="field" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        </div>
+      )}
       {(mode === "confirm" || mode === "reset" || mode === "mfa") && (
         <p className="muted" style={{ margin: 0, fontSize: 13.5 }}>
           {mode === "confirm" ? `We emailed a code to ${email}. Enter it to finish.` :
            mode === "mfa" ? "Enter the 6-digit code from your authenticator app." :
-           `Enter the code emailed to ${email} and a new password.`}
+           `We emailed a code to ${email}. Enter it, then make up a new password.`}
         </p>
       )}
-      {showCode && <input className="field" placeholder="6-digit code" value={code} onChange={(e) => setCode(e.target.value)} />}
+      {showCode && (
+        <div>
+          <label className="label" htmlFor="auth-code">{mode === "mfa" ? "Authenticator code" : "Code from your email"}</label>
+          <input id="auth-code" className="field" inputMode="numeric" autoComplete="one-time-code" placeholder="6 digits" value={code} onChange={(e) => setCode(e.target.value)} />
+        </div>
+      )}
       {showPassword && (
-        <input className="field" type="password" placeholder={mode === "reset" ? "New password" : "Password"}
-          autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
+        <div>
+          <label className="label" htmlFor="auth-password">{mode === "reset" ? "New password" : "Password"}</label>
+          <input id="auth-password" className="field" type="password" aria-describedby={mode === "reset" ? "auth-password-rules" : undefined}
+            autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
+          {mode === "reset" && <div id="auth-password-rules" className="field-hint">{PASSWORD_RULES}</div>}
+        </div>
       )}
 
       {err && <div className="field-error" role="alert">{err}</div>}
