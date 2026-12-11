@@ -233,3 +233,14 @@ body { background-image: none; }
 .rl-final .legal { font-size: var(--t-small); opacity: 0.85; margin-top: var(--s-4); }
 @media (min-width: 700px) { .rl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rl-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rl-hero { padding: var(--s-8) var(--s-6); } }
 .rl-final .legal-foot, .rl-final .legal-foot a, .rl-final .legal-links a, .rl-final footer, .rl-final footer a { color: var(--on-photo); opacity: 1; }
+
+/* ---- Contrast and narrow-screen fixes ---- */
+.rl-final .legal-fine { color: var(--on-photo); opacity: 0.85; }
+.journey-go, .linklike { color: var(--accent-1); }
+/* Bottle labels take their colour from data; shade it so white text stays readable. */
+.pill[style*="background"] { box-shadow: inset 0 0 0 100px var(--label-shade); color: var(--on-photo); border-color: transparent; }
+.catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); min-width: 0; }
+.catalog-controls > * { flex: 0 0 auto; max-width: 100%; }
+.catalog-controls select.select-mini { width: auto; min-width: 9rem; }
+.section-head .kicker { width: fit-content; }
+.hero[style*="background"] { box-shadow: inset 0 0 0 100vmax var(--hero-shade), var(--sh); color: var(--on-photo); }
