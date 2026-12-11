@@ -1,16 +1,7 @@
 import { useState } from "react";
-import { signInWithRedirect } from "aws-amplify/auth";
 import { doSignUp, doConfirm, doSignIn, doConfirmTotp, doForgotPassword, doConfirmReset, useAuth } from "../lib/auth";
-import { config, isSocialLoginConfigured } from "../lib/config";
-import { GoogleMark, AppleMark } from "../icons";
 
 type Mode = "signin" | "signup" | "confirm" | "forgot" | "reset" | "mfa";
-
-// Per-provider button presentation; which ones render is driven by config.oauthProviders.
-const PROVIDER_UI = {
-  Google: { Mark: GoogleMark, label: "Continue with Google", cls: "social-google" },
-  Apple: { Mark: AppleMark, label: "Continue with Apple", cls: "social-apple" },
-} as const;
 
 // Email/password auth with email-code confirmation + password reset (Cognito).
 export default function AuthForm({ onDone }: { onDone?: () => void }) {
@@ -47,9 +38,6 @@ export default function AuthForm({ onDone }: { onDone?: () => void }) {
       setBusy(false);
     }
   };
-
-  // Federated sign-in — full-page redirect to the Cognito Hosted UI → Google/Apple.
-  const social = (provider: "Google" | "Apple") => go(() => signInWithRedirect({ provider }));
 
   const submit = () => {
     switch (mode) {
@@ -92,19 +80,6 @@ export default function AuthForm({ onDone }: { onDone?: () => void }) {
 
   return (
     <div className="card stack">
-      {(mode === "signin" || mode === "signup") && isSocialLoginConfigured && (
-        <>
-          {config.oauthProviders.map((p) => {
-            const u = PROVIDER_UI[p];
-            return (
-              <button key={p} type="button" className={`btn social ${u.cls}`} disabled={busy} onClick={() => social(p)}>
-                <u.Mark size={18} /> {u.label}
-              </button>
-            );
-          })}
-          <div className="auth-or"><span>or use email</span></div>
-        </>
-      )}
       {mode === "signup" && <input className="field" placeholder="Display name" value={name} onChange={(e) => setName(e.target.value)} />}
       {showEmail && <input className="field" type="email" placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />}
       {(mode === "confirm" || mode === "reset" || mode === "mfa") && (
