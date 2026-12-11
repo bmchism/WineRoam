@@ -1,3 +1,4 @@
+import TripCta from "../components/TripCta";
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppBar from "../components/AppBar";
@@ -363,6 +364,7 @@ export function FinalBoard({ sessionId, meId }: { sessionId: string; meId?: stri
             ))}
           </div>
         )}
+        <TripCta />
         <Link to="/profile" className="btn ghost block" style={{ marginTop: 16, textAlign: "center" }}>See your past tastings</Link>
       </main>
     </>

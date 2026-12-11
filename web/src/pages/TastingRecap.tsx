@@ -1,3 +1,4 @@
+import TripCta from "../components/TripCta";
 import { useEffect, useRef } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import AppBar from "../components/AppBar";
@@ -103,6 +104,7 @@ export default function TastingRecap() {
           <button className="home-tile tap" onClick={email}><span className="home-icn" style={{ background: "var(--primary)" }}>✉</span><div className="home-t">Email it</div></button>
           <button className="home-tile tap" onClick={text}><span className="home-icn" style={{ background: "var(--accent-1)" }}>💬</span><div className="home-t">Text it</div></button>
         </div>
+        <TripCta />
       </main>
     </>
   );

@@ -1,3 +1,4 @@
+import TripCta from "../components/TripCta";
 import { Link } from "react-router-dom";
 import LegalFooter from "../components/LegalFooter";
 import Wordmark from "../design/ui/Wordmark";
@@ -77,6 +78,8 @@ export default function Landing() {
             ))}
           </ol>
         </section>
+
+        <section className="rl-sec"><TripCta /></section>
 
         <section className="rl-sec" aria-labelledby="others">
           <h2 id="others">Rather drink something else?</h2>

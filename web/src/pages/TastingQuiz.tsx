@@ -1,3 +1,4 @@
+import TripCta from "../components/TripCta";
 import { useMemo, useState } from "react";
 import { useParams, Navigate, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -151,6 +152,7 @@ function Leaderboard({
         <div className="muted" style={{ fontSize: 12.5, marginTop: 10, textAlign: "center" }}>
           Hosting live? Everyone's scores rank on a shared leaderboard.
         </div>
+        <TripCta />
       </main>
     </>
   );
