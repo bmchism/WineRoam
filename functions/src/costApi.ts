@@ -241,7 +241,9 @@ async function awsDaily(range: { Start: string; End: string }) {
 async function adminKey(): Promise<string | null> {
   const arn = process.env.ANTHROPIC_ADMIN_SECRET_ARN;
   if (!arn) return null;
-  const sec = await sm.send(new GetSecretValueCommand({ SecretId: arn }));
+  // No key (secret deleted) means AWS costs only, not a failed dashboard.
+  const sec = await sm.send(new GetSecretValueCommand({ SecretId: arn })).catch(() => null);
+  if (!sec) return null;
   const raw = sec.SecretString ?? "";
   const key = raw.startsWith("{") ? JSON.parse(raw).adminKey : raw;
   return key || null;
