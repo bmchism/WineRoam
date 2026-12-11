@@ -15,7 +15,7 @@
   "devDependencies": {
     "@types/node": "^20.14.0",
     "aws-cdk": "^2.160.0",
-    "esbuild": "^0.23.0",
+    "esbuild": "^0.25.12",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.4"
   }
