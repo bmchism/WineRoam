@@ -236,8 +236,6 @@ export const graphqlSchema = /* GraphQL */ `
     recognizeBottle(imageKey: String!): Bottle
     # Tequila assistant (history is a JSON string of prior turns)
     askChat(message: String!, history: String): String!
-    sendInvite(joinCode: String!, email: String, phone: String): Boolean!
-    sendRecap(email: String, phone: String, subject: String, html: String, text: String): Boolean!
     presignUpload(bottleId: ID!, contentType: String!): UploadTarget!
     setBottleImage(bottleId: ID!, imageUrl: String!): Bottle!
     moderateReview(bottleId: ID!, userId: ID!): ModerationResult!

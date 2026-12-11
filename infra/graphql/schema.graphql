@@ -362,8 +362,6 @@ type Mutation {
   upsertReview(input: ReviewInput!): Review! @aws_cognito_user_pools
   recognizeBottle(imageKey: String!): Bottle @aws_cognito_user_pools
   askChat(message: String!, history: String): String! @aws_cognito_user_pools
-  sendInvite(joinCode: String!, email: String, phone: String): Boolean! @aws_cognito_user_pools
-  sendRecap(email: String, phone: String, subject: String, html: String, text: String): Boolean! @aws_cognito_user_pools
   presignUpload(bottleId: ID!, contentType: String!): UploadTarget! @aws_cognito_user_pools
   setBottleImage(bottleId: ID!, imageUrl: String!): Bottle! @aws_cognito_user_pools
   moderateReview(bottleId: ID!, userId: ID!): ModerationResult! @aws_cognito_user_pools
