@@ -575,25 +575,6 @@ export class WineStack extends Stack {
     const costDs = api.addLambdaDataSource("CostDs", costFn);
     costDs.createResolver("Query_adminCosts", { typeName: "Query", fieldName: "adminCosts" });
 
-    // Rate-limit the API itself (the CloudFront WAF only covers the site, not AppSync).
-    const apiWaf = new wafv2.CfnWebACL(this, "ApiWaf", {
-      scope: "REGIONAL",
-      defaultAction: { allow: {} },
-      visibilityConfig: { cloudWatchMetricsEnabled: true, metricName: "wineApi", sampledRequestsEnabled: true },
-      rules: [
-        {
-          name: "ApiRateLimit",
-          priority: 1,
-          action: { block: {} },
-          statement: { rateBasedStatement: { limit: 600, aggregateKeyType: "IP" } },
-          visibilityConfig: { cloudWatchMetricsEnabled: true, metricName: "apiRate", sampledRequestsEnabled: true },
-        },
-      ],
-    });
-    new wafv2.CfnWebACLAssociation(this, "ApiWafAssoc", {
-      resourceArn: api.arn,
-      webAclArn: apiWaf.attrArn,
-    });
 
     // -------------------------------------------------------- Monitoring
     const alarmTopic = new sns.Topic(this, "Alarms", { displayName: "Wine Roam alarms" });
