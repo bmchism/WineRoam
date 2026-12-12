@@ -31,8 +31,25 @@ const tidy = (b: Bottle): Bottle => ({
 });
 
 // ---- Catalog (public) ----
-export async function listBottles(): Promise<{ bottles: Bottle[]; live: boolean }> {
+// The catalogue as a cached file on the CDN, rebuilt every 10 minutes.
+async function catalogSnapshot(): Promise<Bottle[] | null> {
+  try {
+    const res = await fetch("/media/catalog.json");
+    if (!res.ok) return null;
+    const list: Bottle[] = await res.json(); // a missing file returns HTML and throws
+    return Array.isArray(list) && list.length ? list : null;
+  } catch {
+    return null;
+  }
+}
+
+// `fresh` skips the cached file, for admin screens that need edits right away.
+export async function listBottles({ fresh = false } = {}): Promise<{ bottles: Bottle[]; live: boolean }> {
   if (!isApiConfigured) return { bottles: seedBottles, live: false };
+  if (!fresh) {
+    const cached = await catalogSnapshot();
+    if (cached) return { bottles: cached.map(tidy), live: true };
+  }
   try {
     const data = await run<{ listBottles: Bottle[] }>(`query { listBottles { ${BOTTLE_FIELDS} } }`);
     // Filter out null entries (AppSync returns null for items that fail non-nullable checks)
