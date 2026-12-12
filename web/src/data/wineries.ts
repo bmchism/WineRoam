@@ -11,7 +11,7 @@ export const wineries: Record<string, Winery> = {
     winemaker: "Perrine Fenal",
     grapes: ["Pinot Noir", "Chardonnay"],
     notes: "The most prestigious estate in Burgundy. Biodynamic farming, whole-cluster fermentation, and minimal intervention produce transcendent Pinot Noir.",
-    website: "https://www.romanee-conti.com",
+    website: "https://www.romanee-conti.fr",
   },
   "opus-one": {
     id: "opus-one",
@@ -65,7 +65,7 @@ export const wineries: Record<string, Winery> = {
     country: "Spain",
     grapes: ["Tempranillo", "Cabernet Sauvignon", "Merlot"],
     notes: "Spain's most legendary estate, founded 1864. Único is aged 10+ years before release. Extraordinary longevity.",
-    website: "https://www.vega-sicilia.com",
+    website: "https://www.temposvegasicilia.com",
   },
   "cloudy-bay": {
     id: "cloudy-bay",
@@ -150,7 +150,7 @@ export const wineries: Record<string, Winery> = {
     winemaker: "Lalou Bize-Leroy",
     grapes: ["Pinot Noir"],
     notes: "Strictly biodynamic since 1988. Minuscule yields (often under 15 hl/ha) produce the most concentrated, terroir-driven Burgundy.",
-    website: "https://www.domaineleroy.com",
+    website: "https://www.maison-leroy.com",
   },
   "taylor-port": {
     id: "taylor-port",
