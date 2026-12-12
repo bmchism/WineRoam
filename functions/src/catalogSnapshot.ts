@@ -10,6 +10,7 @@ const s3 = new S3Client({});
 const FIELDS = [
   "id", "brand", "name", "expression", "abv", "grapeRegion", "aging", "aromas",
   "flavors", "tastingNotes", "story", "accent", "verified", "additiveFree", "imageKeys",
+  "grapes", "body", "acidity", "pairings",
 ];
 
 export async function handler() {
