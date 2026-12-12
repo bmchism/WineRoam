@@ -1,3 +1,4 @@
+import { ensureBottles } from "../lib/bottleStore";
 import { mailtoUrl, smsUrl } from "../lib/share";
 import { useEffect, useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
@@ -30,10 +31,11 @@ export default function HostLive() {
   useEffect(() => {
     if (!sessionId) return;
     getSession(sessionId)
-      .then((s) => {
+      .then(async (s) => {
         if (!s) return setErr(true);
         setSession(s);
         track("live_hosted");
+        await ensureBottles();
         const flight = flightFromTastingId(s.tastingId);
         setBottles(flight ? bottlesForFlight(flight) : []);
       })

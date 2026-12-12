@@ -10,7 +10,7 @@ import { bottles as seedBottles, bottleById as seedById } from "../data/bottles"
 const client = () => generateClient();
 
 const BOTTLE_FIELDS = `
-  id brand name nom expression abv proof agaveRegion grapeRegion
+  id brand name expression abv grapeRegion
   aging aromas flavors tastingNotes story accent verified additiveFree imageKeys
 `;
 
@@ -20,13 +20,22 @@ async function run<T>(query: string, variables: Record<string, unknown> = {}, au
   return res.data as T;
 }
 
+// Live records use fewer field names than the built-in ones; fill the gaps.
+const tidy = (b: Bottle): Bottle => ({
+  ...b,
+  producer: b.producer || b.brand,
+  wineType: b.wineType || (b.expression as Bottle["wineType"]),
+  region: b.region || b.grapeRegion || "",
+  proof: b.proof ?? Math.round(b.abv * 2),
+});
+
 // ---- Catalog (public) ----
 export async function listBottles(): Promise<{ bottles: Bottle[]; live: boolean }> {
   if (!isApiConfigured) return { bottles: seedBottles, live: false };
   try {
     const data = await run<{ listBottles: Bottle[] }>(`query { listBottles { ${BOTTLE_FIELDS} } }`);
     // Filter out null entries (AppSync returns null for items that fail non-nullable checks)
-    const list = (data.listBottles ?? []).filter((b): b is Bottle => b != null && !!b.id);
+    const list = (data.listBottles ?? []).filter((b): b is Bottle => b != null && !!b.id).map(tidy);
     return list.length ? { bottles: list, live: true } : { bottles: seedBottles, live: false };
   } catch {
     return { bottles: seedBottles, live: false };
@@ -52,7 +61,7 @@ export async function getBottle(id: string): Promise<Bottle | undefined> {
       `query($id: ID!) { getBottle(id: $id) { ${BOTTLE_FIELDS} } }`,
       { id }
     );
-    return data.getBottle ?? seedById(id);
+    return (data.getBottle ? tidy(data.getBottle) : undefined) ?? seedById(id);
   } catch {
     return seedById(id);
   }
@@ -108,7 +117,7 @@ export async function getScanResult(imageKey: string): Promise<Bottle | null> {
     `query($k: String!) { getScanResult(imageKey: $k) { ${BOTTLE_FIELDS} } }`,
     { k: imageKey }
   );
-  return data.getScanResult ?? null;
+  return (data.getScanResult ? tidy(data.getScanResult) : undefined) ?? null;
 }
 
 // Set a bottle photo from an external URL (sourced by the user/admin).

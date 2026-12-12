@@ -1,5 +1,5 @@
 import type { Bottle } from "../types";
-import { bottleById } from "./bottles";
+import { getBottleSync } from "../lib/bottleStore";
 
 // A Flight = an ordered set of bottles for a tasting. Curated flights ship with
 // the app; users can build, customize, and save their own.
@@ -71,7 +71,7 @@ export const curatedFlights: Flight[] = [
 ];
 
 export const bottlesForFlight = (f: Flight): Bottle[] =>
-  f.bottleIds.map((id) => bottleById(id)).filter((b): b is Bottle => Boolean(b));
+  f.bottleIds.map((id) => getBottleSync(id)).filter((b): b is Bottle => Boolean(b));
 
 // ----- The active build (builder -> setup -> runner) -----
 const CURRENT = "wine.customFlight";
