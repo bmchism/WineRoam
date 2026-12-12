@@ -226,10 +226,12 @@ export default function BottleDetail() {
             {[winery?.name ?? bottle.producer, bottle.region].filter(Boolean).join(" · ")}
           </div>
           <div className="stat-row">
-            <div className="stat">
-              <div className="n">{bottle.abv}%</div>
-              <div className="l">{bottle.proof} proof</div>
-            </div>
+            {bottle.abv ? (
+              <div className="stat">
+                <div className="n">{bottle.abv}%</div>
+                <div className="l">{bottle.proof} proof</div>
+              </div>
+            ) : null}
             <div className="stat">
               <div className="n">{bottle.distillation ?? "-"}</div>
               <div className="l">Distilled</div>

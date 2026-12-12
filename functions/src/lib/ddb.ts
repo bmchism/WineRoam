@@ -69,18 +69,26 @@ export async function queryPartitionDesc<T = Record<string, unknown>>(
 }
 
 // Query the GSI1 partition (list bottles, join-code lookup).
+// DynamoDB returns at most 1 MB per page, so follow LastEvaluatedKey.
 export async function queryGsi1<T = Record<string, unknown>>(
   gsi1pk: string
 ): Promise<T[]> {
-  const out = await doc.send(
-    new QueryCommand({
-      TableName: TABLE,
-      IndexName: "GSI1",
-      KeyConditionExpression: "gsi1pk = :pk",
-      ExpressionAttributeValues: { ":pk": gsi1pk },
-    })
-  );
-  return (out.Items ?? []) as T[];
+  const items: T[] = [];
+  let start: Record<string, unknown> | undefined;
+  do {
+    const out = await doc.send(
+      new QueryCommand({
+        TableName: TABLE,
+        IndexName: "GSI1",
+        KeyConditionExpression: "gsi1pk = :pk",
+        ExpressionAttributeValues: { ":pk": gsi1pk },
+        ExclusiveStartKey: start,
+      })
+    );
+    items.push(...((out.Items ?? []) as T[]));
+    start = out.LastEvaluatedKey;
+  } while (start);
+  return items;
 }
 
 // Scan items of a given type with an optional filter (small-table use).

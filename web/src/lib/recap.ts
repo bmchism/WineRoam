@@ -23,7 +23,7 @@ export function buildRecapHtml(flight: Flight, bottles: Bottle[], meta: RecapMet
       return `<div class="pour">
         <div class="ph"><span class="pn" style="background:${b.accent}">${i + 1}</span>
           <div><div class="bn">${escapeHtml(b.name)}</div>
-          <div class="meta">${b.wineType}${vintageStr} · ${b.region} · ${b.abv}%</div></div></div>
+          <div class="meta">${b.wineType}${vintageStr} · ${b.region}${b.abv ? ` · ${b.abv}%` : ""}</div></div></div>
         <div class="sc">${scores}</div>${note}
       </div>`;
     })

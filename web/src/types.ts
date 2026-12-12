@@ -31,7 +31,8 @@ export interface Bottle {
   /** Wine type (Red, White, Rosé, etc.) */
   wineType: WineType;
   vintage?: number;
-  abv: number;
+  /** Absent when no source states it */
+  abv?: number;
   /** Wine region */
   region: string;
   appellation?: string;
@@ -70,7 +71,7 @@ export interface Bottle {
   /** @deprecated use organic */
   additiveFree?: boolean;
   /** Proof (2x ABV) */
-  proof: number;
+  proof?: number;
   // Legacy production fields (mapped to generic values)
   waterSource?: string;
   fermentation?: string;

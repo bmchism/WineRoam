@@ -173,7 +173,7 @@ export default function JoinLive() {
             <div className="hero" style={{ background: `linear-gradient(150deg, ${bottle.accent}, ${bottle.accent})`, marginTop: 12 }}>
               <span className="pill" style={{ background: "rgba(255,255,255,.22)" }}><span className="dot" />{bottle.wineType}</span>
               <div className="brand">{bottle.name}</div>
-              <div className="nom">{bottle.producer} · {bottle.abv}% · {bottle.region}</div>
+              <div className="nom">{bottle.producer}{bottle.abv ? ` · ${bottle.abv}%` : ""} · {bottle.region}</div>
             </div>
             <div className="section-head"><span className="kicker">Your score</span><h2>Rate this pour</h2></div>
             <div className="card">

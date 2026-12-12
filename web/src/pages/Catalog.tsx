@@ -229,6 +229,13 @@ export default function Catalog() {
             </button>
           </div>
         )}
+        {all.some((b) => b.id.startsWith("lwin-")) && (
+          <p className="muted" style={{ fontSize: 12 }}>
+            Some wine listings are adapted from the <a href="https://www.liv-ex.com/lwin/">Liv-ex LWIN database</a>,
+            licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the list
+            and reformatted region and type.
+          </p>
+        )}
         <Disclaimer />
         </div>
       </main>

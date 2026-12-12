@@ -848,11 +848,11 @@ function BottlesPanel() {
               <span style={{ fontWeight: 600 }}>{b.name}</span>
               <span className="badge" style={b.verified ? { background: "var(--success-bg)", color: "var(--agave-deep)" } : { background: "var(--warning-bg)", color: "var(--amber)" }}>{b.verified ? "verified" : "pending"}</span>
             </div>
-            <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>{b.wineType} · {b.producer} · {b.abv}%{b.organic ? " · 🍇" : ""}</div>
+            <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>{b.wineType} · {b.producer}{b.abv ? ` · ${b.abv}%` : ""}{b.organic ? " · 🍇" : ""}</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
               <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => patch(b, { verified: !b.verified })}>{b.verified ? "Unverify" : "Verify ✓"}</button>
               <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => { const v = window.prompt("Winery ID:", b.wineryId); if (v) patch(b, { nom: v }); }}>Winery</button>
-              <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => { const v = window.prompt("ABV %:", String(b.abv)); if (v && !isNaN(+v)) patch(b, { abv: +v }); }}>ABV</button>
+              <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => { const v = window.prompt("ABV %:", String(b.abv ?? "")); if (v && !isNaN(+v)) patch(b, { abv: +v }); }}>ABV</button>
               <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13 }} disabled={busy === b.id} onClick={() => patch(b, { additiveFree: !b.organic })}>🍇 {b.organic ? "off" : "on"}</button>
               <button className="btn ghost" style={{ marginLeft: 0, padding: "8px 12px", fontSize: 13, color: "var(--error)" }} disabled={busy === b.id} onClick={() => del(b)}>Delete</button>
             </div>
