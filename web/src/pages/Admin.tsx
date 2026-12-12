@@ -804,7 +804,7 @@ function BottlesPanel() {
   const [busy, setBusy] = useState("");
 
   useEffect(() => {
-    listBottles().then(({ bottles }) => setAll(bottles)).catch(() => setAll([]));
+    listBottles({ fresh: true }).then(({ bottles }) => setAll(bottles)).catch(() => setAll([]));
   }, []);
 
   const patch = async (b: Bottle, p: Parameters<typeof adminPatchBottle>[1]) => {

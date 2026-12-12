@@ -323,6 +323,16 @@ export class WineStack extends Stack {
     // listBottles returns the whole catalogue; CPU scales with memory, and 256 MB
     // took about 12 s for 7,000 wines.
     const apiFn = makeFn("ApiFn", "api.ts", "handler", { memorySize: 1024 });
+    const snapshotFn = makeFn("CatalogSnapshotFn", "catalogSnapshot.ts", "handler", {
+      memorySize: 1024,
+      timeout: Duration.seconds(60),
+    });
+    table.grantReadData(snapshotFn);
+    uploads.grantPut(snapshotFn);
+    new events.Rule(this, "CatalogSnapshotSchedule", {
+      schedule: events.Schedule.rate(Duration.minutes(10)),
+      targets: [new eventsTargets.LambdaFunction(snapshotFn)],
+    });
     const enrichFn = makeFn("EnrichFn", "enrich.ts", "handler", {
       timeout: Duration.seconds(90),
       memorySize: 512,
