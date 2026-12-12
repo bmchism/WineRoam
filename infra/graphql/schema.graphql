@@ -22,7 +22,7 @@ type Bottle @aws_api_key @aws_cognito_user_pools {
   brand: String!
   name: String!
   expression: String!
-  abv: Float!
+  abv: Float
   grapeRegion: String
   fermentation: String
   aging: String

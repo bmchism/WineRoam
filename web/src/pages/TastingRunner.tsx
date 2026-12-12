@@ -75,7 +75,7 @@ function TastingRunnerInner({ flight }: { flight: Flight }) {
           initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
           <span className="pill" style={{ background: "rgba(255,255,255,.22)" }}><span className="dot" />{bottle.wineType}</span>
           <div className="brand">{bottle.name}</div>
-          <div className="nom">{bottle.producer} · {bottle.abv}% · {bottle.region}</div>
+          <div className="nom">{bottle.producer}{bottle.abv ? ` · ${bottle.abv}%` : ""} · {bottle.region}</div>
         </motion.div>
         <Link to={`/bottle/${bottle.id}`} className="linklike" style={{ display: "block", margin: "10px auto 0", textAlign: "center" }}>
           View bottle details →

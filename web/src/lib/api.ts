@@ -26,7 +26,8 @@ const tidy = (b: Bottle): Bottle => ({
   producer: b.producer || b.brand,
   wineType: b.wineType || (b.expression as Bottle["wineType"]),
   region: b.region || b.grapeRegion || "",
-  proof: b.proof ?? Math.round(b.abv * 2),
+  abv: b.abv ?? undefined,
+  proof: b.proof ?? (b.abv ? Math.round(b.abv * 2) : undefined),
 });
 
 // ---- Catalog (public) ----

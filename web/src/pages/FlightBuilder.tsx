@@ -79,7 +79,7 @@ export default function FlightBuilder() {
                 <span className="check">{on ? "✓" : ""}</span>
                 <span style={{ minWidth: 0 }}>
                   <div className="nm">{b.name}</div>
-                  <div className="sub">{b.expression} · {b.abv}%</div>
+                  <div className="sub">{b.expression}{b.abv ? ` · ${b.abv}%` : ""}</div>
                 </span>
                 {on && <span className="ord">#{idx + 1}</span>}
               </button>

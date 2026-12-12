@@ -82,16 +82,19 @@ export function buildQuiz(bottles: Bottle[]): LocalQuizQuestion[] {
     fixIndex(qs[qs.length - 1], organic.name);
   }
 
-  // Q5: ABV of the flight's strongest
-  const strongest = [...bottles].sort((a, b) => b.abv - a.abv)[0];
-  qs.push({
-    id: "q-abv",
-    text: `Which pour has the highest alcohol (${strongest.abv}%)?`,
-    options: shuffle(bottles.map((b) => b.name), 2),
-    correctIndex: -1,
-    explanation: `${strongest.name} is ${strongest.abv}% ABV.`,
-  });
-  fixIndex(qs[qs.length - 1], strongest.name);
+  // Q5: ABV of the flight's strongest (only wines whose ABV is known)
+  const rated = bottles.filter((b) => b.abv);
+  if (rated.length >= 2) {
+    const strongest = [...rated].sort((a, b) => b.abv! - a.abv!)[0];
+    qs.push({
+      id: "q-abv",
+      text: `Which pour has the highest alcohol (${strongest.abv}%)?`,
+      options: shuffle(rated.map((b) => b.name), 2),
+      correctIndex: -1,
+      explanation: `${strongest.name} is ${strongest.abv}% ABV.`,
+    });
+    fixIndex(qs[qs.length - 1], strongest.name);
+  }
 
   return qs.slice(0, 5);
 }

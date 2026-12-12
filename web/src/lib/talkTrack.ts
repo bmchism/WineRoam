@@ -8,7 +8,7 @@ export function hostScript(b: Bottle, pour: number, total: number): string[] {
   const typeLabel = b.wineType.toLowerCase();
   const vintageStr = b.vintage ? ` ${b.vintage}` : "";
   lines.push(
-    `Pour ${pour} of ${total}. This is ${b.name}${vintageStr}, a ${typeLabel} from ${b.region}, at ${b.abv}%.`
+    `Pour ${pour} of ${total}. This is ${b.name}${vintageStr}, a ${typeLabel} from ${b.region}${b.abv ? `, at ${b.abv}%` : ""}.`
   );
   if (b.story) lines.push(b.story);
   if (b.grapes && b.grapes.length) {

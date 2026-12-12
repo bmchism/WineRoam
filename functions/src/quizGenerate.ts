@@ -26,7 +26,7 @@ export const handler = async (event: GenEvent): Promise<Quiz> => {
   const facts = bottles
     .map(
       (b) =>
-        `- ${b.name}: ${b.expression}, ${b.abv}% ABV, ${b.region ?? "Unknown region"}` +
+        `- ${b.name}: ${b.expression}, ${b.abv ? `${b.abv}% ABV, ` : ""}${b.region ?? "Unknown region"}` +
         (b.vintage ? `, vintage ${b.vintage}` : "") +
         (b.aging ? `, aging: ${b.aging}` : "") +
         (b.additiveFree ? ", additive-free" : "")
