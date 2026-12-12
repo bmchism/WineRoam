@@ -320,7 +320,9 @@ export class WineStack extends Stack {
         ...opts,
       });
 
-    const apiFn = makeFn("ApiFn", "api.ts");
+    // listBottles returns the whole catalogue; CPU scales with memory, and 256 MB
+    // took about 12 s for 7,000 wines.
+    const apiFn = makeFn("ApiFn", "api.ts", "handler", { memorySize: 1024 });
     const enrichFn = makeFn("EnrichFn", "enrich.ts", "handler", {
       timeout: Duration.seconds(90),
       memorySize: 512,
