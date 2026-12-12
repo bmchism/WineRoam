@@ -39,6 +39,6 @@ export const handler = async (event: AppSyncEvent): Promise<{ verdict: string; r
     const verdict = j?.verdict === "flag" ? "flag" : "ok";
     return { verdict, reason: j?.reason || (verdict === "flag" ? "Flagged by AI." : "Looks clean.") };
   } catch {
-    return { verdict: "ok", reason: "Moderation unavailable — review manually." };
+    return { verdict: "ok", reason: "Moderation unavailable: review manually." };
   }
 };

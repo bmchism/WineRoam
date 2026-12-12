@@ -12,15 +12,15 @@ export default function Responsible() {
         </div>
 
         <p className="lead">
-          Wine Roam is about appreciating great wine — its craft, aroma, and
-          flavor — not drinking a lot of it. A tasting is about small pours and paying
+          Wine Roam is about appreciating great wine. Its craft, aroma, and
+          flavor, not drinking a lot of it. A tasting is about small pours and paying
           attention, not volume.
         </p>
 
         <div className="section-head"><span className="kicker">The basics</span><h2>A few ground rules</h2></div>
         <ul className="info-list">
           <li>You must be of legal drinking age (21+ in the United States) to use this app.</li>
-          <li>Tasting pours are small — about ½ ounce each. Sip, don’t shoot.</li>
+          <li>Tasting pours are small: about ½ ounce each. Sip, don’t shoot.</li>
           <li>Have water and food on the table. Pace yourself.</li>
           <li><strong>Never drink and drive.</strong> Arrange a sober ride or stay put.</li>
           <li>Don’t pressure anyone to drink. “Skip this pour” is always a fine answer.</li>

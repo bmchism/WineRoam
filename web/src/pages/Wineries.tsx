@@ -19,7 +19,7 @@ export default function Wineries() {
         <div className="page-title">
           <span className="kicker">Meet the producers</span>
           <h1>World Wineries</h1>
-          <p>From Bordeaux châteaux to Napa estates — the people and places behind the bottles.</p>
+          <p>From Bordeaux châteaux to Napa estates, the people and places behind the bottles.</p>
         </div>
 
         <div className="chips">

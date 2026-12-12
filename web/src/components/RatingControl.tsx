@@ -17,7 +17,7 @@ export default function RatingControl({
       <div className="rate-head">
         <span className="rate-label">{label}</span>
         <span className="rate-val" style={{ color: value ? accent : "var(--muted)" }}>
-          {value || "—"}
+          {value || "-"}
           {max === 10 ? "/10" : ""}
         </span>
       </div>

@@ -59,7 +59,7 @@ async function sendTestPush(uid: string): Promise<boolean> {
   if (!(await ensureVapid())) return false;
   const subs = await queryPartition<any>(`USER#${uid}`, "PUSHSUB#");
   if (!subs.length) return false;
-  const payload = JSON.stringify({ title: "🌿 Tequila Roam", body: "Push notifications are working — salud!", url: "/home" });
+  const payload = JSON.stringify({ title: "🌿 Tequila Roam", body: "Push notifications are working: salud!", url: "/home" });
   let ok = false;
   for (const s of subs) {
     try {

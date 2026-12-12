@@ -15,7 +15,7 @@ export default function Terms() {
         </div>
 
         <p className="lead">
-          By using Wine Roam you agree to these terms. Please read them — they
+          By using Wine Roam you agree to these terms. Please read them. They
           include important limitations.
         </p>
 
@@ -55,8 +55,8 @@ export default function Terms() {
 
         <div className="section-head"><span className="kicker">6</span><h2>No warranties</h2></div>
         <p>
-          The app and its content — including bottle data, organic labeling, and
-          AI-generated guidance — are provided “as is,” for education and enjoyment,
+          The app and its content, including bottle data, organic labeling, and
+          AI-generated guidance, are provided “as is,” for education and enjoyment,
           and may contain errors. We make no warranties about accuracy or fitness for
           a particular purpose.
         </p>

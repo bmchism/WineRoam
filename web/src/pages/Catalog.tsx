@@ -120,7 +120,7 @@ export default function Catalog() {
           <span className="kicker">The Catalog{live ? " · live" : ""}</span>
           <h1>Explore Wines</h1>
           <p>
-            {all.length} wines across every style. Search, filter, and sort —
+            {all.length} wines across every style. Search, filter, and sort, 
             the 🍇 badge marks organic and biodynamic bottles.
           </p>
         </div>

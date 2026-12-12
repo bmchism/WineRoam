@@ -141,7 +141,7 @@ export default function TastingGuide() {
         </div>
         {picked.size > 0 && (
           <motion.div className="tg-picked" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-            You flagged <strong>{picked.size}</strong> note{picked.size > 1 ? "s" : ""} — that's your tasting profile starting to form. 🌿
+            You flagged <strong>{picked.size}</strong> note{picked.size > 1 ? "s" : ""}. That's your tasting profile starting to form. 🌿
           </motion.div>
         )}
 

@@ -74,7 +74,7 @@ export default function NotesReviews({ bottleId, accent }: { bottleId: string; a
     try {
       await upsertReview({ bottleId, body: review.body, score: review.score || undefined, aroma: review.aroma || undefined, palate: review.palate || undefined, finish: review.finish || undefined, published: publish });
       if (publish) track("review_published");
-      setStatus(publish ? "Published — pending a quick moderation check." : "Unpublished.");
+      setStatus(publish ? "Published: pending a quick moderation check." : "Unpublished.");
       const remote = await listReviews(bottleId);
       setCommunity(remote.map((r) => ({ name: r.displayName, score: r.score ?? 0, body: r.body, aroma: r.aroma, palate: r.palate, finish: r.finish })));
     } catch (e) {
@@ -143,7 +143,7 @@ export default function NotesReviews({ bottleId, accent }: { bottleId: string; a
           <div className="card" style={{ borderColor: accent }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <span style={{ fontWeight: 600 }}>You</span>
-              <span className="bar-score">{review.score || "—"}/10</span>
+              <span className="bar-score">{review.score || "-"}/10</span>
             </div>
             <p className="lead" style={{ margin: "6px 0 0", fontSize: 14.5 }}>{review.body}</p>
             {apf(review) && <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>{apf(review)}</div>}
@@ -161,7 +161,7 @@ export default function NotesReviews({ bottleId, accent }: { bottleId: string; a
         ))}
         {community.length === 0 && !(review.published && review.body) && (
           <div className="muted" style={{ fontSize: 14, padding: "4px 2px" }}>
-            No community reviews yet — publish yours to be the first.
+            No community reviews yet: publish yours to be the first.
           </div>
         )}
       </div>

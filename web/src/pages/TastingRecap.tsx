@@ -70,7 +70,7 @@ export default function TastingRecap() {
         <div className="page-title">
           <span className="kicker">{flight.title}</span>
           <h1>Your Recap</h1>
-          <p>Every pour, your scores, and your notes — keep it or share it.</p>
+          <p>Every pour, your scores, and your notes. Keep it or share it.</p>
         </div>
 
         <div className="card stack">

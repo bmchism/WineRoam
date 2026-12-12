@@ -18,7 +18,7 @@ export default function AfBadge({ size = "sm", asLink = true, label = "Organic" 
   );
   if (asLink) {
     return (
-      <Link to="/learn/what-is-wine" className={`af-badge af-${size}`} title={`${label} — sustainably produced wine. Tap to learn more.`}>
+      <Link to="/learn/what-is-wine" className={`af-badge af-${size}`} title={`${label}: sustainably produced wine. Tap to learn more.`}>
         {inner}
       </Link>
     );

@@ -84,7 +84,7 @@ export const handler = async (): Promise<{ sent: number }> => {
       );
     }
     if (wantSms && r.phone) {
-      jobs.push(sendSms({ to: r.phone, body: `🌿 ${r.title}: ${r.message} — ${APP_ORIGIN}/tastings` }));
+      jobs.push(sendSms({ to: r.phone, body: `🌿 ${r.title}: ${r.message}, ${APP_ORIGIN}/tastings` }));
     }
 
     let delivered = false;

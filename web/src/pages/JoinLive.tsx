@@ -91,7 +91,7 @@ export default function JoinLive() {
         setNote("");
       });
     } catch (e) {
-      setErr((e as Error).message || "Couldn't join — check the code.");
+      setErr((e as Error).message || "Couldn't join. Check the code.");
     }
   };
 
@@ -180,7 +180,7 @@ export default function JoinLive() {
             </div>
             <div className="card stack" style={{ marginTop: 10 }}>
               <div className="label">Your tasting notes</div>
-              <textarea className="field" rows={3} maxLength={500} placeholder="Aroma, flavor, finish — whatever you notice" value={note} onChange={(e) => setNote(e.target.value)} />
+              <textarea className="field" rows={3} maxLength={500} placeholder="Aroma, flavor, finish: whatever you notice" value={note} onChange={(e) => setNote(e.target.value)} />
               <button className="btn ghost block" disabled={!note.trim()} onClick={saveNote}>Save note</button>
             </div>
           </>
@@ -226,7 +226,7 @@ function LiveQuiz({
           <div className="stub">
             <div className="icn">🧠</div>
             <h3>No quiz for this flight</h3>
-            <p>Hang tight — the host will bring you back to the table.</p>
+            <p>Hang tight. The host will bring you back to the table.</p>
           </div>
         </main>
       </>

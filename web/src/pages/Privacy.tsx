@@ -21,11 +21,11 @@ export default function Privacy() {
 
         <div className="section-head"><span className="kicker">1</span><h2>Information we collect</h2></div>
         <ul className="info-list">
-          <li><strong>Account info</strong> — your email and display name, managed through Amazon Cognito. If you sign in with Google, we receive your email and name from Google.</li>
-          <li><strong>Your content</strong> — tasting ratings, notes, shelf items, and any reviews you write. Notes are stored on your device and synced to your account when you’re signed in.</li>
-          <li><strong>Photos</strong> — labels you scan or bottle photos you upload, used to identify bottles and improve listings.</li>
-          <li><strong>Usage</strong> — anonymous, aggregate event counts (e.g. a page was viewed) to understand what’s used. We do not store your browsing path or sell data.</li>
-          <li><strong>Notifications</strong> — if you opt in, a push subscription, email, or phone number so we can send tasting reminders you requested.</li>
+          <li><strong>Account info</strong>: your email and display name, managed through Amazon Cognito. If you sign in with Google, we receive your email and name from Google.</li>
+          <li><strong>Your content</strong>: tasting ratings, notes, shelf items, and any reviews you write. Notes are stored on your device and synced to your account when you’re signed in.</li>
+          <li><strong>Photos</strong>: labels you scan or bottle photos you upload, used to identify bottles and improve listings.</li>
+          <li><strong>Usage</strong>: anonymous, aggregate event counts (e.g. a page was viewed) to understand what’s used. We do not store your browsing path or sell data.</li>
+          <li><strong>Notifications</strong>: if you opt in, a push subscription, email, or phone number so we can send tasting reminders you requested.</li>
         </ul>
 
         <div className="section-head"><span className="kicker">2</span><h2>How we use it</h2></div>
@@ -46,11 +46,11 @@ export default function Privacy() {
         <div className="section-head"><span className="kicker">4</span><h2>Service providers</h2></div>
         <p>We share data only with vendors that help us operate the app:</p>
         <ul className="info-list">
-          <li><strong>Amazon Web Services</strong> — hosting, database, authentication (Cognito), storage.</li>
-          <li><strong>Anthropic</strong> — AI features (scanning, chat, quizzes).</li>
-          <li><strong>Google</strong> — optional “Continue with Google” sign-in.</li>
-          <li><strong>Resend</strong> — transactional and reminder emails.</li>
-          <li><strong>Twilio</strong> — optional SMS reminders (only if you provide a number).</li>
+          <li><strong>Amazon Web Services</strong>: hosting, database, authentication (Cognito), storage.</li>
+          <li><strong>Anthropic</strong>: AI features (scanning, chat, quizzes).</li>
+          <li><strong>Google</strong>: optional “Continue with Google” sign-in.</li>
+          <li><strong>Resend</strong>: transactional and reminder emails.</li>
+          <li><strong>Twilio</strong>: optional SMS reminders (only if you provide a number).</li>
         </ul>
 
         <div className="section-head"><span className="kicker">5</span><h2>Local storage &amp; cookies</h2></div>

@@ -53,7 +53,7 @@ export default function Tastings() {
         <div className="page-title">
           <span className="kicker">Host & Join</span>
           <h1>Live Tastings</h1>
-          <p>Build a flight — any bottles, any number — or start from a curated set. Guests follow on their phones, rate each pour, then take the quiz.</p>
+          <p>Build a flight (any bottles, any number) or start from a curated set. Guests follow on their phones, rate each pour, then take the quiz.</p>
         </div>
 
         <Link to="/tastings/build" className="card tap" style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 16 }}>

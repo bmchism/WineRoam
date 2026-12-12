@@ -16,7 +16,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What does “organic” mean?",
-    a: "Wine can legally contain small amounts of organics (sweeteners, coloring, glycerin, oak extract) without disclosure. “Organic” means the bottle is made from grape, water, yeast, and time — nothing added. We focus on these expressions and label them where verified.",
+    a: "Wine can legally contain small amounts of organics (sweeteners, coloring, glycerin, oak extract) without disclosure. “Organic” means the bottle is made from grape, water, yeast, and time, nothing added. We focus on these expressions and label them where verified.",
   },
   {
     q: "Are my tasting notes private?",

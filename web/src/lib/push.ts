@@ -29,7 +29,7 @@ export async function isPushOn(): Promise<boolean> {
 export async function enablePush(): Promise<void> {
   if (!pushSupported()) throw new Error("Push isn't supported on this browser.");
   const perm = await Notification.requestPermission();
-  if (perm !== "granted") throw new Error("Notifications are blocked — enable them in browser settings.");
+  if (perm !== "granted") throw new Error("Notifications are blocked: enable them in browser settings.");
   const reg = await navigator.serviceWorker.ready;
   const sub = await reg.pushManager.subscribe({
     userVisibleOnly: true,

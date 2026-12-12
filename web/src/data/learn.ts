@@ -10,11 +10,11 @@ export const articles: LearnArticle[] = [
     sections: [
       {
         heading: "The grape and the place",
-        body: "Wine is fermented grape juice. That's it — and that's everything. The grape variety (Cabernet, Pinot Noir, Chardonnay, Riesling, and hundreds more), where it's grown (terroir: soil, climate, altitude), and how it's made (vinification) determine what ends up in your glass.",
+        body: "Wine is fermented grape juice. That's it, and that's everything. The grape variety (Cabernet, Pinot Noir, Chardonnay, Riesling, and hundreds more), where it's grown (terroir: soil, climate, altitude), and how it's made (vinification) determine what ends up in your glass.",
       },
       {
         heading: "Old World vs. New World",
-        body: "Traditional European regions (France, Italy, Spain, Germany) are called 'Old World' — they tend to emphasize terroir and restraint. 'New World' (USA, Australia, Argentina, New Zealand, South Africa) often celebrates fruit and winemaker expression. The line is blurring as both sides learn from each other.",
+        body: "Traditional European regions (France, Italy, Spain, Germany) are called 'Old World'. They tend to emphasize terroir and restraint. 'New World' (USA, Australia, Argentina, New Zealand, South Africa) often celebrates fruit and winemaker expression. The line is blurring as both sides learn from each other.",
       },
       {
         heading: "Why appellation matters",
@@ -25,7 +25,7 @@ export const articles: LearnArticle[] = [
   {
     slug: "wine-types",
     title: "The Five Wine Types",
-    subtitle: "Red, white, rosé, sparkling, dessert — and how they differ.",
+    subtitle: "Red, white, rosé, sparkling, dessert, and how they differ.",
     kicker: "Wine 101",
     sections: [
       {
@@ -38,7 +38,7 @@ export const articles: LearnArticle[] = [
       },
       {
         heading: "Rosé",
-        body: "Dark-skinned grapes with brief skin contact (hours, not days) — enough for pink color, not enough for red-wine tannin. Provence is the spiritual home of dry rosé, but it's made worldwide.",
+        body: "Dark-skinned grapes with brief skin contact (hours, not days), enough for pink color, not enough for red-wine tannin. Provence is the spiritual home of dry rosé, but it's made worldwide.",
       },
       {
         heading: "Sparkling wine",
@@ -46,19 +46,19 @@ export const articles: LearnArticle[] = [
       },
       {
         heading: "Dessert & fortified wine",
-        body: "Sweet wines made by stopping fermentation early (Port — fortified with grape spirit), late harvest (noble rot/botrytis in Sauternes), drying grapes (Amarone), or freezing them (Icewine). Higher residual sugar, often higher alcohol.",
+        body: "Sweet wines made by stopping fermentation early (Port, fortified with grape spirit), late harvest (noble rot/botrytis in Sauternes), drying grapes (Amarone), or freezing them (Icewine). Higher residual sugar, often higher alcohol.",
       },
     ],
   },
   {
     slug: "how-to-read-a-label",
     title: "Reading a Wine Label",
-    subtitle: "Producer, region, vintage, and grape — the four things that matter.",
+    subtitle: "Producer, region, vintage, and grape, the four things that matter.",
     kicker: "Wine 101",
     sections: [
       {
         heading: "What to look for",
-        body: "A wine label tells you: the producer (who made it), the region/appellation (where the grapes grew), the vintage (harvest year), the grape variety (sometimes — Old World labels often name the place instead), and the alcohol level.",
+        body: "A wine label tells you: the producer (who made it), the region/appellation (where the grapes grew), the vintage (harvest year), the grape variety (sometimes, Old World labels often name the place instead), and the alcohol level.",
       },
       {
         heading: "Old World: place over grape",
@@ -73,7 +73,7 @@ export const articles: LearnArticle[] = [
   {
     slug: "how-to-taste-wine",
     title: "How to Taste Wine (WSET Method)",
-    subtitle: "Look, smell, taste, conclude — a structured approach to any glass.",
+    subtitle: "Look, smell, taste, conclude: a structured approach to any glass.",
     kicker: "Do a tasting",
     sections: [
       {
@@ -89,12 +89,12 @@ export const articles: LearnArticle[] = [
         body: "Give a gentle swirl to release volatiles, then nose the glass. Assess intensity (light, medium, pronounced) and identify aromas in three categories: primary (grape-derived: fruit, floral, herbal), secondary (winemaking: yeast, butter from MLF, oak), tertiary (aging: leather, mushroom, tobacco, petrol).",
       },
       {
-        heading: "Palate — structure",
-        body: "Take a sip and let it coat your mouth. Assess: sweetness (dry to sweet), acidity (low to high — does it make you salivate?), tannin (reds only — drying sensation), body (light, medium, full — like skim milk vs. whole milk), alcohol (warming sensation), and finish (how long flavors linger after swallowing).",
+        heading: "Palate: structure",
+        body: "Take a sip and let it coat your mouth. Assess: sweetness (dry to sweet), acidity (low to high, does it make you salivate?), tannin (reds only, drying sensation), body (light, medium, full, like skim milk vs. whole milk), alcohol (warming sensation), and finish (how long flavors linger after swallowing).",
       },
       {
-        heading: "Palate — flavor",
-        body: "Identify the same flavor categories as on the nose (primary, secondary, tertiary) but as taste. Notice how the wine evolves — entry, mid-palate, and finish can be quite different. The best wines have complexity (many layers) and length (a finish that goes on and on).",
+        heading: "Palate: flavor",
+        body: "Identify the same flavor categories as on the nose (primary, secondary, tertiary) but as taste. Notice how the wine evolves, entry, mid-palate, and finish can be quite different. The best wines have complexity (many layers) and length (a finish that goes on and on).",
       },
       {
         heading: "Conclusion",
@@ -118,37 +118,37 @@ export const wineTypeGuides: WineTypeGuide[] = [
   {
     wineType: "Red",
     description: "Dark-skinned grapes fermented with skins for color, tannin, and body",
-    profile: "Bold to elegant — dark fruit, earth, spice, structured tannins.",
+    profile: "Bold to elegant: dark fruit, earth, spice, structured tannins.",
     accent: "#722F37",
   },
   {
     wineType: "White",
     description: "Light-skinned grapes pressed before fermentation, no skin contact",
-    profile: "Crisp to rich — citrus, stone fruit, mineral, refreshing acidity.",
+    profile: "Crisp to rich: citrus, stone fruit, mineral, refreshing acidity.",
     accent: "#C9A24B",
   },
   {
     wineType: "Rosé",
     description: "Brief skin contact gives pink hue without full red-wine tannin",
-    profile: "Light and fresh — red berries, flowers, dry and refreshing.",
+    profile: "Light and fresh: red berries, flowers, dry and refreshing.",
     accent: "#E8A0BF",
   },
   {
     wineType: "Sparkling",
     description: "Secondary fermentation creates bubbles; traditional method or tank method",
-    profile: "Festive — toast, citrus, apple, fine mousse, bracing acidity.",
+    profile: "Festive: toast, citrus, apple, fine mousse, bracing acidity.",
     accent: "#9AA7B2",
   },
   {
     wineType: "Dessert",
     description: "Sweet wines from late harvest, botrytis, drying, or fortification",
-    profile: "Rich and sweet — honey, dried fruit, spice, balanced by acidity.",
+    profile: "Rich and sweet: honey, dried fruit, spice, balanced by acidity.",
     accent: "#D4A574",
   },
   {
     wineType: "Orange",
     description: "White grapes fermented with extended skin contact like a red wine",
-    profile: "Textural and tannic — dried fruit, nuts, tea, savory.",
+    profile: "Textural and tannic: dried fruit, nuts, tea, savory.",
     accent: "#CC7722",
   },
 ];
