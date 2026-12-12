@@ -1,3 +1,4 @@
+import { ensureBottles } from "../lib/bottleStore";
 import TripCta from "../components/TripCta";
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -77,6 +78,7 @@ export default function JoinLive() {
       if (s) {
         setStep(s.currentStep);
         setStatus(s.status);
+        await ensureBottles();
         const flight = flightFromTastingId(s.tastingId);
         flightRef.current = flight ?? null;
         const fb = flight ? bottlesForFlight(flight) : [];

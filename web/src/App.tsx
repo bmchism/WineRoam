@@ -6,6 +6,7 @@ import { useEdgeSwipeBack } from "./lib/nav";
 import { ensureBottles } from "./lib/bottleStore";
 import { flush } from "./lib/offline";
 import { track, pageKey } from "./lib/analytics";
+import WhenBottlesReady from "./components/WhenBottlesReady";
 import RequireAuth from "./components/RequireAuth";
 import BottomNav from "./components/BottomNav";
 import TopNav from "./components/TopNav";
@@ -72,7 +73,7 @@ export default function App() {
   }, [pathname]);
 
   return (
-    <div className={pathname === "/" ? "app wide" : "app"}>
+    <div className={pathname === "/" || pathname === "/catalog" ? "app wide" : "app"}>
       <a href="#main" className="skip-link">Skip to content</a>
       <HomeBar />
       {showTop && <TopNav />}
@@ -91,10 +92,10 @@ export default function App() {
         <Route path="/auth-callback" element={<AuthCallback />} />
         <Route path="/auth-handoff" element={<AuthHandoff />} />
         {/* Guest tasting flow — reachable by link/QR without an account */}
-        <Route path="/taste/:id/setup" element={<TastingSetup />} />
-        <Route path="/taste/:id" element={<TastingRunner />} />
-        <Route path="/taste/:id/quiz" element={<TastingQuiz />} />
-        <Route path="/taste/:id/recap" element={<TastingRecap />} />
+        <Route path="/taste/:id/setup" element={<WhenBottlesReady><TastingSetup /></WhenBottlesReady>} />
+        <Route path="/taste/:id" element={<WhenBottlesReady><TastingRunner /></WhenBottlesReady>} />
+        <Route path="/taste/:id/quiz" element={<WhenBottlesReady><TastingQuiz /></WhenBottlesReady>} />
+        <Route path="/taste/:id/recap" element={<WhenBottlesReady><TastingRecap /></WhenBottlesReady>} />
         <Route path="/host/:sessionId" element={<HostLive />} />
         <Route path="/join/:code" element={<JoinLive />} />
         <Route path="/shared" element={<SharedFlight />} />
