@@ -38,7 +38,7 @@ export default function FeedbackPill() {
       toast.show("Thanks for the feedback! 🌿", "ok");
       setTimeout(() => { setOpen(false); setSent(false); }, 1200);
     } catch (err) {
-      toast.show((err as Error).message || "Couldn't send — try again.", "err");
+      toast.show((err as Error).message || "Couldn't send. Try again.", "err");
     } finally {
       setBusy(false);
     }
@@ -65,7 +65,7 @@ export default function FeedbackPill() {
           >
             <div className="fb-head">
               <span className="fb-title">Share feedback</span>
-              <span className="fb-sub">Ideas, bugs, or just hi — we read every one.</span>
+              <span className="fb-sub">Ideas, bugs, or just hi. We read every one.</span>
             </div>
             <form className="fb-body" onSubmit={submit}>
               <div className="fb-cats">

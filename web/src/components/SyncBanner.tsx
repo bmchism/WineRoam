@@ -9,7 +9,7 @@ export default function SyncBanner() {
     <div className={`syncbanner${online ? " syncing" : " off"}`}>
       {online
         ? `Syncing ${pending} change${pending === 1 ? "" : "s"}…`
-        : `Offline — ${pending} change${pending === 1 ? "" : "s"} queued, will sync`}
+        : `Offline: ${pending} change${pending === 1 ? "" : "s"} queued, will sync`}
     </div>
   );
 }

@@ -60,7 +60,7 @@ function TastingSetupInner({ flight }: { flight: Flight }) {
         <div className="page-title">
           <span className="kicker">{flight.title}</span>
           <h1>Set the Room</h1>
-          <p>{bottles.length} pours. Choose how this tasting runs — you can change it any time.</p>
+          <p>{bottles.length} pours. Choose how this tasting runs. You can change it any time.</p>
         </div>
 
         <Choice

@@ -231,11 +231,11 @@ export default function BottleDetail() {
               <div className="l">{bottle.proof} proof</div>
             </div>
             <div className="stat">
-              <div className="n">{bottle.distillation ?? "—"}</div>
+              <div className="n">{bottle.distillation ?? "-"}</div>
               <div className="l">Distilled</div>
             </div>
             <div className="stat">
-              <div className="n">{bottle.crushing?.split(",")[0] ?? "—"}</div>
+              <div className="n">{bottle.crushing?.split(",")[0] ?? "-"}</div>
               <div className="l">Crush</div>
             </div>
           </div>
@@ -335,7 +335,7 @@ export default function BottleDetail() {
         <div className="card stack">
           <a className="btn ghost block" href={`https://www.wine-searcher.com/find/${encodeURIComponent(bottle.name)}`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center" }}>🔎 Search Wine‑Searcher</a>
           <a className="btn ghost block" href={`https://www.google.com/search?tbm=shop&q=${encodeURIComponent(bottle.name + " wine")}`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center" }}>🛒 Compare on Google Shopping</a>
-          <div className="muted" style={{ fontSize: 12 }}>Live search — prices and availability vary by region.</div>
+          <div className="muted" style={{ fontSize: 12 }}>Live search: prices and availability vary by region.</div>
         </div>
 
         {user && recs.length > 0 && (

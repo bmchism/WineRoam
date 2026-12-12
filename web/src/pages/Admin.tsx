@@ -60,7 +60,7 @@ export default function Admin() {
         <div className="page-title">
           <span className="kicker">Owner console</span>
           <h1>Admin Dashboard</h1>
-          <p>Live AWS + Anthropic spend, Cognito users, and anonymous usage — admins only.</p>
+          <p>Live AWS + Anthropic spend, Cognito users, and anonymous usage, admins only.</p>
         </div>
 
         <div className="chips wrap" style={{ marginTop: 14 }}>
@@ -210,7 +210,7 @@ function CostsPanel() {
       <p className="muted" style={{ fontSize: 12, margin: "8px 2px 0" }}>
         This app (Messages API, tokens × list price): {usd(costs.anthropicEstimate)}.
         The “Anthropic · org” KPI ({usd(costs.anthropicMonth)}) is the whole shared
-        Anthropic account — all projects + Claude Code, incl. web search — not just
+        Anthropic account: all projects + Claude Code, incl. web search, not just
         this app. The two won’t match by design.
       </p>
 
@@ -294,7 +294,7 @@ function UsagePanel() {
   return (
     <>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "4px 2px 10px", gap: 8 }}>
-        <span className="muted" style={{ fontSize: 12.5 }}>Anonymous per‑day totals — no personal data.</span>
+        <span className="muted" style={{ fontSize: 12.5 }}>Anonymous per‑day totals, no personal data.</span>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
           <div className="chips">
             {[7, 14, 30].map((r) => (
@@ -370,7 +370,7 @@ function UsersPanel() {
       })
       .catch((e) => {
         if (!token) setUsers([]);
-        setErr(e.message?.includes("authorized") ? "You're not in the admins group — see the note below." : "Couldn't load users.");
+        setErr(e.message?.includes("authorized") ? "You're not in the admins group, see the note below." : "Couldn't load users.");
       });
   };
   useEffect(() => load(), []);
@@ -460,8 +460,8 @@ function UsersPanel() {
               {isOpen && (
                 <>
                   <div className="muted" style={{ fontSize: 12, marginTop: 10, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
-                    <span>Created {u.createdAt ? u.createdAt.slice(0, 10) : "—"}</span>
-                    <span>Modified {(u.lastModified ?? "").slice(0, 10) || "—"}</span>
+                    <span>Created {u.createdAt ? u.createdAt.slice(0, 10) : "-"}</span>
+                    <span>Modified {(u.lastModified ?? "").slice(0, 10) || "-"}</span>
                     <span>MFA {d ? (d.mfaEnabled ? `on (${d.preferredMfa || "TOTP"})` : "off") : "…"}</span>
                     <span>Email {u.emailVerified ? "verified" : "unverified"}</span>
                     <span>Last login {d ? (d.lastLogin ? new Date(d.lastLogin).toLocaleString() : "never") : "…"}</span>
@@ -512,7 +512,7 @@ function AlarmsPanel() {
   const testPush = async () => {
     try {
       const ok = await adminTestPush();
-      toast.show(ok ? "Test push sent — check your notifications" : "No push subscriptions for your account (enable in Profile)", ok ? "ok" : "err");
+      toast.show(ok ? "Test push sent. Check your notifications" : "No push subscriptions for your account (enable in Profile)", ok ? "ok" : "err");
     } catch (e) {
       toast.show((e as Error).message, "err");
     }
@@ -559,7 +559,7 @@ function AlarmsPanel() {
           ))
         )}
       </div>
-      <p className="muted" style={{ fontSize: 12, marginTop: 12 }}>Live from CloudWatch DescribeAlarms — Lambda errors, DynamoDB throttles, AppSync 5xx, and the monthly budget.</p>
+      <p className="muted" style={{ fontSize: 12, marginTop: 12 }}>Live from CloudWatch DescribeAlarms: Lambda errors, DynamoDB throttles, AppSync 5xx, and the monthly budget.</p>
     </>
   );
 }
@@ -742,7 +742,7 @@ function PagesPanel() {
         </div>
       )}
       <p className="muted" style={{ fontSize: 12, margin: "8px 2px 0" }}>
-        Anonymous aggregate counts by route pattern (ids stripped) — no per-user browsing path is stored.
+        Anonymous aggregate counts by route pattern (ids stripped), no per-user browsing path is stored.
       </p>
     </>
   );
@@ -751,12 +751,12 @@ function PagesPanel() {
 const ARCH: { layer: string; color: string; nodes: string[] }[] = [
   { layer: "Client", color: "var(--accent-1)", nodes: ["React + Vite PWA", "Service worker (offline + web push)", "Framer Motion UI"] },
   { layer: "Edge / Delivery", color: "var(--accent-1)", nodes: ["CloudFront CDN", "WAF", "S3 site bucket", "Route 53 + ACM cert"] },
-  { layer: "API", color: "var(--primary)", nodes: ["AppSync GraphQL", "API key — public + guest tastings", "Cognito userPool — account + admin"] },
+  { layer: "API", color: "var(--primary)", nodes: ["AppSync GraphQL", "API key: public + guest tastings", "Cognito userPool: account + admin"] },
   { layer: "Auth", color: "var(--accent-2)", nodes: ["Cognito user pool", "Google IdP + Hosted UI", "admins group"] },
   { layer: "Compute · Lambda", color: "var(--ink-soft)", nodes: ["api", "adminApi", "costApi", "chat", "enrich", "recognize", "quizGenerate", "moderate", "reminderSweep", "invite", "authEvents", "prewarm"] },
-  { layer: "Orchestration", color: "var(--primary)", nodes: ["Step Functions — scan pipeline", "EventBridge — reminder cron"] },
+  { layer: "Orchestration", color: "var(--primary)", nodes: ["Step Functions: scan pipeline", "EventBridge: reminder cron"] },
   { layer: "Data", color: "var(--accent-1)", nodes: ["DynamoDB single-table (+ GSI1)", "S3 uploads bucket"] },
-  { layer: "AI", color: "var(--ink)", nodes: ["Anthropic — Haiku → Sonnet → Opus", "workspace-scoped key + cost attribution"] },
+  { layer: "AI", color: "var(--ink)", nodes: ["Anthropic: Haiku → Sonnet → Opus", "workspace-scoped key + cost attribution"] },
   { layer: "Integrations & Ops", color: "var(--ink-soft)", nodes: ["Resend (email)", "Twilio (SMS)", "Web Push (VAPID)", "Secrets Manager", "CloudWatch alarms + Budgets"] },
 ];
 
@@ -859,7 +859,7 @@ function BottlesPanel() {
           </div>
         ))}
       </div>
-      {all.length > 60 && !needle && <p className="muted" style={{ fontSize: 12, marginTop: 10 }}>Showing 60 (unverified first) — search to find more.</p>}
+      {all.length > 60 && !needle && <p className="muted" style={{ fontSize: 12, marginTop: 10 }}>Showing 60 (unverified first): search to find more.</p>}
     </>
   );
 }
@@ -901,7 +901,7 @@ function ModerationPanel() {
   return (
     <>
       <div className="section-head"><span className="kicker">Human in the loop</span><h2>Review Queue ({items.length})</h2></div>
-      {items.length === 0 && <div className="muted" style={{ padding: "16px 2px" }}>Nothing waiting — all clear. 🌿</div>}
+      {items.length === 0 && <div className="muted" style={{ padding: "16px 2px" }}>Nothing waiting: all clear. 🌿</div>}
       <div className="list">
         {items.map((r) => {
           const a = ai[key(r)];
@@ -910,12 +910,12 @@ function ModerationPanel() {
             <div className="card" key={key(r)}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span style={{ fontWeight: 600 }}>{r.displayName}</span>
-                <span className="bar-score">{r.score ?? "—"}/10</span>
+                <span className="bar-score">{r.score ?? "-"}/10</span>
               </div>
               <p className="lead" style={{ margin: "6px 0 0", fontSize: 14.5 }}>{r.body}</p>
               {a && (
                 <div className="badge" style={{ marginTop: 10, background: flagged ? "var(--error-bg)" : "var(--success-bg)", color: flagged ? "var(--error)" : "var(--agave-deep)" }}>
-                  AI: {flagged ? "⚠ flag" : "✓ ok"} — {a.reason}
+                  AI: {flagged ? "⚠ flag" : "✓ ok"}: {a.reason}
                 </div>
               )}
               <div style={{ display: "flex", gap: 8, marginTop: 12 }}>

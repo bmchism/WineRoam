@@ -13,7 +13,7 @@ export default function Contact() {
         </div>
 
         <p className="lead">
-          Questions, feedback, a bottle we’re missing, or a privacy request — we’d
+          Questions, feedback, a bottle we’re missing, or a privacy request. We’d
           love to hear from you.
         </p>
 

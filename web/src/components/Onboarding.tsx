@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const KEY = "wine.onboarded.v1";
 
 const STEPS = [
-  { emoji: "🍇", title: "Explore world wines", body: "Browse wines by type, region, and producer. We highlight organic, biodynamic, and natural wines — look for the green badge." },
+  { emoji: "🍇", title: "Explore world wines", body: "Browse wines by type, region, and producer. We highlight organic, biodynamic, and natural wines: look for the green badge." },
   { emoji: "🥂", title: "Build & host a tasting", body: "Assemble a flight, run a guided tasting solo, or host friends live with a QR code, shared ratings, and a quiz. Keep notes as you go." },
 ];
 

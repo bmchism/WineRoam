@@ -32,7 +32,7 @@ export default function Home() {
           <div className="home-hero-text">
             <span className="kicker">{user ? "Welcome back" : "Welcome"}</span>
             <h1>{name ? `Cheers, ${name}` : "What are we tasting?"}</h1>
-            <p>Learn it, explore it, host it — start anywhere.</p>
+            <p>Learn it, explore it, host it. Start anywhere.</p>
           </div>
         </motion.div>
 

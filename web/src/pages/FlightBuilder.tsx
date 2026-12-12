@@ -86,7 +86,7 @@ export default function FlightBuilder() {
             );
           })}
           {ready && catalog.length > 80 && (
-            <div className="muted" style={{ padding: "8px 2px", fontSize: 13 }}>Showing 80 — search to narrow.</div>
+            <div className="muted" style={{ padding: "8px 2px", fontSize: 13 }}>Showing 80: search to narrow.</div>
           )}
         </div>
       </main>

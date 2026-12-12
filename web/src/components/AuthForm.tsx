@@ -54,7 +54,7 @@ export default function AuthForm({ onDone }: { onDone?: () => void }) {
       case "reset":
         if (!code.trim()) return setErr("Enter the 6-digit code from your email in the first box.");
         if (!passwordOk(password)) return setErr(`Choose a stronger password. ${PASSWORD_RULES}`);
-        return go(() => doConfirmReset(email, code.trim(), password), () => { setMsg("Password reset — sign in with your new password."); setMode("signin"); setPassword(""); setCode(""); });
+        return go(() => doConfirmReset(email, code.trim(), password), () => { setMsg("Password reset: sign in with your new password."); setMode("signin"); setPassword(""); setCode(""); });
       case "mfa":
         return go(() => doConfirmTotp(code), async () => { await refresh(); onDone?.(); });
       default:

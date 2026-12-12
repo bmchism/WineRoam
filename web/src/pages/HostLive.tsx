@@ -111,7 +111,7 @@ export default function HostLive() {
         <div className="page-title">
           <span className="kicker">Live · code {session.joinCode}</span>
           <h1>Scan to Join</h1>
-          <p>Guests scan or open the link — no account needed.</p>
+          <p>Guests scan or open the link, no account needed.</p>
         </div>
 
         <div className="card" style={{ textAlign: "center" }}>
@@ -171,7 +171,7 @@ export default function HostLive() {
           <>
             <div className="section-head">
               <span className="kicker">Pour {session.currentStep + 1} of {bottles.length}</span>
-              <h2>{bottle ? bottle.name : "—"}</h2>
+              <h2>{bottle ? bottle.name : "-"}</h2>
             </div>
             {bottle && (
               <div className="card">
@@ -179,7 +179,7 @@ export default function HostLive() {
                 <div className="bar-row" style={{ marginTop: 12 }}>
                   <span className="bar-name">Table</span>
                   <span className="bar-track"><span className="bar-fill" style={{ width: `${avg * 10}%`, background: bottle.accent }} /></span>
-                  <span className="bar-score">{avg || "—"}</span>
+                  <span className="bar-score">{avg || "-"}</span>
                 </div>
                 <div className="muted" style={{ fontSize: 12.5, marginTop: 6 }}>{cur.length} rating{cur.length === 1 ? "" : "s"} in</div>
               </div>

@@ -51,7 +51,7 @@ function requireAdminCaller(event: { identity?: { groups?: string[]; claims?: Re
 export const handler = async (event: AppSyncEvent): Promise<string> => {
   requireAdminCaller(event);
   const message = (event.arguments.message ?? "").slice(0, 2000).trim();
-  if (!message) return "Ask me anything about wine — how it's made, a brand, an expression, a cocktail…";
+  if (!message) return "Ask me anything about wine, how it's made, a brand, an expression, a cocktail…";
 
   let history: ChatTurn[] = [];
   try {
@@ -76,7 +76,7 @@ export const handler = async (event: AppSyncEvent): Promise<string> => {
   const messages: ChatTurn[] = [...history, { role: "user", content: message }];
   try {
     const reply = await chat(SYSTEM, messages, "haiku", 600);
-    const out = reply || "Sorry — I didn't catch that. Try asking another way.";
+    const out = reply || "Sorry: I didn't catch that. Try asking another way.";
     if (cacheable && reply) {
       await putItem({ ...cacheKey(message), reply: out, type: "ChatCache", createdAt: new Date().toISOString() });
     }

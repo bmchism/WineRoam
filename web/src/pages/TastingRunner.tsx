@@ -148,7 +148,7 @@ function TastingRunnerInner({ flight }: { flight: Flight }) {
                   <div key={label} className="bar-row">
                     <span className="bar-name me">{label}</span>
                     <span className="bar-track"><span className="bar-fill" style={{ width: `${(val / max) * 100}%`, background: bottle.accent }} /></span>
-                    <span className="bar-score">{val || "—"}{max === 10 ? "/10" : ""}</span>
+                    <span className="bar-score">{val || "-"}{max === 10 ? "/10" : ""}</span>
                   </div>
                 ))}
                 {r.note && <div className="muted" style={{ fontSize: 13.5 }}>“{r.note}”</div>}

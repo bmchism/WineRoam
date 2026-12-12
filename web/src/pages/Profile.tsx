@@ -207,7 +207,7 @@ export default function Profile() {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div className="pnm">{h.title}</div>
                       <div className="psub">
-                        {h.bottleCount} pour{h.bottleCount === 1 ? "" : "s"} · avg {h.avgScore || "—"}/10
+                        {h.bottleCount} pour{h.bottleCount === 1 ? "" : "s"} · avg {h.avgScore || "-"}/10
                         {h.quizTotal ? ` · quiz ${h.quizCorrect}/${h.quizTotal}` : ""}
                         {" · "}{new Date(h.createdAt).toLocaleDateString()}
                       </div>
@@ -332,7 +332,7 @@ function GuestHistory() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="pnm">{h.title}</div>
                 <div className="psub">
-                  {h.bottleCount} pour{h.bottleCount === 1 ? "" : "s"} · avg {h.avgScore || "—"}/10
+                  {h.bottleCount} pour{h.bottleCount === 1 ? "" : "s"} · avg {h.avgScore || "-"}/10
                   {h.quizTotal ? ` · quiz ${h.quizCorrect}/${h.quizTotal}` : ""}
                   {" · "}{new Date(h.createdAt).toLocaleDateString()}
                 </div>
@@ -380,7 +380,7 @@ function MfaPanel() {
       setCode("");
       setMsg("Two-factor is on. You'll enter a code at each sign-in.");
     } catch (e) {
-      setMsg((e as Error).message || "That code didn't verify — try the current one.");
+      setMsg((e as Error).message || "That code didn't verify. Try the current one.");
     } finally {
       setBusy(false);
     }

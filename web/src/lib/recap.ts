@@ -30,7 +30,7 @@ export function buildRecapHtml(flight: Flight, bottles: Bottle[], meta: RecapMet
     .join("");
 
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeHtml(flight.title)} — Tasting Recap</title>
+<title>${escapeHtml(flight.title)}: Tasting Recap</title>
 <style>
   body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#2a2118;max-width:680px;margin:0 auto;padding:28px;background:#fbf7f0}
   h1{font-family:Georgia,serif;font-size:28px;margin:0}
@@ -56,7 +56,7 @@ export function recapText(flight: Flight, bottles: Bottle[]): string {
   const ratings = loadRatings(flight.id);
   const lines = bottles.map((b, i) => {
     const r = ratings[b.id];
-    return `${i + 1}. ${b.name} — ${r ? `${r.overall}/10` : "—"}${r?.note ? ` (${r.note})` : ""}`;
+    return `${i + 1}. ${b.name}: ${r ? `${r.overall}/10` : "-"}${r?.note ? ` (${r.note})` : ""}`;
   });
   return `${flight.title} tasting:\n${lines.join("\n")}`;
 }

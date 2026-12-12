@@ -5,8 +5,8 @@ import { articles } from "../data/learn";
 import { wineTypeGuides } from "../data/learn";
 
 const VIDEOS = [
-  { id: "omJlPgyvrdQ", title: "How wine is made — Jamie Goode" },
-  { id: "MrVNBcyLuA8", title: "How to taste wine — Jancis Robinson" },
+  { id: "omJlPgyvrdQ", title: "How wine is made: Jamie Goode" },
+  { id: "MrVNBcyLuA8", title: "How to taste wine: Jancis Robinson" },
 ];
 
 export default function Learn() {
@@ -18,7 +18,7 @@ export default function Learn() {
           <span className="kicker">Wine 101</span>
           <h1>Learn the Vine</h1>
           <p>
-            What wine is, how it's made, and what sets each style apart —
+            What wine is, how it's made, and what sets each style apart, 
             the foundation for a great tasting.
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function Learn() {
           <div className="journey-scene" style={{ display: "grid", placeItems: "center", fontSize: 44 }}>🍷</div>
           <div className="journey-body">
             <div className="journey-title">The WSET Tasting Method</div>
-            <p>Look, smell, taste, conclude — a structured approach to any glass of wine.</p>
+            <p>Look, smell, taste, conclude: a structured approach to any glass of wine.</p>
             <span className="journey-go">Learn to taste →</span>
           </div>
         </Link>
@@ -98,7 +98,7 @@ export default function Learn() {
           <div className="journey-scene" style={{ display: "grid", placeItems: "center", fontSize: 44 }}>🍇</div>
           <div className="journey-body">
             <div className="journey-title">The 8-stage journey</div>
-            <p>Vineyard to bottle — tap through an interactive, illustrated walkthrough of how wine is made.</p>
+            <p>Vineyard to bottle: tap through an interactive, illustrated walkthrough of how wine is made.</p>
             <span className="journey-go">Start the journey →</span>
           </div>
         </Link>

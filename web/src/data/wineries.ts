@@ -32,7 +32,7 @@ export const wineries: Record<string, Winery> = {
     country: "Australia",
     winemaker: "Peter Gago",
     grapes: ["Shiraz", "Cabernet Sauvignon"],
-    notes: "Home of Grange — Australia's most iconic wine. Multi-regional blending is their hallmark; the winemaker selects the best parcels across South Australia.",
+    notes: "Home of Grange: Australia's most iconic wine. Multi-regional blending is their hallmark; the winemaker selects the best parcels across South Australia.",
     website: "https://www.penfolds.com",
   },
   "chateau-margaux": {
@@ -43,7 +43,7 @@ export const wineries: Record<string, Winery> = {
     country: "France",
     winemaker: "Philippe Bascaules",
     grapes: ["Cabernet Sauvignon", "Merlot", "Petit Verdot", "Cabernet Franc"],
-    notes: "First Growth (Premier Grand Cru Classé). Known for elegance and perfume — the most feminine of the First Growths.",
+    notes: "First Growth (Premier Grand Cru Classé). Known for elegance and perfume, the most feminine of the First Growths.",
     website: "https://www.chateau-margaux.com",
   },
   "antinori": {
@@ -85,7 +85,7 @@ export const wineries: Record<string, Winery> = {
     country: "USA",
     winemaker: "Eric Baugher",
     grapes: ["Cabernet Sauvignon", "Zinfandel", "Chardonnay"],
-    notes: "Monte Bello is a benchmark California Cabernet. Pre-industrial winemaking philosophy — native yeast, minimal sulfur, no fining or filtering.",
+    notes: "Monte Bello is a benchmark California Cabernet. Pre-industrial winemaking philosophy, native yeast, minimal sulfur, no fining or filtering.",
     website: "https://www.ridgewine.com",
   },
   "sassicaia": {
@@ -128,7 +128,7 @@ export const wineries: Record<string, Winery> = {
     country: "France",
     winemaker: "Julie Cavil",
     grapes: ["Chardonnay", "Pinot Noir", "Pinot Meunier"],
-    notes: "Multi-vintage Grande Cuvée is their signature — a blend of 120+ wines from 10+ vintages. Every wine ferments in small oak casks.",
+    notes: "Multi-vintage Grande Cuvée is their signature, a blend of 120+ wines from 10+ vintages. Every wine ferments in small oak casks.",
     website: "https://www.krug.com",
   },
   "sine-qua-non": {
@@ -179,7 +179,7 @@ export const wineries: Record<string, Winery> = {
     appellation: "Alsace",
     country: "France",
     grapes: ["Riesling", "Gewürztraminer", "Pinot Gris"],
-    notes: "13th-generation family producer. Clos Sainte Hune is arguably the world's finest dry Riesling — steely, mineral, built to age decades.",
+    notes: "13th-generation family producer. Clos Sainte Hune is arguably the world's finest dry Riesling: steely, mineral, built to age decades.",
     website: "https://www.trimbach.fr",
   },
   "screaming-eagle": {
@@ -208,6 +208,6 @@ export const wineries: Record<string, Winery> = {
     appellation: "Barolo",
     country: "Italy",
     grapes: ["Nebbiolo"],
-    notes: "Monfortino is Italy's most revered Barolo — only made in exceptional years with extended aging (7+ years in large Slavonian oak).",
+    notes: "Monfortino is Italy's most revered Barolo: only made in exceptional years with extended aging (7+ years in large Slavonian oak).",
   },
 };
