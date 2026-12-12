@@ -38,6 +38,9 @@ export interface Bottle {
   appellation?: string;
   country?: string;
   grapes?: string[];
+  body?: string;
+  acidity?: string;
+  pairings?: string[];
   aging?: string;
   vinification?: string;
   soil?: string;

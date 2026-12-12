@@ -12,6 +12,7 @@ const client = () => generateClient();
 const BOTTLE_FIELDS = `
   id brand name expression abv grapeRegion
   aging aromas flavors tastingNotes story accent verified additiveFree imageKeys
+  grapes body acidity pairings
 `;
 
 async function run<T>(query: string, variables: Record<string, unknown> = {}, authMode: "apiKey" | "userPool" = "apiKey"): Promise<T> {

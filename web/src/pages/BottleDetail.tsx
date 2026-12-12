@@ -228,18 +228,23 @@ export default function BottleDetail() {
           <div className="stat-row">
             {bottle.abv ? (
               <div className="stat">
+                {/* LWIN imports take ABV from X-Wines, one figure across vintages */}
                 <div className="n">{bottle.abv}%</div>
-                <div className="l">{bottle.proof} proof</div>
+                <div className="l">{bottle.id.startsWith("lwin-") ? "Approx. ABV" : `${bottle.proof} proof`}</div>
               </div>
             ) : null}
-            <div className="stat">
-              <div className="n">{bottle.distillation ?? "-"}</div>
-              <div className="l">Distilled</div>
-            </div>
-            <div className="stat">
-              <div className="n">{bottle.crushing?.split(",")[0] ?? "-"}</div>
-              <div className="l">Crush</div>
-            </div>
+            {bottle.body && (
+              <div className="stat">
+                <div className="n">{bottle.body.replace("-bodied", "")}</div>
+                <div className="l">Body</div>
+              </div>
+            )}
+            {bottle.acidity && (
+              <div className="stat">
+                <div className="n">{bottle.acidity}</div>
+                <div className="l">Acidity</div>
+              </div>
+            )}
           </div>
         </motion.div>
 
@@ -259,44 +264,56 @@ export default function BottleDetail() {
           </div>
         )}
 
-        <div className="section-head">
-          <span className="kicker">On the nose</span>
-          <h2>Aromas</h2>
-        </div>
-        <div className="tags">
-          {bottle.aromas.map((a) => (
-            <span className="tag" key={a}>
-              {a}
-            </span>
-          ))}
-        </div>
+        {bottle.aromas.length > 0 && (
+          <>
+            <div className="section-head">
+              <span className="kicker">On the nose</span>
+              <h2>Aromas</h2>
+            </div>
+            <div className="tags">
+              {bottle.aromas.map((a) => (
+                <span className="tag" key={a}>
+                  {a}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+
+        {bottle.flavors.length > 0 && (
+          <>
+            <div className="section-head">
+              <span className="kicker">On the palate</span>
+              <h2>Flavors</h2>
+            </div>
+            <div className="tags">
+              {bottle.flavors.map((f) => (
+                <span className="tag solid" key={f}>
+                  {f}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
 
         <div className="section-head">
-          <span className="kicker">On the palate</span>
-          <h2>Flavors</h2>
-        </div>
-        <div className="tags">
-          {bottle.flavors.map((f) => (
-            <span className="tag solid" key={f}>
-              {f}
-            </span>
-          ))}
-        </div>
-
-        <div className="section-head">
-          <span className="kicker">How it's made</span>
-          <h2>Production</h2>
+          <span className="kicker">In the bottle</span>
+          <h2>Details</h2>
         </div>
         <div className="spec-grid">
           <Spec k="Region" v={bottle.region} />
-          <Spec k="Water" v={bottle.waterSource} />
-          <Spec k="Cooking" v={bottle.cooking} />
-          <Spec k="Crushing" v={bottle.crushing} />
-          <Spec k="Still" v={bottle.stillType} />
-          <Spec k="Distillation" v={bottle.distillation} />
-          <Spec k="Fermentation" v={bottle.fermentation} full />
-          <Spec k="Aging" v={bottle.aging} full />
+          {bottle.grapes?.length ? <Spec k="Grapes" v={bottle.grapes.join(", ")} full /> : null}
+          {bottle.pairings?.length ? <Spec k="Pairs with" v={bottle.pairings.join(", ")} full /> : null}
+          {bottle.fermentation && <Spec k="Fermentation" v={bottle.fermentation} full />}
+          {bottle.aging && <Spec k="Aging" v={bottle.aging} full />}
         </div>
+        {bottle.id.startsWith("lwin-") && (
+          <p className="muted" style={{ fontSize: 12, marginTop: 8 }}>
+            Listing from <a href="https://www.liv-ex.com/lwin/">Liv-ex LWIN</a> (CC BY 4.0, adapted). ABV, body,
+            acidity and pairings, where shown, come from <a href="https://github.com/rogerioxavier/X-Wines">X-Wines</a> (CC0;
+            de Azambuja, Morais and Filipe, 2023). They may vary by vintage.
+          </p>
+        )}
 
         {bottle.story && (
           <>
