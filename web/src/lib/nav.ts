@@ -25,7 +25,7 @@ export function appBack(nav: NavigateFunction, pathname: string) {
 }
 
 const LABELS: Record<string, string> = {
-  "/home": "Home",
+  "/home": "Overview",
   "/catalog": "Wines",
   "/learn": "Learn",
   "/learn/process": "Process",
@@ -44,7 +44,7 @@ export function labelFor(path: string): string {
   if (path.startsWith("/flight/")) return "Flight";
   if (path.startsWith("/taste/")) return "Tasting";
   if (path.startsWith("/host/")) return "Host";
-  return "Home";
+  return "Overview";
 }
 
 export interface Crumb { to: string; label: string; last: boolean }

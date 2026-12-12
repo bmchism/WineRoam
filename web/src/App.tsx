@@ -9,6 +9,7 @@ import { track, pageKey } from "./lib/analytics";
 import RequireAuth from "./components/RequireAuth";
 import BottomNav from "./components/BottomNav";
 import TopNav from "./components/TopNav";
+import HomeBar from "./design/ui/HomeBar";
 import UpdatePrompt from "./components/UpdatePrompt";
 import Onboarding from "./components/Onboarding";
 import SyncBanner from "./components/SyncBanner";
@@ -73,6 +74,7 @@ export default function App() {
   return (
     <div className={pathname === "/" ? "app wide" : "app"}>
       <a href="#main" className="skip-link">Skip to content</a>
+      <HomeBar />
       {showTop && <TopNav />}
       <SyncBanner />
       <div id="main" tabIndex={-1}>

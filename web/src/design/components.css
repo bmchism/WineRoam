@@ -208,8 +208,12 @@ body { background-image: none; }
 .rl-hero h1 { font-size: var(--t-display); line-height: 1.04; margin: var(--s-5) 0 var(--s-3); color: var(--on-photo); max-width: 14ch; }
 .rl-hero h1 em { display: block; font-style: normal; color: var(--accent-2); }
 .rl-sub { max-width: 42ch; margin: 0 0 var(--s-5); font-size: 1.05rem; }
-.rl-join { max-width: 520px; }
-.rl-hero .joinbox { border: 0; border-radius: var(--r-lg); padding: var(--s-2); box-shadow: var(--sh-lg); background: var(--surface); }
+/* Joining is the side door: small, off to the right, so the page reads as a place to learn first. */
+.rl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.rl-join { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; font-size: var(--t-small); font-weight: 600; }
+.rl-join .joinbox input { flex: none; width: 7rem; min-height: 44px; padding: 0 var(--s-2); font-size: 1rem; }
+.rl-join .joinbox input::placeholder { font-size: var(--t-small); }
+.rl-join .joinbox .btn { min-height: 44px; padding-inline: var(--s-3); font-size: var(--t-small); }
 .rl-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); }
 .rl-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-photo); text-decoration: underline; text-underline-offset: 4px; }
 .rl-tiles { display: flex; gap: var(--s-3); overflow-x: auto; margin-top: var(--s-5); padding: var(--s-1); scroll-snap-type: x proximity; }
@@ -250,3 +254,15 @@ body { background-image: none; }
 .trip-cta h2 { font-size: var(--t-h3); }
 .trip-cta .btn { flex-direction: column; gap: 0; min-height: 56px; text-decoration: none; }
 .trip-cta .btn small { display: block; font-size: var(--t-tiny); font-weight: 400; }
+
+/* ===== Home bar: back to the spirit picker, on every page ===== */
+.homebar { border-bottom: 1px solid var(--line); background: var(--surface); padding-top: env(safe-area-inset-top); }
+.homebar-in { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 0 var(--s-4); }
+.homebar-link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.homebar-link:hover { text-decoration: underline; }
+.homebar-here { font-size: var(--t-tiny); font-weight: 700; color: var(--muted); }
+/* The bar already covers the notch, so the header under it needs no extra inset. */
+.homebar ~ #main .appbar, .homebar ~ #main .rl-bar { padding-top: var(--s-3); }
+/* Tighter links so five tabs and the wordmark fit the app column. */
+.topnav-inner { gap: var(--s-2); }
+.topnav-link { padding-inline: var(--s-2); gap: var(--s-1); }

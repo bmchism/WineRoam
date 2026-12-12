@@ -35,10 +35,12 @@ export default function Landing() {
       <main id="main-content">
         <section className="rl-hero">
           <div className="rl-in">
-            <span className="rl-pill">Free. No account.</span>
+            <div className="rl-top">
+              <span className="rl-pill">Free. No account.</span>
+              <div className="rl-join"><span aria-hidden>Have a code?</span><JoinBox /></div>
+            </div>
             <h1>{[lead, ...rest].join(" ")} <em>{last}</em></h1>
             <p className="rl-sub">{SPIRIT.sub}</p>
-            <div className="rl-join"><JoinBox /></div>
             <div className="rl-links">
               <Link to="/tastings">Start a tasting</Link>
               <Link to="/catalog">Browse the bottles</Link>

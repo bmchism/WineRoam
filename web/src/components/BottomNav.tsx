@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { HomeIcon, BookIcon, GlassIcon, UsersIcon, UserIcon } from "../icons";
 
 const items = [
-  { to: "/home", label: "Home", Icon: HomeIcon },
+  { to: "/home", label: "Overview", Icon: HomeIcon },
   { to: "/learn", label: "Learn", Icon: BookIcon },
   { to: "/catalog", label: "Wines", Icon: GlassIcon },
   { to: "/tastings", label: "Tastings", Icon: UsersIcon },

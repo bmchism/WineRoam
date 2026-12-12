@@ -2,12 +2,11 @@ import { NavLink } from "react-router-dom";
 import { HomeIcon, BookIcon, GlassIcon, UsersIcon, UserIcon } from "../icons";
 import { useAuth } from "../lib/auth";
 import Wordmark from "../design/ui/Wordmark";
-import { SpiritsNav } from "./SpiritsNav";
 
 // Desktop-only top navigation. The bottom tab bar is a mobile pattern; on wider
 // screens this persistent header gives always-visible navigation on every page.
 const items = [
-  { to: "/home", label: "Home", Icon: HomeIcon },
+  { to: "/home", label: "Overview", Icon: HomeIcon },
   { to: "/learn", label: "Learn", Icon: BookIcon },
   { to: "/catalog", label: "Wines", Icon: GlassIcon },
   { to: "/tastings", label: "Tastings", Icon: UsersIcon },
@@ -19,7 +18,6 @@ export default function TopNav() {
   return (
     <nav className="topnav">
       <div className="topnav-inner">
-        <SpiritsNav currentApp="wine" />
         <Wordmark to="/home" className="topnav-brand" />
         <div className="topnav-links">
           {items.map(({ to, label, Icon }) => (
