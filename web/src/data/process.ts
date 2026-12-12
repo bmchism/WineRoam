@@ -25,7 +25,7 @@ export interface ProcessStage {
 
 export const PHOTOS = {
   vineyard: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=80&auto=format",
-  harvest: "https://images.unsplash.com/photo-1596142813892-193da6b3d34c?w=800&q=80&auto=format",
+  harvest: "/photos/tile1.webp",
   barrels: "https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=800&q=80&auto=format",
 };
 
@@ -39,7 +39,6 @@ export const stages: ProcessStage[] = [
     facts: ["Terroir = soil + climate + aspect", "Vine age matters (old vines = concentrated)", "Pruning controls yield and quality"],
     accent: "#5c7a5a",
     photo: PHOTOS.vineyard,
-    credit: "Photo: Wikimedia Commons (CC)",
   },
   {
     id: "harvest",

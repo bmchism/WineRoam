@@ -2,12 +2,11 @@ import { Link } from "react-router-dom";
 import AppBar from "../components/AppBar";
 import VideoEmbed from "../components/VideoEmbed";
 import { articles } from "../data/learn";
-import { PHOTOS } from "../data/process";
 import { wineTypeGuides } from "../data/learn";
 
 const VIDEOS = [
-  { id: "RMQQo2OEl10", title: "Wine Folly: Wine 101 — A Beginner's Guide" },
-  { id: "9BUNN_kYprQ", title: "WSET 3 Minute Wine School — How to Taste Wine" },
+  { id: "omJlPgyvrdQ", title: "How wine is made — Jamie Goode" },
+  { id: "MrVNBcyLuA8", title: "How to taste wine — Jancis Robinson" },
 ];
 
 export default function Learn() {
@@ -26,13 +25,13 @@ export default function Learn() {
 
         <figure className="learn-hero">
           <img
-            src={PHOTOS.vineyard}
+            src="/photos/hero.webp"
             alt="Vineyard terraces in autumn"
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={(e) => { (e.currentTarget.closest("figure") as HTMLElement).style.display = "none"; }}
           />
-          <figcaption>Lavaux vineyard terraces · Wikimedia Commons (CC)</figcaption>
+          <figcaption>Vineyard rows in the evening light</figcaption>
         </figure>
 
         <div className="section-head">

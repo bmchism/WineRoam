@@ -7,7 +7,7 @@ export const SPIRIT = {
 };
 
 export const SPIRIT_SITES = [
-  { id: "tequila", name: "Wine", href: "https://tequila.roamthrough.com" },
+  { id: "tequila", name: "Tequila", href: "https://tequila.roamthrough.com" },
   { id: "wine", name: "Wine", href: "https://wine.roamthrough.com" },
   { id: "bourbon", name: "Bourbon", href: "https://bourbon.roamthrough.com" },
   { id: "gin", name: "Gin", href: "https://gin.roamthrough.com" },

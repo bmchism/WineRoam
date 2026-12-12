@@ -222,7 +222,7 @@ export async function mfaEnabled(): Promise<boolean> {
 export async function startTotpSetup(): Promise<{ uri: string; secret: string }> {
   const out = await setUpTOTP();
   const secret = out.sharedSecret;
-  const uri = out.getSetupUri("Tequila Roam").toString();
+  const uri = out.getSetupUri("Wine Roam").toString();
   return { uri, secret };
 }
 export async function confirmTotpSetup(code: string) {

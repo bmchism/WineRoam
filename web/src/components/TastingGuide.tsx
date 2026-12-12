@@ -7,15 +7,15 @@ import { articleBySlug, wineTypeGuides } from "../data/learn";
 // Rich, interactive version of the "How to Taste Wine" article. Text comes
 // from learn.ts (single source); this adds visuals + interactivity on top.
 
-const STEP_ICONS = ["🥃", "🍸", "👁️", "👃", "👅"]; // pour, glass, look, smell, taste
+const STEP_ICONS = ["🍾", "🍷", "👁️", "👃", "👅"]; // pour, glass, look, smell, taste
 const STEP_TINTS = ["var(--accent-1)", "var(--accent-2)", "var(--ink-soft)", "var(--primary)", "var(--primary)"];
 
 import { FLAVOR_GROUPS as FLAVORS } from "./FlavorWheel";
 
 const GLASSES = [
-  { emoji: "🥃", name: "Copita / Glencairn", verdict: "best", note: "Narrow rim funnels aroma straight to your nose." },
-  { emoji: "🍷", name: "Tulip wine glass", verdict: "ok", note: "Works in a pinch — concentrates aroma reasonably well." },
-  { emoji: "🧪", name: "Caballito (shot)", verdict: "avoid", note: "Built for shots, not tasting. Skip it." },
+  { emoji: "🍷", name: "Tulip wine glass", verdict: "best", note: "A narrowing rim gathers aromas for your nose." },
+  { emoji: "🫗", name: "Large bowl glass", verdict: "ok", note: "Good for big reds that want room to breathe." },
+  { emoji: "🥤", name: "Straight tumbler", verdict: "avoid", note: "Wide open and stemless, so aromas drift and hands warm the wine." },
 ];
 const V_COLOR: Record<string, string> = { best: "var(--agave-deep)", ok: "var(--amber)", avoid: "var(--error)" };
 const V_BG: Record<string, string> = { best: "var(--success-bg)", ok: "var(--warning-bg)", avoid: "var(--error-bg)" };
@@ -24,7 +24,7 @@ const V_LABEL: Record<string, string> = { best: "Best", ok: "OK", avoid: "Avoid"
 function Photo({ file, alt }: { file: string; alt: string }) {
   return (
     <img
-      src={`https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=900`}
+      src={file}
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"
@@ -51,7 +51,7 @@ export default function TastingGuide() {
         {/* Hero */}
         <div className="tg-hero">
           <div className="tg-photo">
-            <Photo file="Vignoble_de_Lavaux_en_automne.jpg" alt="Vineyard landscape" />
+            <Photo file="/photos/tile3.webp" alt="Vineyard rows below forested hills" />
           </div>
           <div className="tg-hero-text">
             <span className="kicker">Do a tasting</span>
@@ -99,7 +99,7 @@ export default function TastingGuide() {
             </div>
           ))}
         </div>
-        <p className="muted tg-note">Tip: additive‑free añejos are often paler than mass brands that add caramel colour — don't judge richness by colour alone.</p>
+        <p className="muted tg-note">Tip: a purple rim suggests a young red and a brick edge an older one; whites deepen toward gold with age and oak.</p>
 
         {/* Glassware comparison */}
         <div className="section-head"><span className="kicker">Gear</span><h2>The Right Glass</h2></div>
