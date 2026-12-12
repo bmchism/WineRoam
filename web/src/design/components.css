@@ -266,3 +266,6 @@ body { background-image: none; }
 /* Tighter links so five tabs and the wordmark fit the app column. */
 .topnav-inner { gap: var(--s-2); }
 .topnav-link { padding-inline: var(--s-2); gap: var(--s-1); }
+/* Signed-in admins get a sixth item: drop the tab icons so "Sign Out" stays on one line. */
+.topnav-signout { white-space: nowrap; }
+.topnav-inner:has(.topnav-signout) .topnav-link .ico { display: none; }
