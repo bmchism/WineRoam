@@ -1,54 +1,58 @@
-// Stylized wine-bottle illustration shown when a bottle has no photo.
-// Original + trademark-safe (a generic bottle silhouette + brand initials),
-// tinted by the expression accent so the catalog feels finished and vibrant.
-function shade(hex: string, amt = -30) {
-  const n = parseInt(hex.slice(1), 16);
-  const c = (x: number) => Math.max(0, Math.min(255, x));
-  return `rgb(${c((n >> 16) + amt)},${c(((n >> 8) & 0xff) + amt)},${c((n & 0xff) + amt)})`;
-}
+// Original bottle illustration shown when a wine has no photo: a generic,
+// trademark-safe silhouette with the producer's initials, coloured by wine type.
+const PALETTE: Record<string, { glass: string; foil: string; liquid: string }> = {
+  Red: { glass: "#2f1420", foil: "#c8102e", liquid: "#7a1233" },
+  White: { glass: "#b9c46a", foil: "#d9a400", liquid: "#f2d675" },
+  "Rosé": { glass: "#f08aa8", foil: "#c22a68", liquid: "#ff9fb8" },
+  Sparkling: { glass: "#1f5c45", foil: "#e9c46a", liquid: "#f4e3a1" },
+  Dessert: { glass: "#7a3a0c", foil: "#2b1606", liquid: "#e08a2c" },
+  Orange: { glass: "#d8741f", foil: "#7a3000", liquid: "#f59b3c" },
+};
 
 export default function BottleVisual({
   name,
   accent,
+  type,
   size = 56,
 }: {
   name: string;
   accent: string;
+  type?: string;
   size?: number;
 }) {
   const initials = name
-    .replace(/^(the|el|la|los|las)\s+/i, "")
+    .replace(/^(chateau|château|domaine|maison|the|el|la|los|las)\s+/i, "")
     .split(/\s+/)
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
-  const gid = `bv-${accent.replace("#", "")}`;
-  const dark = shade(accent);
+  const c = PALETTE[type ?? ""] ?? { glass: accent, foil: accent, liquid: accent };
+  const sparkling = type === "Sparkling";
+  // Sparkling and white get their own shoulders so shelves don't look identical.
+  const body = sparkling
+    ? "M28 9 h8 v7 c0 8 8 10 8 19 V55 a5 5 0 0 1 -5 5 H25 a5 5 0 0 1 -5 -5 V35 c0 -9 8 -11 8 -19 z"
+    : type === "White" || type === "Rosé"
+      ? "M29 8 h6 v11 c0 8 8 11 8 19 V55 a4 4 0 0 1 -4 4 H25 a4 4 0 0 1 -4 -4 V38 c0 -8 8 -11 8 -19 z"
+      : "M28 8 h8 v7 c0 4 6 5 6 11 V55 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 V26 c0 -6 6 -7 6 -11 z";
 
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden style={{ display: "block" }}>
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={accent} />
-          <stop offset="1" stopColor={dark} />
-        </linearGradient>
-      </defs>
-      {/* soft backdrop */}
-      <rect x="0" y="0" width="64" height="64" rx="12" fill={accent} opacity="0.12" />
-      {/* bottle */}
-      <path
-        d="M28 8 h8 v4.5 c0 3 5 4 5 9.5 V52 a4 4 0 0 1 -4 4 H27 a4 4 0 0 1 -4 -4 V22 c0 -5.5 5 -6.5 5 -9.5 z"
-        fill={`url(#${gid})`}
-      />
-      {/* cap */}
-      <rect x="27.5" y="5" width="9" height="4" rx="1" fill={dark} />
-      {/* highlight */}
-      <rect x="26" y="22" width="3" height="30" rx="1.5" fill="#fff" opacity="0.18" />
-      {/* label */}
-      <rect x="25" y="32" width="14" height="13" rx="2" fill="#fbf7f0" opacity="0.96" />
-      <text x="32" y="41.5" textAnchor="middle" fontSize="7.5" fontWeight="700" fill={dark} fontFamily="Fraunces, Georgia, serif">
+      <rect x="0" y="0" width="64" height="64" rx="12" fill={c.liquid} opacity="0.18" />
+      <ellipse cx="32" cy="60" rx="17" ry="2.6" fill="#000" opacity="0.18" />
+      <path d={body} fill={c.glass} />
+      <rect x={sparkling ? 27 : 28} y="4" width={sparkling ? 10 : 8} height={sparkling ? 12 : 7} rx="1.5" fill={c.foil} />
+      <rect x="24.5" y="27" width="2.6" height="27" rx="1.3" fill="#fff" opacity="0.28" />
+      <rect x="23" y="35" width="18" height="15" rx="2" fill="#fffaf0" />
+      <rect x="23" y="46.5" width="18" height="2" fill={c.foil} />
+      <text x="32" y="44" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#1d1016" fontFamily="Fraunces, Georgia, serif">
         {initials}
       </text>
+      {sparkling && (
+        <g fill={c.liquid}>
+          <circle cx="50" cy="20" r="2" /><circle cx="54" cy="12" r="1.4" /><circle cx="48" cy="9" r="1" />
+          <circle cx="13" cy="17" r="1.6" /><circle cx="10" cy="28" r="1" />
+        </g>
+      )}
     </svg>
   );
 }

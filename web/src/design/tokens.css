@@ -83,6 +83,17 @@
   --serif: var(--display);
 }
 
+/* wine types: one bold colour each, readable with white text */
+:root {
+  --wine-red: #9e1b45;
+  --wine-white: #96700a;
+  --wine-rose: #c22a68;
+  --wine-sparkling: #00727a;
+  --wine-dessert: #a8480a;
+  --wine-orange: #b85100;
+  --wine-all: #5b2a86;
+}
+
 /* dark mode (Profile toggle): Roam midnight */
 [data-theme="dark"] {
   --paper: #0a1628; --paper-2: #0f1e34; --surface: #162437; --field: #0f1e34;

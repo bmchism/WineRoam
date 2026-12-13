@@ -3,6 +3,8 @@ import { useParams, Navigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import AppBar from "../components/AppBar";
 import AfBadge from "../components/AfBadge";
+import { countryOf, flag, foodIcon, typeColor } from "../lib/wineStyle";
+import "../design/wine.css";
 import BottleVisual from "../components/BottleVisual";
 import NotesReviews from "../components/NotesReviews";
 import Disclaimer from "../components/Disclaimer";
@@ -18,6 +20,7 @@ import { similarBottles } from "../lib/recommend";
 import { useAuth } from "../lib/auth";
 import { useToast } from "../components/Toast";
 import type { Bottle } from "../types";
+import type { CSSProperties } from "react";
 
 const SHELF: { v: ShelfStatus; label: string; icon: string }[] = [
   { v: "owned", label: "Own it", icon: "🏠" },
@@ -31,6 +34,21 @@ function Spec({ k, v, full }: { k: string; v?: string; full?: boolean }) {
     <div className={`spec${full ? " full" : ""}`}>
       <div className="k">{k}</div>
       <div className="v">{v}</div>
+    </div>
+  );
+}
+
+const BODY = ["Very light-bodied", "Light-bodied", "Medium-bodied", "Full-bodied", "Very full-bodied"];
+const ACIDITY = ["Low", "Medium", "High"];
+
+function Meter({ label, value, scale }: { label: string; value?: string; scale: string[] }) {
+  const level = value ? scale.indexOf(value) + 1 : 0;
+  if (!level) return null;
+  return (
+    <div className="meter">
+      <b>{label}</b>
+      <span className="bar" aria-hidden>{scale.map((s, i) => <i key={s} className={i < level ? "on" : ""} />)}</span>
+      <span>{value!.replace("-bodied", "")}</span>
     </div>
   );
 }
@@ -138,6 +156,8 @@ export default function BottleDetail() {
   if (!bottle) return <Navigate to="/catalog" replace />;
   const winery = wineries[bottle.wineryId];
 
+  const photo = bottle.imageUrl || bottle.imageKeys?.[0];
+
   return (
     <>
       <AppBar title={bottle.brand} back />
@@ -180,19 +200,6 @@ export default function BottleDetail() {
             ))}
           </div>
         )}
-        {bottle.imageUrl ? (
-          <motion.img
-            src={bottle.imageUrl}
-            alt={bottle.name}
-            className="bottle-photo"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          />
-        ) : (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ display: "grid", placeItems: "center", margin: "6px 0 4px" }}>
-            <BottleVisual name={bottle.brand} accent={bottle.accent} size={132} />
-          </motion.div>
-        )}
         {isApiConfigured && user && (
           <>
             <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={onPhoto} />
@@ -207,46 +214,47 @@ export default function BottleDetail() {
           </>
         )}
         <motion.div
-          className="hero"
-          style={{
-            background: `linear-gradient(150deg, ${bottle.accent}, ${shade(
-              bottle.accent
-            )})`,
-          }}
+          className="hero wine-hero"
+          style={{ background: `linear-gradient(160deg, ${typeColor(bottle.wineType)}, color-mix(in srgb, ${typeColor(bottle.wineType)} 55%, var(--wine-all)))` }}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
         >
-          <span className="pill" style={{ background: "rgba(255,255,255,.22)" }}>
+          <span className="pill" style={{ background: "var(--glass)" }}>
             <span className="dot" />
             {bottle.wineType}
           </span>
+          <div className="hero-art">
+            {photo ? (
+              <img src={photo} alt={`Bottle of ${bottle.name}`} />
+            ) : (
+              <BottleVisual name={bottle.producer} accent={bottle.accent} type={bottle.wineType} size={220} />
+            )}
+          </div>
           <div className="brand">{bottle.name}</div>
           <div className="nom">
-            {[winery?.name ?? bottle.producer, bottle.region].filter(Boolean).join(" · ")}
+            {flag(countryOf(bottle.region))} {[winery?.name ?? bottle.producer, bottle.region].filter(Boolean).join(" · ")}
           </div>
-          <div className="stat-row">
-            {bottle.abv ? (
+          {bottle.abv ? (
+            <div className="stat-row">
               <div className="stat">
                 {/* LWIN imports take ABV from X-Wines, one figure across vintages */}
                 <div className="n">{bottle.abv}%</div>
-                <div className="l">{bottle.id.startsWith("lwin-") ? "Approx. ABV" : `${bottle.proof} proof`}</div>
+                <div className="l">{bottle.id.startsWith("lwin-") ? "Approx. ABV" : "ABV"}</div>
               </div>
-            ) : null}
-            {bottle.body && (
-              <div className="stat">
-                <div className="n">{bottle.body.replace("-bodied", "")}</div>
-                <div className="l">Body</div>
-              </div>
-            )}
-            {bottle.acidity && (
-              <div className="stat">
-                <div className="n">{bottle.acidity}</div>
-                <div className="l">Acidity</div>
-              </div>
-            )}
-          </div>
+            </div>
+          ) : null}
         </motion.div>
+        {photo?.includes("images.openfoodfacts.org") && (
+          <p className="photo-credit">
+            Photo: <a href={offPage(photo)}>Open Food Facts contributors</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Label or vintage may differ.
+          </p>
+        )}
+        <div className="meters" style={{ "--c": typeColor(bottle.wineType) } as CSSProperties}>
+          <Meter label="Body" value={bottle.body} scale={BODY} />
+          <Meter label="Acidity" value={bottle.acidity} scale={ACIDITY} />
+        </div>
 
         <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap", alignItems: "center" }}>
           {bottle.organic && <AfBadge size="md" asLink />}
@@ -256,6 +264,12 @@ export default function BottleDetail() {
             </span>
           )}
         </div>
+
+        {!bottle.id.startsWith("lwin-") && bottle.verified === false && (
+          <p className="ai-note">
+            The description, aromas, flavors and ABV for this wine were written by AI and have not been checked.
+          </p>
+        )}
 
         {bottle.tastingNotes && (
           <div className="notes">
@@ -302,11 +316,36 @@ export default function BottleDetail() {
         </div>
         <div className="spec-grid">
           <Spec k="Region" v={bottle.region} />
-          {bottle.grapes?.length ? <Spec k="Grapes" v={bottle.grapes.join(", ")} full /> : null}
-          {bottle.pairings?.length ? <Spec k="Pairs with" v={bottle.pairings.join(", ")} full /> : null}
           {bottle.fermentation && <Spec k="Fermentation" v={bottle.fermentation} full />}
           {bottle.aging && <Spec k="Aging" v={bottle.aging} full />}
         </div>
+        {bottle.grapes?.length ? (
+          <>
+            <div className="section-head">
+              <span className="kicker">Meet the</span>
+              <h2>Grapes</h2>
+            </div>
+            <div className="grape-pills" style={{ "--c": typeColor(bottle.wineType) } as CSSProperties}>
+              {bottle.grapes.map((g) => <span key={g}>🍇 {g}</span>)}
+            </div>
+          </>
+        ) : null}
+        {bottle.pairings?.length ? (
+          <>
+            <div className="section-head">
+              <span className="kicker">On the table</span>
+              <h2>Pairs with</h2>
+            </div>
+            <div className="pairs" style={{ "--c": typeColor(bottle.wineType) } as CSSProperties}>
+              {bottle.pairings.map((food) => (
+                <div className="pair" key={food}>
+                  <span aria-hidden>{foodIcon(food)}</span>
+                  {food}
+                </div>
+              ))}
+            </div>
+          </>
+        ) : null}
         {bottle.id.startsWith("lwin-") && (
           <p className="muted" style={{ fontSize: 12, marginTop: 8 }}>
             Listing from <a href="https://www.liv-ex.com/lwin/">Liv-ex LWIN</a> (CC BY 4.0, adapted). ABV, body,
@@ -371,12 +410,9 @@ export default function BottleDetail() {
   );
 }
 
-// Darken a hex color for the hero gradient end.
-function shade(hex: string, amt = -28) {
-  const n = parseInt(hex.slice(1), 16);
-  const r = clamp((n >> 16) + amt);
-  const g = clamp(((n >> 8) & 0xff) + amt);
-  const b = clamp((n & 0xff) + amt);
-  return `rgb(${r},${g},${b})`;
+// Open Food Facts image paths carry the barcode: /products/301/762/042/2003/…
+function offPage(url: string) {
+  const path = url.split("/products/")[1] ?? "";
+  const code = path.split("/").slice(0, -1).join("");
+  return `https://world.openfoodfacts.org/product/${code}`;
 }
-const clamp = (v: number) => Math.max(0, Math.min(255, v));
