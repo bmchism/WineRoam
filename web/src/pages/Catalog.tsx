@@ -1,5 +1,9 @@
+import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AppBar from "../components/AppBar";
+import { countryOf, flag, typeColor } from "../lib/wineStyle";
+import "../design/wine.css";
 import BottleVisual from "../components/BottleVisual";
 import CatalogCard from "../design/ui/CatalogCard";
 import { SkeletonList } from "../components/Skeleton";
@@ -112,6 +116,20 @@ export default function Catalog() {
     return out;
   }, [all, active, q, sort, afOnly, favOnly, country, region, favs, pop]);
 
+  const navigate = useNavigate();
+  const topCountries = useMemo(() => {
+    const n: Record<string, number> = {};
+    for (const b of all) {
+      const c = countryOf(b.grapeRegion || "");
+      if (c) n[c] = (n[c] || 0) + 1;
+    }
+    return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  }, [all]);
+  const tileColors = ["Red", "Sparkling", "Rosé", "Dessert", "Other", "White"];
+  const surprise = () => {
+    if (list.length) navigate(`/bottle/${list[Math.floor(Math.random() * list.length)].id}`);
+  };
+
   const afCount = useMemo(() => all.filter((b) => b.organic || b.additiveFree).length, [all]);
 
   const pageKey = `${active}|${sort}|${afOnly}|${favOnly}|${country}|${region}|${q}`;
@@ -145,13 +163,35 @@ export default function Catalog() {
           {filters.map((f) => (
             <button
               key={f}
-              className={`chip tap${active === f ? " active" : ""}`}
+              className={`chip tap type${active === f ? " active" : ""}`}
+              style={{ "--c": typeColor(f) } as CSSProperties}
               onClick={() => setActive(f)}
             >
               {f}
             </button>
           ))}
         </div>
+
+        {topCountries.length > 0 && (
+          <>
+            <h2 className="shelf-title">Travel by the glass</h2>
+            <div className="countries">
+              {topCountries.map(([c, n], i) => (
+                <button
+                  key={c}
+                  className={`country${country === c ? " active" : ""}`}
+                  style={{ "--c": typeColor(tileColors[i % tileColors.length]) } as CSSProperties}
+                  aria-pressed={country === c}
+                  onClick={() => setCountry(country === c ? "All" : c)}
+                >
+                  <span className="f" aria-hidden>{flag(c)}</span>
+                  <b>{c}</b>
+                  <small>{n.toLocaleString()} wines</small>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
         <div className="catalog-controls">
           <select className="select-mini" aria-label="Sort wines" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
@@ -186,6 +226,9 @@ export default function Catalog() {
           )}
         </div>
 
+        {!loading && list.length > 1 && (
+          <button className="surprise tap" onClick={surprise}>🎲 Surprise me with a bottle</button>
+        )}
         <p className="cat-count" role="status">{loading ? "Loading bottles" : `${list.length} ${list.length === 1 ? "bottle" : "bottles"}`}</p>
 
         {loading ? (
@@ -202,21 +245,23 @@ export default function Catalog() {
             {list.slice(0, shown).map((b) => {
         const imageUrl = b.imageKeys?.[0];
         const accent = b.accent || "var(--primary)";
+        const color = typeColor(b.wineType || b.expression);
         const wineType = b.wineType || b.expression || "Red";
         const producer = b.producer || b.brand || "";
         const region = b.region || b.grapeRegion || b.agaveRegion || "";
         const flavors = b.flavors ?? [];
+        const tags = flavors.length ? flavors : (b.grapes ?? []);
               return (
                 <CatalogCard
                   key={b.id}
                   to={`/bottle/${b.id}`}
-                  accent={accent}
-                  art={imageUrl ? <img src={imageUrl} alt="" loading="lazy" /> : <BottleVisual name={producer} accent={accent} />}
+                  accent={color}
+                  art={imageUrl ? <img src={imageUrl} alt="" loading="lazy" /> : <BottleVisual name={producer} accent={accent} type={wineType} />}
                   style={wineType}
                   name={b.name}
-                  meta={region ? `${producer} · ${region}` : producer}
+                  meta={region ? `${flag(countryOf(region))} ${producer} · ${region}` : producer}
                   badge={b.organic ? { icon: "🍇", label: "Organic/Biodynamic" } : undefined}
-                  tags={flavors}
+                  tags={tags}
                 />
               );
             })}
@@ -234,6 +279,12 @@ export default function Catalog() {
             Some wine listings are adapted from the <a href="https://www.liv-ex.com/lwin/">Liv-ex LWIN database</a>,
             licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the list
             and reformatted region and type.
+          </p>
+        )}
+        {all.some((b) => b.imageKeys?.[0]?.includes("images.openfoodfacts.org")) && (
+          <p className="muted" style={{ fontSize: 12 }}>
+            Bottle photos by <a href="https://world.openfoodfacts.org/">Open Food Facts contributors</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
           </p>
         )}
         <Disclaimer />

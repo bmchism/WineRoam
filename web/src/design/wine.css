@@ -1,0 +1,49 @@
+/* Wine Roam colour layer: catalogue and wine page. Colours come from tokens.css. */
+.cat-screen { background: linear-gradient(180deg, color-mix(in srgb, var(--wine-all) 9%, var(--paper)), var(--paper) 900px); }
+
+.cat-wrap .chip.type { border: 2px solid var(--c); display: inline-flex; align-items: center; gap: var(--s-2); }
+.cat-wrap .chip.type::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.cat-wrap .chip.type.active { background: var(--c); color: var(--white); }
+.cat-wrap .chip.type.active::before { background: var(--white); }
+
+.shelf-title { font-size: var(--t-h3); margin: var(--s-4) 0 var(--s-2); }
+.countries { display: flex; gap: var(--s-3); overflow-x: auto; padding: var(--s-1) 0 var(--s-3); scrollbar-width: none; }
+.country { flex: 0 0 auto; min-width: 112px; display: grid; justify-items: start; gap: 2px; text-align: left; padding: var(--s-3); border: 0; border-radius: var(--r-lg); color: var(--white); cursor: pointer; font-family: var(--sans); background: linear-gradient(145deg, var(--c), color-mix(in srgb, var(--c) 55%, var(--black))); box-shadow: var(--sh); transition: transform var(--dur-2) var(--ease); }
+.country:hover { transform: translateY(-3px) rotate(-1deg); }
+.country.active { outline: 3px solid var(--ink); outline-offset: 2px; }
+.country .f { font-size: 1.8rem; line-height: 1.1; }
+.country b { font-size: var(--t-small); }
+.country small { font-size: var(--t-tiny); opacity: .85; }
+.surprise { width: 100%; min-height: 52px; margin-top: var(--s-3); border: 0; border-radius: var(--r-pill); font: 700 var(--t-body) var(--sans); color: var(--white); cursor: pointer; background: linear-gradient(95deg, var(--wine-all), var(--wine-rose), var(--wine-dessert)); box-shadow: var(--sh-lg); }
+
+.cat-grid > .cat-card { border: 2px solid color-mix(in srgb, var(--bottle) 45%, var(--surface)); animation: card-in var(--dur-3) var(--ease) both; }
+.cat-grid > .cat-card:nth-child(2n) { animation-delay: 60ms; }
+.cat-grid > .cat-card:nth-child(3n) { animation-delay: 120ms; }
+.cat-grid > .cat-card:hover { box-shadow: 0 16px 36px color-mix(in srgb, var(--bottle) 40%, transparent); }
+.cat-grid .cat-stage { background: radial-gradient(70% 60% at 50% 42%, color-mix(in srgb, var(--bottle) 18%, var(--white)), color-mix(in srgb, var(--bottle) 78%, var(--white)) 100%); }
+.cat-grid .cat-stage > svg { width: 156px; height: 156px; }
+.cat-grid .cat-stage > svg > rect:first-of-type { display: none; }
+.cat-grid .cat-stage > img { object-fit: contain; background: var(--white); padding: var(--s-2); }
+.cat-grid .cat-style { background: var(--bottle); color: var(--white); }
+.cat-grid .cat-tags span { background: color-mix(in srgb, var(--bottle) 14%, var(--surface)); }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px); } }
+
+.hero.wine-hero[style*="background"] { box-shadow: var(--sh-lg); }
+.wine-hero .hero-art { display: flex; justify-content: center; margin: var(--s-2) 0; }
+.wine-hero .hero-art svg > rect:first-of-type { display: none; }
+.wine-hero .hero-art img { max-height: 280px; max-width: 100%; border-radius: var(--r); background: var(--white); padding: var(--s-2); }
+.photo-credit { font-size: var(--t-tiny); color: var(--muted); margin: var(--s-2) 0 0; }
+
+.meters { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+.meter { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: var(--s-3); font-size: var(--t-small); }
+.meter .bar { display: flex; gap: 4px; }
+.meter .bar i { flex: 1; height: 12px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.meter .bar i.on { background: var(--c); }
+.pairs { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.pair { display: grid; justify-items: center; gap: var(--s-1); text-align: center; padding: var(--s-3) var(--s-2); border-radius: var(--r-lg); background: color-mix(in srgb, var(--c) 12%, var(--surface)); font-size: var(--t-tiny); font-weight: 600; }
+.pair span { font-size: 2rem; line-height: 1; }
+.grape-pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.grape-pills span { background: var(--c); color: var(--white); border-radius: var(--r-pill); padding: var(--s-2) var(--s-3); font-size: var(--t-small); font-weight: 600; }
+.ai-note { font-size: var(--t-tiny); color: var(--warning-text); background: var(--warning-bg); border-radius: var(--r-sm); padding: var(--s-2) var(--s-3); margin: var(--s-3) 0 0; }
+
+@media (prefers-reduced-motion: reduce) { .cat-grid > .cat-card { animation: none; } .country:hover { transform: none; } }
