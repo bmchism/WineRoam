@@ -489,7 +489,9 @@ export class WineStack extends Stack {
         // fields (upsertReview) are marked @aws_cognito_user_pools in the schema.
         defaultAuthorization: {
           authorizationType: appsync.AuthorizationType.API_KEY,
-          apiKeyConfig: { expires: Expiration.after(Duration.days(365)) },
+          // Renaming rotates the key: CDK creates a new one and deletes the old.
+          // Rebuild and redeploy the web app right after, with the new key.
+          apiKeyConfig: { name: "WebKey2027", expires: Expiration.after(Duration.days(365)) },
         },
         additionalAuthorizationModes: [
           {
