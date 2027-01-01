@@ -260,6 +260,7 @@ export const handler = async (event: AppSyncEvent): Promise<unknown> => {
     case "deleteMyFlight":
       return deleteMyFlight(requireUser(event), a.id);
     case "saveEmailTasting": {
+      await checkToken(awsCodeStore, emailUid(a.email).slice("email:".length), a.token);
       const entry = cleanTasting(a.input);
       if (!entry.id) throw new Error("id required");
       return saveMyTasting(emailUid(a.email), entry);

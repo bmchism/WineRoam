@@ -22,14 +22,18 @@ export interface TastingEntry {
 
 const KEY = "agave.history";
 
-function loadLocal(): TastingEntry[] {
+// `owner` is the guest email a tasting was recorded under. It stays on this
+// device and says which entries to upload once that email is verified.
+type LocalEntry = TastingEntry & { owner?: string };
+
+function loadLocal(): LocalEntry[] {
   try {
     return JSON.parse(localStorage.getItem(KEY) || "[]");
   } catch {
     return [];
   }
 }
-function saveLocal(entries: TastingEntry[]) {
+function saveLocal(entries: LocalEntry[]) {
   localStorage.setItem(KEY, JSON.stringify(entries));
 }
 
@@ -56,17 +60,18 @@ export function summarize(
 }
 
 // Persist locally; also sync to the account when signed in, or to the typed
-// email (no account) so it shows up again when the visitor comes back.
+// email once it has been verified with an emailed code.
 export async function recordTasting(entry: TastingEntry, signedIn: boolean): Promise<void> {
+  const who = signedIn ? null : getIdentity();
   const all = loadLocal().filter((e) => e.id !== entry.id);
-  all.unshift(entry);
+  all.unshift(who ? { ...entry, owner: who.email } : entry);
   saveLocal(all);
   if (signedIn) {
     await saveMyTastingApi(entry as CloudTasting).catch(() => {});
     return;
   }
-  const who = getIdentity();
-  if (who) await saveEmailTastingApi(who.email, entry as CloudTasting).catch(() => {});
+  const token = who ? getEmailToken(who.email) : null;
+  if (who && token) await saveEmailTastingApi(who.email, entry as CloudTasting, token).catch(() => {});
 }
 
 // Cloud history when signed in, else the email's history merged with local.
@@ -81,8 +86,15 @@ export async function loadHistory(signedIn: boolean): Promise<TastingEntry[]> {
   if (!signedIn && who && token) {
     const remote = await listEmailHistoryApi(who.email, token).catch(() => null);
     if (remote) {
-      const byId = new Map<string, TastingEntry>();
-      [...local, ...(remote as TastingEntry[])].forEach((e) => byId.set(e.id, e));
+      const byId = new Map<string, LocalEntry>((remote as TastingEntry[]).map((e) => [e.id, e]));
+      // Upload tastings recorded under this email before it was verified.
+      for (const entry of local) {
+        const saved = byId.get(entry.id);
+        if (saved && saved.createdAt >= entry.createdAt) continue;
+        byId.set(entry.id, entry);
+        const { owner, ...cloud } = entry;
+        if (owner === who.email) await saveEmailTastingApi(who.email, cloud as CloudTasting, token).catch(() => {});
+      }
       const merged = [...byId.values()].sort((x, y) => (y.createdAt || "").localeCompare(x.createdAt || ""));
       saveLocal(merged);
       return merged;

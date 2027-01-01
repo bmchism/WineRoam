@@ -377,7 +377,7 @@ type Mutation {
   adminPatchBottle(id: ID!, patch: BottlePatch!): Bottle! @aws_cognito_user_pools
   adminDeleteBottle(id: ID!): Boolean! @aws_cognito_user_pools
   saveMyTasting(input: TastingEntryInput!): TastingEntry! @aws_cognito_user_pools
-  saveEmailTasting(email: String!, input: TastingEntryInput!): TastingEntry!
+  saveEmailTasting(email: String!, input: TastingEntryInput!, token: String): TastingEntry!
   deleteEmailTasting(email: String!, id: String!, token: String): Boolean!
   requestEmailCode(email: String!): Boolean!
   verifyEmailCode(email: String!, code: String!): String!
