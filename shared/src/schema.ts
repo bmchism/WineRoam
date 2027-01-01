@@ -65,6 +65,7 @@ export const graphqlSchema = /* GraphQL */ `
     visibility: String!
     currentStep: Int!
     createdAt: String!
+    hostToken: String
   }
 
   type Participant {
@@ -224,7 +225,7 @@ export const graphqlSchema = /* GraphQL */ `
   type Mutation {
     # Host
     startSession(tastingId: ID!, pacing: String!, visibility: String!): TastingSession!
-    advanceSession(sessionId: ID!, step: Int!, status: String): TastingSession!
+    advanceSession(sessionId: ID!, step: Int!, status: String, hostToken: String): TastingSession!
     # Guest (no account)
     joinSession(joinCode: String!, displayName: String!): Participant!
     submitRating(input: RatingInput!): Rating!

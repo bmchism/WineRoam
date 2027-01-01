@@ -26,6 +26,7 @@ export default function HostLive() {
   const [inviteMsg, setInviteMsg] = useState("");
   const [board, setBoard] = useState<LeaderboardRow[]>([]);
   const [showScript, setShowScript] = useState(true);
+  const [moveErr, setMoveErr] = useState("");
   const { user } = useAuth();
 
   useEffect(() => {
@@ -76,24 +77,18 @@ export default function HostLive() {
   const cur = ratings.filter((r) => bottle && r.bottleId === bottle.id && r.overall);
   const avg = cur.length ? Math.round((cur.reduce((s, r) => s + (r.overall || 0), 0) / cur.length) * 10) / 10 : 0;
 
-  const next = async () => {
-    const s = await advanceSession(session.sessionId, session.currentStep + 1, "live");
-    setSession(s);
+  const move = async (step: number, status: string) => {
+    try {
+      setSession(await advanceSession(session.sessionId, step, status));
+      setMoveErr("");
+    } catch {
+      setMoveErr("Couldn't move the tasting. Use the device that started it, and check your connection.");
+    }
   };
-
-  const startQuiz = async () => {
-    const s = await advanceSession(session.sessionId, session.currentStep, "quiz");
-    setSession(s);
-  };
-  const backToTasting = async () => {
-    const s = await advanceSession(session.sessionId, session.currentStep, "live");
-    setSession(s);
-  };
-
-  const crown = async () => {
-    const s = await advanceSession(session.sessionId, session.currentStep, "complete");
-    setSession(s);
-  };
+  const next = () => move(session.currentStep + 1, "live");
+  const startQuiz = () => move(session.currentStep, "quiz");
+  const backToTasting = () => move(session.currentStep, "live");
+  const crown = () => move(session.currentStep, "complete");
   if (session.status === "complete") return <FinalBoard sessionId={session.sessionId} />;
   const quizMode = session.status === "quiz";
 
@@ -110,6 +105,7 @@ export default function HostLive() {
     <>
       <AppBar title="Hosting" back />
       <main className="screen">
+        {moveErr && <div role="alert" className="muted" style={{ color: "var(--error)", padding: "8px 4px" }}>{moveErr}</div>}
         <div className="page-title">
           <span className="kicker">Live · code {session.joinCode}</span>
           <h1>Scan to Join</h1>
