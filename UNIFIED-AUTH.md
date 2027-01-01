@@ -36,7 +36,7 @@ All spirit applications (Wine, Gin, Bourbon, Tequila, Scotch) share a **single C
 | Field | Value |
 |---|---|
 | Email | bmchism@gmail.com |
-| Password | Spirits2026! |
+| Password | `<REDACTED — rotate; store in password manager, not in repo>` |
 | Group | admins |
 | Scope | All spirit apps |
 

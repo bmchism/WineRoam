@@ -29,13 +29,13 @@ Same proven stack as Tequila Roam:
 
 | Resource | Value |
 |---|---|
-| Admin login | bmchism@gmail.com / `Spirits2026!` (unified across all spirit apps) |
+| Admin login | bmchism@gmail.com / `<REDACTED — rotate; store in password manager, not in repo>` |
 | Shared Auth Pool | SpiritAuthStack (deployed separately, shared by all apps) |
 | Wine App Client | (from SpiritAuthStack outputs: WineClientId) |
 | Legacy Cognito Pool | us-east-1_P5YwGvzKv (deprecated — migrated to shared pool) |
 | Cognito Client | 7gnj7759q9ar569028j8jp89ud (deprecated) |
 | AppSync URL | https://q2utqnwa5zgv7eixs3fhvkudla.appsync-api.us-east-1.amazonaws.com/graphql |
-| API Key | da2-d4yzdknkofhzxfatnmffsadyse |
+| API Key | `<REDACTED — rotated; see AWS Secrets Manager / AppSync console, not stored in repo>` |
 | Site Bucket | winestack-sitebucket397a1860-kf1adzicmejt |
 | Uploads Bucket | winestack-uploads4f6eb0fd-9gmhqfxmgvav |
 | CloudFront Dist | E161HCK2I5A8GA |
@@ -154,7 +154,7 @@ WineRoam2/
 - Login on any app authenticates across all domains (Hosted UI SSO)
 - SpiritsNav cross-app navigation bar on all authenticated pages
 - Callback URLs configured in Cognito for all 6 domains (5 apps + hub)
-- Admin account: `bmchism@gmail.com` / `Spirits2026!` (admins group, all apps)
+- Admin account: `bmchism@gmail.com` / `<REDACTED>` (admins group, all apps)
 
 ### Config
 

@@ -17,6 +17,9 @@ set -euo pipefail
 
 ADMIN_EMAIL="bmchism@gmail.com"
 REGION="us-east-1"
+# Admin password is read from the environment — never hardcode secrets in the repo.
+# Set it before running, e.g.: export ADMIN_PASSWORD='...'
+: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in your environment before running (do not commit secrets)}"
 
 echo "╔══════════════════════════════════════════════════╗"
 echo "║   Spirit Roam — Unified Auth Migration          ║"
@@ -52,7 +55,7 @@ if aws cognito-idp admin-get-user \
   aws cognito-idp admin-set-user-password \
     --user-pool-id "$SHARED_POOL_ID" \
     --username "$ADMIN_EMAIL" \
-    --password 'Spirits2026!' \
+    --password "$ADMIN_PASSWORD" \
     --permanent \
     --region "$REGION"
 else
@@ -67,7 +70,7 @@ else
   aws cognito-idp admin-set-user-password \
     --user-pool-id "$SHARED_POOL_ID" \
     --username "$ADMIN_EMAIL" \
-    --password 'Spirits2026!' \
+    --password "$ADMIN_PASSWORD" \
     --permanent \
     --region "$REGION"
 fi

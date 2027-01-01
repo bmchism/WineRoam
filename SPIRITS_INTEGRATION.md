@@ -13,7 +13,7 @@ Apply this to each spirit app repo (Gin, Bourbon, Scotch, Tequila) to connect th
 | **Bourbon Client** | `6c6aung2pdt9o6t0ntrpf809ui` |
 | **Tequila Client** | `49vahe3ca0u59rff9ndpqohna0` |
 | **Scotch Client** | `28ce463bvdb9l7e47spllk1hp8` |
-| **Admin** | `bmchism@gmail.com` / `Spirits2026!` |
+| **Admin** | `bmchism@gmail.com` / `<REDACTED>` |
 
 ## Step 1: Update `web/.env`
 
@@ -102,6 +102,6 @@ The spirits landing page lives at `https://spirits.roamthrough.com` and provides
 
 - [ ] Update `web/.env` with shared pool ID + app-specific client ID
 - [ ] Rebuild and deploy frontend
-- [ ] Test: sign in with `bmchism@gmail.com` / `Spirits2026!`
+- [ ] Test: sign in with `bmchism@gmail.com` / `<REDACTED>`
 - [ ] Verify admin dashboard works
 - [ ] (Optional) Add `SpiritsNav` component to your layout
