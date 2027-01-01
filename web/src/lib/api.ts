@@ -315,8 +315,8 @@ export async function listEmailHistoryApi(email: string, token: string): Promise
     `query($e: String!, $t: String) { listEmailHistory(email: $e, token: $t) { ${TASTING_FIELDS} } }`, { e: email, t: token });
   return data.listEmailHistory ?? [];
 }
-export async function saveEmailTastingApi(email: string, t: CloudTasting): Promise<void> {
-  await run(`mutation($e: String!, $i: TastingEntryInput!) { saveEmailTasting(email: $e, input: $i) { id } }`, { e: email, i: t });
+export async function saveEmailTastingApi(email: string, t: CloudTasting, token: string): Promise<void> {
+  await run(`mutation($e: String!, $i: TastingEntryInput!, $t: String) { saveEmailTasting(email: $e, input: $i, token: $t) { id } }`, { e: email, i: t, t: token });
 }
 export async function deleteEmailTastingApi(email: string, id: string, token: string): Promise<void> {
   await run(`mutation($e: String!, $id: String!, $t: String) { deleteEmailTasting(email: $e, id: $id, token: $t) }`, { e: email, id, t: token });

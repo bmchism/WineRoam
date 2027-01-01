@@ -12,7 +12,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do I find my past tastings?",
-    a: "Enter the same email you used before. Your tastings are saved under it. We store nothing else about you.",
+    a: "Enter the same email you used before and confirm it with the code we send. Your tastings are then saved under it. We store nothing else about you.",
   },
   {
     q: "What does “organic” mean?",
