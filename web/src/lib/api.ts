@@ -212,16 +212,21 @@ const SESSION_FIELDS = `sessionId tastingId hostId joinCode status pacing visibi
 
 export async function startSession(tastingId: string, pacing: string, visibility: string): Promise<TastingSession> {
   const data = await run<{ startSession: TastingSession }>(
-    `mutation($t: ID!, $p: String!, $v: String!) { startSession(tastingId: $t, pacing: $p, visibility: $v) { ${SESSION_FIELDS} } }`,
+    `mutation($t: ID!, $p: String!, $v: String!) { startSession(tastingId: $t, pacing: $p, visibility: $v) { ${SESSION_FIELDS} hostToken } }`,
     { t: tastingId, p: pacing, v: visibility }
   );
+  const { sessionId, hostToken } = data.startSession;
+  if (hostToken) localStorage.setItem(hostKey(sessionId), hostToken);
   return data.startSession;
 }
 
+// Proof that this device started the session; needed to move it along.
+const hostKey = (sessionId: string) => `roam.host.${sessionId}`;
+
 export async function advanceSession(sessionId: string, step: number, status?: string): Promise<TastingSession> {
   const data = await run<{ advanceSession: TastingSession }>(
-    `mutation($s: ID!, $step: Int!, $st: String) { advanceSession(sessionId: $s, step: $step, status: $st) { ${SESSION_FIELDS} } }`,
-    { s: sessionId, step, st: status ?? null }
+    `mutation($s: ID!, $step: Int!, $st: String, $h: String) { advanceSession(sessionId: $s, step: $step, status: $st, hostToken: $h) { ${SESSION_FIELDS} } }`,
+    { s: sessionId, step, st: status ?? null, h: localStorage.getItem(hostKey(sessionId)) }
   );
   return data.advanceSession;
 }

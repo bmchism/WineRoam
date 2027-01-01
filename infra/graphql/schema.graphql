@@ -61,6 +61,7 @@ type TastingSession {
   visibility: String!
   currentStep: Int!
   createdAt: String!
+  hostToken: String
 }
 
 type Participant {
@@ -357,7 +358,7 @@ type AnalyticsDay @aws_cognito_user_pools {
 
 type Mutation {
   startSession(tastingId: ID!, pacing: String!, visibility: String!): TastingSession!
-  advanceSession(sessionId: ID!, step: Int!, status: String): TastingSession!
+  advanceSession(sessionId: ID!, step: Int!, status: String, hostToken: String): TastingSession!
   joinSession(joinCode: String!, displayName: String!): Participant!
   submitRating(input: RatingInput!): Rating!
   answerQuiz(sessionId: ID!, participantId: ID!, questionId: ID!, choiceIndex: Int!, correct: Boolean!, ms: Int!): Boolean!

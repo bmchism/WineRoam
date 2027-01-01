@@ -28,6 +28,7 @@ import {
   UpdateCommand,
 } from "./lib/ddb.js";
 import { keys, TABLE } from "./lib/keys.js";
+import { newHostToken, mayAdvance } from "./lib/hostToken.js";
 import { requestCode, verifyCode, checkToken } from "./lib/emailCode.js";
 import { awsCodeStore } from "./lib/emailCodeAws.js";
 import { aggregateLeaderboard } from "./lib/leaderboard.js";
@@ -337,19 +338,22 @@ async function startSession(a: any, event: AppSyncEvent): Promise<TastingSession
     currentStep: 0,
     createdAt: now,
   };
+  const host = newHostToken();
   await putItem({
     ...keys.session(sessionId),
     ...session,
+    hostTokenHash: host.hash,
     type: "Session",
     gsi1pk: `JOIN#${joinCode}`,
     gsi1sk: sessionId,
   });
-  return session;
+  return { ...session, hostToken: host.token }; // only ever returned here
 }
 
 async function advanceSession(a: any): Promise<TastingSession> {
   const existing = await getItem<TastingSession>(keys.session(a.sessionId));
   if (!existing) throw new Error("session not found");
+  if (!mayAdvance(existing, a.hostToken)) throw new Error("only the host can move this tasting");
   const updated: TastingSession = {
     ...existing,
     currentStep: a.step,
